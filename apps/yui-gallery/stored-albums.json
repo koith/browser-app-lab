@@ -657,6 +657,42 @@
           "source_url": "",
           "quality": "direct_public_original_bytes_not_publisher_master_verified",
           "numbering_provenance": "archive_append_order_not_publisher_number"
+        },
+        {
+          "number": 489,
+          "url": "stored-albums/public-yui-sns/78159ec9f4f258034eb6.jpg",
+          "sha256": "78159ec9f4f258034eb6994a9edbf0e6049a220af839e064550b1c43e0a7753a",
+          "bytes": 504769,
+          "width": 1536,
+          "height": 2048,
+          "origin_page": "https://teapawt.net/super_yuisan",
+          "source_url": "",
+          "quality": "direct_public_original_bytes_not_publisher_master_verified",
+          "numbering_provenance": "archive_append_order_not_publisher_number"
+        },
+        {
+          "number": 490,
+          "url": "stored-albums/public-yui-sns/91345348fd0d4702b358.jpg",
+          "sha256": "91345348fd0d4702b3585208797de94328197975eb30a9fe466953ca4e2e1227",
+          "bytes": 553313,
+          "width": 2048,
+          "height": 2048,
+          "origin_page": "https://teapawt.net/super_yuisan",
+          "source_url": "",
+          "quality": "direct_public_original_bytes_not_publisher_master_verified",
+          "numbering_provenance": "archive_append_order_not_publisher_number"
+        },
+        {
+          "number": 491,
+          "url": "stored-albums/public-yui-sns/79be24e49b8b3fafc19c.jpg",
+          "sha256": "79be24e49b8b3fafc19c62245de4c0899af0ab8f32a5d19af4068dc59f51a9e2",
+          "bytes": 261465,
+          "width": 1366,
+          "height": 2048,
+          "origin_page": "https://teapawt.net/super_yuisan",
+          "source_url": "",
+          "quality": "direct_public_original_bytes_not_publisher_master_verified",
+          "numbering_provenance": "archive_append_order_not_publisher_number"
         }
       ]
     },
@@ -1987,6 +2023,18 @@
           "url": "stored-albums/yui-chinokun-illustar-2026-public/66b48132abfb7c8e3d72.jpg",
           "sha256": "66b48132abfb7c8e3d72dd44bdb0a0eb3be5ebfac20e254a589d3d5c1e461197",
           "bytes": 28124,
+          "width": 400,
+          "height": 400,
+          "origin_page": "https://x.com/chinokun_photo/status/2116593328175333409",
+          "source_url": "",
+          "quality": "direct_public_original_bytes_not_publisher_master_verified",
+          "numbering_provenance": "archive_append_order_not_publisher_number"
+        },
+        {
+          "number": 11,
+          "url": "stored-albums/yui-chinokun-illustar-2026-public/7daa44bea0c4ab97d457.jpg",
+          "sha256": "7daa44bea0c4ab97d45762fcfd2dc470aa82701159612b9bb8ba025b184210d9",
+          "bytes": 28201,
           "width": 400,
           "height": 400,
           "origin_page": "https://x.com/chinokun_photo/status/2116593328175333409",
@@ -9725,5 +9773,5 @@
       ]
     }
   ],
-  "physical_verified_image_count": 710
+  "physical_verified_image_count": 714
 }
