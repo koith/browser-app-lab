@@ -13760,6 +13760,18 @@
           "source_url": "",
           "quality": "direct_public_original_bytes_not_publisher_master_verified",
           "numbering_provenance": "archive_append_order_not_publisher_number"
+        },
+        {
+          "number": 134,
+          "url": "stored-albums/djawa-in-the-summer-sunshine-part-1/ac39b1a26db851d6e751.jpg",
+          "sha256": "ac39b1a26db851d6e7513a5e6c9ee7d639e4f8e345422c1fbbd92f0c78d48a4f",
+          "bytes": 43952,
+          "width": 320,
+          "height": 320,
+          "origin_page": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-1/",
+          "source_url": "",
+          "quality": "direct_public_original_bytes_not_publisher_master_verified",
+          "numbering_provenance": "archive_append_order_not_publisher_number"
         }
       ],
       "status": "public_previews_only_not_complete"
@@ -38877,5 +38889,5 @@
       ]
     }
   ],
-  "physical_verified_image_count": 3720
+  "physical_verified_image_count": 3721
 }
