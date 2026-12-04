@@ -32416,6 +32416,18 @@
           "source_url": "",
           "quality": "direct_public_original_bytes_not_publisher_master_verified",
           "numbering_provenance": "archive_append_order_not_publisher_number"
+        },
+        {
+          "number": 147,
+          "url": "stored-albums/djawa-rei-beyond-the-heart/17b416d5a7d4c1918cab.jpg",
+          "sha256": "17b416d5a7d4c1918cabc92f783928055375b48e42b16a07d9a7731bef81700f",
+          "bytes": 54207,
+          "width": 320,
+          "height": 320,
+          "origin_page": "https://djawaphoto.com/portfolio/rei-beyond-the-heart/",
+          "source_url": "",
+          "quality": "direct_public_original_bytes_not_publisher_master_verified",
+          "numbering_provenance": "archive_append_order_not_publisher_number"
         }
       ],
       "status": "public_previews_only_not_complete"
@@ -38889,5 +38901,5 @@
       ]
     }
   ],
-  "physical_verified_image_count": 3721
+  "physical_verified_image_count": 3722
 }
