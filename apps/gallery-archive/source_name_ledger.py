@@ -36,7 +36,10 @@ def observe(db,model,album,name,url,proof,confirmed=False):
     rows=db["works"].setdefault(model+":"+album,[])
     for existing in rows:
         if key(existing["name"])==key(name):
-            if url!=existing.get("source"):
+            if not existing.get("source"):
+                existing["source"]=url
+                existing["proof"]=proof
+            elif url!=existing["source"]:
                 sources=existing.setdefault("other_sources",[])
                 if url not in sources:sources.append(url)
             return "existing"
