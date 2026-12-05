@@ -3543,6 +3543,18 @@
           "source_url": "",
           "quality": "direct_public_original_bytes_not_publisher_master_verified",
           "numbering_provenance": "archive_append_order_not_publisher_number"
+        },
+        {
+          "number": 111,
+          "url": "stored-albums/djawa-asuna-the-maid/5e700b2c756ce00bb977.jpg",
+          "sha256": "5e700b2c756ce00bb977c23504719fef0932392d02fa54d61864796f9eb97f4c",
+          "bytes": 30669,
+          "width": 320,
+          "height": 320,
+          "origin_page": "https://djawaphoto.com/portfolio/asuna-the-maid/",
+          "source_url": "",
+          "quality": "direct_public_original_bytes_not_publisher_master_verified",
+          "numbering_provenance": "archive_append_order_not_publisher_number"
         }
       ],
       "status": "public_previews_only_not_complete"
@@ -38901,5 +38913,5 @@
       ]
     }
   ],
-  "physical_verified_image_count": 3722
+  "physical_verified_image_count": 3723
 }
