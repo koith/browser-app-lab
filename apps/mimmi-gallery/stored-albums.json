@@ -5699,6 +5699,18 @@
           "source_url": "",
           "quality": "direct_public_original_bytes_not_publisher_master_verified",
           "numbering_provenance": "archive_append_order_not_publisher_number"
+        },
+        {
+          "number": 172,
+          "url": "stored-albums/djawa-christmas-special-2021-mimmi/24c3d32e2b22f18d781d.jpg",
+          "sha256": "24c3d32e2b22f18d781dddd62fcba04763eac66de6f5bad2c6966ea605cb5ae5",
+          "bytes": 29521,
+          "width": 320,
+          "height": 320,
+          "origin_page": "https://djawaphoto.com/portfolio/christmas-special-2021-mimmi/",
+          "source_url": "",
+          "quality": "direct_public_original_bytes_not_publisher_master_verified",
+          "numbering_provenance": "archive_append_order_not_publisher_number"
         }
       ],
       "status": "public_previews_only_not_complete"
@@ -38013,6 +38025,30 @@
           "source_url": "",
           "quality": "direct_public_original_bytes_not_publisher_master_verified",
           "numbering_provenance": "archive_append_order_not_publisher_number"
+        },
+        {
+          "number": 98,
+          "url": "stored-albums/djawa-pop-kitty-party/6717e84ecd46a9016c50.jpg",
+          "sha256": "6717e84ecd46a9016c50a8d44bcd7b47aa1686b7df8ac3a1c8ab92d0c60901ad",
+          "bytes": 14933347,
+          "width": 8640,
+          "height": 5760,
+          "origin_page": "https://djawaphoto.com/portfolio/pop-kitty-party/",
+          "source_url": "",
+          "quality": "direct_public_original_bytes_not_publisher_master_verified",
+          "numbering_provenance": "archive_append_order_not_publisher_number"
+        },
+        {
+          "number": 99,
+          "url": "stored-albums/djawa-pop-kitty-party/d8c047374d5fd86167ad.jpg",
+          "sha256": "d8c047374d5fd86167ad72aa68eb8e044542ff308d548fcab6c8cf8486fd19e7",
+          "bytes": 13406555,
+          "width": 8640,
+          "height": 5760,
+          "origin_page": "https://djawaphoto.com/portfolio/pop-kitty-party/",
+          "source_url": "",
+          "quality": "direct_public_original_bytes_not_publisher_master_verified",
+          "numbering_provenance": "archive_append_order_not_publisher_number"
         }
       ]
     },
@@ -38913,5 +38949,5 @@
       ]
     }
   ],
-  "physical_verified_image_count": 3723
+  "physical_verified_image_count": 3726
 }
