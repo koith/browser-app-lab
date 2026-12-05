@@ -73,13 +73,38 @@ def main():
                      'title':'Mimmi Pop Kitty Party and Mimmi Nikke Yuni',
                      'snippet':'DJAWA cosplay official works'}]
         return []
-    with patch('source_alias_search.load_html',side_effect=source_or_search),patch(
+    with patch('source_alias_search.load_html',side_effect=source_or_search) as fetch,patch(
             'source_alias_search.hits_from_html',side_effect=shared_result):
         result=crawl_names(work_db,'mimmi',per_work=1,max_pages=2,
                            session=object(),delay=0,work_budget=2)
     by_id={v['id']:v['urls'] for v in result['search_results']}
     assert by_id['djawa-pop-kitty-party']==[],result
     assert by_id['djawa-nikke-yuni']==[source],result
+    assert sum(call.args[1]==source for call in fetch.call_args_list)==1
+    assert result['engine_status']['source_cache_hits']>=1
+
+    # The first search engine has multiple unrelated hits. A second
+    # engine's valid result must be checked within a two-page budget.
+    wrong1='https://public-image-archives.org/unrelated-one'
+    wrong2='https://public-image-archives.org/unrelated-two'
+    engine_db={'works':{'mimmi:djawa-nikke-yuni':[{'name':'Mimmi Nikke Yuni'}]},
+               'model_names':{'mimmi':[{'name':'Mimmi'}]}}
+    engines={'bing':('https://bing.example.org/search','q'),
+             'other':('https://other.example.org/search','q')}
+    def two_engines(_session,url,timeout=12):
+        if url in (wrong1,wrong2):return '<h1>Different work</h1>','ok'
+        return source_or_search(_session,url,timeout)
+    def alternate_hits(html,engine):
+        return [{'url':u} for u in ([wrong1,wrong2] if engine=='bing' else [source])]
+    with patch('source_alias_search.ENGINES',engines),patch(
+            'source_alias_search.load_html',side_effect=two_engines),patch(
+            'source_alias_search.hits_from_html',side_effect=alternate_hits):
+        result=crawl_names(engine_db,'mimmi',per_work=1,max_pages=2,
+                           session=object(),delay=0,work_budget=1)
+    row=result['search_results'][0]
+    assert row['urls']==[source],result
+    assert row['engine_query_count']==2 and row['source_pages_checked']==2
+    assert row['query_count']==1
 
     # A misleading or shortened search CARD cannot suppress a true
     # edition when the fetched article itself names model and full work.
