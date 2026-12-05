@@ -104,7 +104,7 @@ def ingest_search_report(db, report):
 def forms(value):
     """Keep full names plus useful partial forms, including numeric editions."""
     text=unicodedata.normalize("NFKC",value).strip()
-    compact=re.sub(r"[\\[\\]()·:–—_/-]+"," ",text)
+    compact=re.sub(r"[\[\]()·:–—_/-]+"," ",text)
     compact=" ".join(compact.split())
     strong=[w for w in compact.split()
             if (len(w)>2 or w.isdecimal()) and w.casefold() not in STOP]
@@ -114,7 +114,7 @@ def forms(value):
     if len(strong)>=3:
         variants.extend((" ".join(strong[:2])," ".join(strong[-2:])))
     # A partial volume query must retain the series name and exact number.
-    for match in re.finditer(r"(?i)\\b(artgravia|djawa)\\s*(?:vol(?:ume)?\\.?\\s*)?(\\d+)(?!\\d)",compact):
+    for match in re.finditer(r"(?i)\b(artgravia|djawa)\s*(?:vol(?:ume)?\.?\s*)?(\d+)(?!\d)",compact):
         variants.append(match.group(1)+" "+match.group(2))
     return list(dict.fromkeys(x for x in variants if len(key(x))>=3))
 
@@ -131,7 +131,7 @@ def model_forms(value):
 
 
 def quote(value):
-    return '"'+re.sub(r'["\\r\\n]+'," ",value).strip()+'"'
+    return '"'+re.sub(r'["\r\n]+'," ",value).strip()+'"'
 
 
 def queries(db,model,album,cap=72):
