@@ -4,7 +4,7 @@ import hashlib
 import json
 import tempfile
 from pathlib import Path
-from source_name_ledger import LEDGER,observe,ingest_discovery,queries,key
+from source_name_ledger import LEDGER,observe,ingest_discovery,queries,key,forms,model_forms
 from publisher_completion import TARGETS,evaluate
 
 def main():
@@ -15,6 +15,33 @@ def main():
     assert any("밈미" in q for q in all_queries)
     assert any("沈慧圣" in q for q in queries(db,"yui","yui-meow-public-samples"))
     assert not queries(db,"yui","unknown-work")
+    # Synthetic multilingual photo-catalogue names exercise exact, partial
+    # and unquoted queries without external requests or image acquisition.
+    sample={"model_names":{"demo":[{"name":n} for n in
+        ("Alex Kim","김알렉스","アレックス","阿历克斯","alex_studio")]},
+        "works":{"demo:book":[{"name":"ArtGravia Vol. 663 Blue Winter Portrait"},
+                              {"name":"Winter Studio Edition"},
+                              {"name":"冬のポートレート"}]}}
+    small=queries(sample,"demo","book",cap=8)
+    assert len(small)==8 and len(set(small))==8
+    for alias in ("Alex Kim","김알렉스","アレックス","阿历克斯","alex_studio"):
+        assert any('"'+alias+'"' in q for q in small),small
+    for title in ("ArtGravia Vol. 663 Blue Winter Portrait","Winter Studio Edition","冬のポートレート"):
+        assert any('"'+title+'"' in q for q in small),small
+    full=queries(sample,"demo","book",cap=72)
+    assert any('ArtGravia 663' in q for q in full),full
+    assert any('Blue Winter' in q for q in full),full
+    assert any('"AlexKim"' in q for q in full),full
+    assert any('"Alex"' in q for q in full),full
+    assert 'alex studio' in model_forms('alex_studio')
+    assert 'ArtGravia 663' in forms('ArtGravia Vol. 663 Blue Winter Portrait')
+    assert queries(sample,"demo","book",cap=0)==[]
+    assert not any(q.count('"') not in (2,4) for q in full)
+    # Owner-catalogue entries are allowed to have no previously observed URL.
+    sample["works"]["demo:book"][0]["proof"]="owner_catalog_work_title"
+    assert observe(sample,"demo","book","ArtGravia Vol. 663 Blue Winter Portrait",
+        "https://example.org/book","verified",True)=="existing"
+
     n=len(db["works"]["mimmi:djawa-pop-kitty-party"])
     assert observe(db,"mimmi","djawa-pop-kitty-party","Mimmi Kitty Party",
                    "https://example.org/album/1","unverified",False)=="pending"
