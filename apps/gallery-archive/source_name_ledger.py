@@ -36,7 +36,7 @@ def observe(db,model,album,name,url,proof,confirmed=False):
     rows=db["works"].setdefault(model+":"+album,[])
     for existing in rows:
         if key(existing["name"])==key(name):
-            if url!=existing["source"]:
+            if url!=existing.get("source"):
                 sources=existing.setdefault("other_sources",[])
                 if url not in sources:sources.append(url)
             return "existing"
@@ -99,27 +99,75 @@ def ingest_search_report(db, report):
 
 
 def forms(value):
+    """Keep full names plus useful partial forms, including numeric editions."""
     text=unicodedata.normalize("NFKC",value).strip()
-    compact=re.sub(r"[\[\]()·:–—_/-]+"," ",text)
+    compact=re.sub(r"[\\[\\]()·:–—_/-]+"," ",text)
     compact=" ".join(compact.split())
-    strong=[w for w in compact.split() if len(w)>2 and w.casefold() not in STOP]
+    strong=[w for w in compact.split()
+            if (len(w)>2 or w.isdecimal()) and w.casefold() not in STOP]
     variants=[text,compact]
-    if len(strong)>=2:variants.append(" ".join(strong))
-    if len(strong)>=3:variants.append(" ".join(strong[-3:]))
-    return list(dict.fromkeys(x for x in variants if len(key(x))>=5))
+    if strong:
+        variants.append(" ".join(strong))
+    if len(strong)>=3:
+        variants.extend((" ".join(strong[:2])," ".join(strong[-2:])))
+    # A partial volume query must retain the series name and exact number.
+    for match in re.finditer(r"(?i)\\b(artgravia|djawa)\\s*(?:vol(?:ume)?\\.?\\s*)?(\\d+)(?!\\d)",compact):
+        variants.append(match.group(1)+" "+match.group(2))
+    return list(dict.fromkeys(x for x in variants if len(key(x))>=3))
+
+
+def model_forms(value):
+    """Only derive spelling variants from recorded names, not invented aliases."""
+    original=unicodedata.normalize("NFKC",value).strip()
+    spaced=" ".join(re.sub(r"[_-]+"," ",original).split())
+    result=[original,spaced]
+    if " " in spaced:
+        result.append(spaced.replace(" ",""))
+        result.extend(w for w in spaced.split() if len(w)>=3 and w.isalpha())
+    return list(dict.fromkeys(x for x in result if key(x)))
+
+
+def quote(value):
+    return '"'+re.sub(r'["\\r\\n]+'," ",value).strip()+'"'
+
 
 def queries(db,model,album,cap=72):
     works=db.get("works",{}).get(model+":"+album,[])
     models=db.get("model_names",{}).get(model,[])
-    if not works or not models:return []
-    candidates=[]
-    for item in works:
-        for title in forms(item["name"]):
-            for name in models:
-                # Work anchored: a generic 'Yui' must not become a standalone identity search.
-                candidates.append('"'+name["name"]+'" "'+title+'"')
-            candidates.append('"'+title+'" '+("DJAWA" if model=="mimmi" else "심유이"))
-    return list(dict.fromkeys(candidates))[:cap]
+    if not works or not models or cap<=0:return []
+    # Breadth first across recorded aliases: the first long title must not
+    # exhaust the cap before later titles/languages are even represented.
+    titles=[forms(item["name"]) for item in works]
+    names=list(dict.fromkeys(unicodedata.normalize("NFKC",n["name"]).strip()
+                             for n in models if key(n["name"])))
+    expanded=list(dict.fromkeys(v for n in names for v in model_forms(n)))
+    primary=[group[0] for group in titles if group]
+    variants=list(dict.fromkeys(v for group in titles for v in group[1:]
+                                if v not in primary))
+    if not names or not primary:return []
+    result=[]
+    seen=set()
+    def add(q):
+        if q not in seen and len(result)<cap:
+            seen.add(q)
+            result.append(q)
+    # Cover every observed title and model name early, not just Cartesian
+    # order where all the first title's variants precede the next alias.
+    for i in range(max(len(primary),len(names))):
+        add(quote(names[i%len(names)])+" "+quote(primary[i%len(primary)]))
+    for i,title in enumerate(primary):
+        add(quote(names[i%len(names)])+" "+title.replace('"'," "))
+    for i,title in enumerate(variants):
+        add(quote(names[i%len(names)])+" "+title.replace('"'," "))
+    for i,name in enumerate(expanded):
+        add(quote(name)+" "+quote(primary[i%len(primary)]))
+    # Fill remaining capacity with exact and broader combinations.
+    for title in list(dict.fromkeys(primary+variants)):
+        for name in expanded:
+            add(quote(name)+" "+quote(title))
+            add(quote(name)+" "+title.replace('"'," "))
+            if len(result)>=cap:return result
+    return result
 
 def main():
     parser=argparse.ArgumentParser()
