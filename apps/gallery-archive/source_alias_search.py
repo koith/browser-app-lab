@@ -201,52 +201,76 @@ def crawl_names(db,model,offset=0,per_work=3,max_pages=12,session=None,delay=.5,
         if not 1<=work_budget<=80:
             raise ValueError('INVALID_NAME_WORK_BUDGET')
         work_ids=rotated_work_scope(work_ids,offset,per_work,work_budget)
+    # Store only parsed text and status, not whole HTML. The same public
+    # URL can be checked independently against multiple work IDs without
+    # repeatedly downloading or parsing its article in this run.
+    source_cache={}
+    def read_source(url):
+        if url not in source_cache:
+            html,state=load_html(session,url)
+            headings=source_headings(html) if html is not None else None
+            source_cache[url]=(headings,state)
+            status["source_http_requests"]+=1
+        else:
+            status["source_cache_hits"]+=1
+        return source_cache[url]
+
     per_album_pages=max(1,max_pages//max(1,len(work_ids)))
-    for work in work_ids:
+    engines=list(ENGINES.items())
+    for work_index,work in enumerate(work_ids):
         checked_this_work=0
         album=work.split(":",1)[1]
         terms=queries(db,model,album)
         if not terms:continue
-        # Persistent external workflow-run number rotates the spelling candidates.
+        # Rotate both spellings and engine priority across runs/works.
         selected=[terms[((offset//max(1,per_work))+i)%len(terms)] for i in range(min(per_work,len(terms)))]
         approved=[]
         observed=[]
-        for term in selected:
-            for engine,(endpoint,parameter) in ENGINES.items():
+        term_count=0
+        engine_query_count=0
+        for term_index,term in enumerate(selected):
+            term_count+=1
+            # Retrieve search result lists first, then interleave their
+            # candidates. The first engine must not consume the entire
+            # source-page allowance before alternatives are even queried.
+            rotation=(offset//max(1,per_work)+work_index+term_index)%max(1,len(engines))
+            ordered=engines[rotation:]+engines[:rotation]
+            streams=[]
+            for engine,(endpoint,parameter) in ordered:
                 html,state=load_html(session,endpoint+"?"+urlencode({parameter:term}))
+                engine_query_count+=1
                 status["search_"+state]+=1
-                if html is None:continue
-                for result in hits_from_html(html,engine):
-                    url=result["url"]
-                    # A publisher page can appear as a hit for several
-                    # editions. Rejecting it for work A must not prevent
-                    # re-checking it for work B. De-duplicate within EACH
-                    # work, not across the entire model catalog.
-                    if (work,url) in visited_urls or not https_page(url):continue
-                    # URL candidates cannot pass merely on a search title; open source.
-                    # Search engines frequently use translated, shortened or
-                    # generic card titles. Inspect a bounded *actual article*
-                    # before dismissing the lead; never use snippets as identity
-                    # proof and never import a neighboring model's images.
-                    if checked_this_work>=per_album_pages:break
-                    visited_urls.add((work,url))
-                    checked_this_work+=1
-                    source_html,state=load_html(session,url)
-                    status["source_"+state]+=1
-                    if source_html is None:continue
-                    heading,context=source_headings(source_html)
-                    if not page_matches(work,heading,context):continue
-                    approved.append(url)
-                    hosts.add(urlsplit(url).hostname)
-                    observed.append({"album_id":album,"model":model,
-                                     "name":heading[:220],"source":url,
-                                     "proof":"unique_named_work_page_model_and_edition"})
-                if checked_this_work>=per_album_pages:break
+                if html is not None:
+                    streams.append(iter(hits_from_html(html,engine)))
                 if delay:time.sleep(delay)
+            while streams and checked_this_work<per_album_pages:
+                next_streams=[]
+                for stream in streams:
+                    if checked_this_work>=per_album_pages:break
+                    for result in stream:
+                        url=result["url"]
+                        if (work,url) in visited_urls or not https_page(url):continue
+                        visited_urls.add((work,url))
+                        checked_this_work+=1
+                        headings,state=read_source(url)
+                        status["source_"+state]+=1
+                        if headings is not None:
+                            heading,context=headings
+                            if page_matches(work,heading,context):
+                                approved.append(url)
+                                hosts.add(urlsplit(url).hostname)
+                                observed.append({"album_id":album,"model":model,
+                                                 "name":heading[:220],"source":url,
+                                                 "proof":"unique_named_work_page_model_and_edition"})
+                        next_streams.append(stream)
+                        break
+                streams=next_streams
             if checked_this_work>=per_album_pages:break
         results.append({"id":album,"title":db["works"][work][0]["name"],
                         "urls":list(dict.fromkeys(approved)),
-                        "observations":observed,"query_count":len(selected)})
+                        "observations":observed,"query_count":term_count,
+                        "engine_query_count":engine_query_count,
+                        "source_pages_checked":checked_this_work})
     # Every newly useful site is searched again for both tracked models.
     # This second pass is bounded and rotates through ALL observed model names.
     cross_site=[]
@@ -268,13 +292,13 @@ def crawl_names(db,model,offset=0,per_work=3,max_pages=12,session=None,delay=.5,
                 for hit in hits_from_html(search_html,"bing")[:8]:
                     target=hit["url"]
                     if not https_page(target) or urlsplit(target).hostname!=site:continue
+                    # Read once, compare locally with every registered work.
+                    # A failed URL must not cause one network request per work.
+                    headings,source_status=read_source(target)
+                    status["site_source_"+source_status]+=1
+                    if headings is None:continue
+                    heading,context=headings
                     for work in [x for x in db["works"] if x.startswith(other_model+":")]:
-                        # Same principle for cross-site sources: a translated
-                        # search card cannot veto exact edition proof on-page.
-                        body,source_status=load_html(session,target)
-                        status["site_source_"+source_status]+=1
-                        if body is None:continue
-                        heading,context=source_headings(body)
                         if not page_matches(work,heading,context):continue
                         match={"model":other_model,"work":work,"source":target,
                                "observed_name":heading[:220],
