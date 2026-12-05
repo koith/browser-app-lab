@@ -41,6 +41,8 @@ def main():
     sample["works"]["demo:book"][0]["proof"]="owner_catalog_work_title"
     assert observe(sample,"demo","book","ArtGravia Vol. 663 Blue Winter Portrait",
         "https://example.org/book","verified",True)=="existing"
+    assert sample["works"]["demo:book"][0]["source"]=="https://example.org/book"
+    assert sample["works"]["demo:book"][0]["proof"]=="verified"
 
     n=len(db["works"]["mimmi:djawa-pop-kitty-party"])
     assert observe(db,"mimmi","djawa-pop-kitty-party","Mimmi Kitty Party",
