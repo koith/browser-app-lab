@@ -3555,6 +3555,18 @@
           "source_url": "",
           "quality": "direct_public_original_bytes_not_publisher_master_verified",
           "numbering_provenance": "archive_append_order_not_publisher_number"
+        },
+        {
+          "number": 112,
+          "url": "stored-albums/djawa-asuna-the-maid/14156f42de024af50d1f.jpg",
+          "sha256": "14156f42de024af50d1f3e463bc7a7f87c0bb118bcf68b139c636fbd81179f99",
+          "bytes": 34574,
+          "width": 320,
+          "height": 320,
+          "origin_page": "https://djawaphoto.com/portfolio/asuna-the-maid/",
+          "source_url": "",
+          "quality": "direct_public_original_bytes_not_publisher_master_verified",
+          "numbering_provenance": "archive_append_order_not_publisher_number"
         }
       ],
       "status": "public_previews_only_not_complete"
@@ -38049,6 +38061,42 @@
           "source_url": "",
           "quality": "direct_public_original_bytes_not_publisher_master_verified",
           "numbering_provenance": "archive_append_order_not_publisher_number"
+        },
+        {
+          "number": 100,
+          "url": "stored-albums/djawa-pop-kitty-party/729640b8dafe7bf3bd72.jpg",
+          "sha256": "729640b8dafe7bf3bd7274e54da577e488a0e412570b66e931817ca4f0763164",
+          "bytes": 12419337,
+          "width": 5760,
+          "height": 8640,
+          "origin_page": "https://djawaphoto.com/portfolio/pop-kitty-party/",
+          "source_url": "",
+          "quality": "direct_public_original_bytes_not_publisher_master_verified",
+          "numbering_provenance": "archive_append_order_not_publisher_number"
+        },
+        {
+          "number": 101,
+          "url": "stored-albums/djawa-pop-kitty-party/628cdeecc336d915a1a0.jpg",
+          "sha256": "628cdeecc336d915a1a05f4a8b12d1fd705e76e576ee517aac9d30e33a4cb8d3",
+          "bytes": 31904,
+          "width": 320,
+          "height": 320,
+          "origin_page": "https://djawaphoto.com/portfolio/pop-kitty-party/",
+          "source_url": "",
+          "quality": "direct_public_original_bytes_not_publisher_master_verified",
+          "numbering_provenance": "archive_append_order_not_publisher_number"
+        },
+        {
+          "number": 102,
+          "url": "stored-albums/djawa-pop-kitty-party/9714ce140f71e1d59225.jpg",
+          "sha256": "9714ce140f71e1d59225d36c7330170c42f4fd4158479621e3724c0ec750ecdc",
+          "bytes": 13802382,
+          "width": 5760,
+          "height": 8640,
+          "origin_page": "https://djawaphoto.com/portfolio/pop-kitty-party/",
+          "source_url": "",
+          "quality": "direct_public_original_bytes_not_publisher_master_verified",
+          "numbering_provenance": "archive_append_order_not_publisher_number"
         }
       ]
     },
@@ -38949,5 +38997,5 @@
       ]
     }
   ],
-  "physical_verified_image_count": 3726
+  "physical_verified_image_count": 3730
 }
