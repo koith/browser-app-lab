@@ -7,11 +7,11 @@
   "activeFocus": "P0-CHAT",
   "counts": {
     "total": 60,
-    "done": 49,
-    "in_progress": 10,
+    "done": 50,
+    "in_progress": 9,
     "todo": 1,
     "review_required": 0,
-    "remaining": 11
+    "remaining": 10
   },
   "openTasks": [
     {
@@ -29,14 +29,6 @@
       "title": "전투 발판 원작 실제 공간감·시점 보강",
       "status": "todo",
       "url": "https://github.com/koith/browser-app-lab/issues/1239"
-    },
-    {
-      "id": "DIE-02",
-      "issue": 1240,
-      "priority": "P0",
-      "title": "결과값별 하늘 낙하·통통 반동·착지 원본 애니",
-      "status": "in_progress",
-      "url": "https://github.com/koith/browser-app-lab/issues/1240"
     },
     {
       "id": "M05",
