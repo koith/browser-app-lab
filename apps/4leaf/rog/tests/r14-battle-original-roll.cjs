@@ -1,6 +1,8 @@
 'use strict';
 /* R14-B: original D6 roll on the battle podium, real resolveBattle path.
- * Desktop 800x600, iPhone 13 portrait and landscape. Per die it records
+ * Desktop 800x600 and iPhone 13 landscape (phones are landscape-only since
+ * 2026-11; portrait shows the rotate notice, covered by
+ * dice-landscape-webkit-release.cjs). Per die it records
  * every rendered source frame and checks:
  *  - frames come only from Dice/OBS.pak 1171: slot 20 keys, then slot 12
  *    keys, then the VERIFIED face (value-1), in that order;
@@ -13,7 +15,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {chromium,webkit,devices}=require('playwright');
 const base=process.env.FOURLEAF_TEST_URL||'http://127.0.0.1:8765/';
-const VIEWS=[['desktop-800x600',{viewport:{width:800,height:600}}],['iphone-portrait','iPhone 13'],['iphone-landscape','iPhone 13 landscape']];
+const VIEWS=[['desktop-800x600',{viewport:{width:800,height:600}}],['iphone-landscape','iPhone 13 landscape']];
 (async()=>{
  const engine=process.env.FOURLEAF_BROWSER==='webkit'?'webkit':'chromium';
  const browser=await (engine==='webkit'?webkit:chromium).launch(engine==='webkit'?{}:{args:['--no-sandbox']});

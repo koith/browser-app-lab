@@ -36,7 +36,10 @@ async function settled(page,sel){
   if(p.dataset.actorSourceLoad==='loading')return false;
   if(p.dataset.actorRig!=='original-obs-sprite')return true;
   const img=p.querySelector('img.leaf-chess-original-obs');
-  return Boolean(img&&img.complete&&img.naturalWidth>0&&img.getAttribute('src'))},sel,{timeout:8000}).catch(()=>{});
+  return Boolean(img&&img.complete&&img.naturalWidth>0&&img.getAttribute('src'))},sel,{timeout:20000}).catch(()=>{});
+ // CI WebKit decodes a cold frame PNG late (11-28: 0050 walk-right, 0055
+ // walk-away failed at 8 s on different cards each run); 20 s still
+ // reports a frame that never decodes as a defect.
 }
 function readState(sel){
  const p=document.querySelector(sel);if(!p)return null;

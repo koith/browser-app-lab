@@ -10,7 +10,7 @@ const path=require('node:path');
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  try{
-  const page=await browser.newPage({viewport:{width:390,height:844},
+  const page=await browser.newPage({viewport:{width:844,height:390},
    deviceScaleFactor:2,isMobile:true,hasTouch:true,serviceWorkers:'block'});
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
   await page.addInitScript(()=>{window.LEAF_CENTRAL_API_URL='';});
@@ -51,10 +51,15 @@ const path=require('node:path');
    const horizontal=[],vertical=[];
    for(let i=0;i<dims.length;i++)for(let j=0;j<i;j++){
     const a=dims[i],b=dims[j],dx=Math.abs(a.x-b.x),dy=Math.abs(a.y-b.y);
+    // Odd-q hex, measured in board.jpg/battle.jpg (BRD-01): a column step is
+    // 105/145 of a tile across and 40/97 down; a row step is 80/97 down.
+    // Screen units, so the check holds at any phone scale.
     if(dx===1&&dy===0)horizontal.push({
-     ids:[a.index,b.index],gap:Math.abs(a.rect.x-b.rect.x)-a.rect.width});
+     ids:[a.index,b.index],err:Math.max(Math.abs(Math.abs(a.rect.x-b.rect.x)-a.rect.width*105/145),
+      Math.abs(Math.abs(a.rect.y-b.rect.y)-a.rect.height*40/97))});
     if(dx===0&&dy===1)vertical.push({
-     ids:[a.index,b.index],gap:Math.abs(a.rect.y-b.rect.y)-a.rect.height});
+     ids:[a.index,b.index],err:Math.max(Math.abs(Math.abs(a.rect.y-b.rect.y)-a.rect.height*80/97),
+      Math.abs(a.rect.x-b.rect.x))});
    }
    return {
     count:board.length,sourceCells:source.length,
@@ -80,12 +85,12 @@ const path=require('node:path');
   assert.ok(proof.nativeSizes,'all tile artwork has exact source 145x97 dimensions');
   assert.ok(proof.horizontal.length>=10,'actual horizontal DMP source neighbors audited');
   assert.ok(proof.vertical.length>=10,'actual vertical DMP source neighbors audited');
-  assert.ok(proof.horizontal.every(x=>x.gap>0),
-   'screenshot regression: 145px horizontal neighbors must NOT overlap '+JSON.stringify(proof.horizontal.filter(x=>x.gap<=0)));
-  assert.ok(proof.vertical.every(x=>x.gap>0),
-   '97px vertical neighbors must NOT overlap');
-  assert.ok(proof.pitch.x>=145&&proof.pitch.y>=97,
-   'DMP source artwork cannot be more tightly pitched than its real dimensions');
+  assert.ok(proof.horizontal.every(x=>x.err<=1.5),
+   'column neighbours sit on the original 105x40 hex step '+JSON.stringify(proof.horizontal.filter(x=>x.err>1.5)));
+  assert.ok(proof.vertical.every(x=>x.err<=1.5),
+   'row neighbours sit on the original 80 px hex row step '+JSON.stringify(proof.vertical.filter(x=>x.err>1.5)));
+  assert.ok(proof.pitch.x===105&&proof.pitch.y===80&&proof.pitch.oddColumnDrop===40,
+   'camera uses the 105x80 (+40) projection measured in board.jpg/battle.jpg');
   assert.equal(proof.actors.length,2,'no bogus non-player actor');
   assert.ok(proof.actors.every(a=>a.cssRigVisible==='none'&&
     (a.rig==='original-obs-sprite'?a.native?.includes('/OBS/')&&a.nativeReady:

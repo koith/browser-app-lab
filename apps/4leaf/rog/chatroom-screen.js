@@ -101,6 +101,11 @@
   // The body reaches the head: the 75x141 Registry canvas has ~13px of
   // transparent rows above the hair (measured on the source PNGs).
   const head=ir.t+13;
+  // A long (wrapped) message would run past the head and lose its tail.
+  // Grow it upward instead, so the tail still points at the speaker
+  // (INFERRED: the captures only show one- and two-line balloons).
+  const raised=top+h+6>=head&&head-7-h>=0;
+  if(raised)top=Math.round(head-7-h);
   bubble.dataset.tail=String(top+h+6<head);
   bubble.dataset.tailX=String(Math.round(cx-left));
   Object.assign(bubble.style,{left:left+'px',top:top+'px',width:w+'px',height:h+'px'});
@@ -109,7 +114,7 @@
   // the speaker's own tag rides on the balloon top, like the capture
   const label=bubble.querySelector('.leaf-speech-tag');
   label.textContent=tag.textContent;
-  label.style.left=Math.round(tr.l-left)+'px';label.style.top=Math.round(tr.t-top)+'px';
+  label.style.left=Math.round(tr.l-left)+'px';label.style.top=(raised?PAD_TOP:Math.round(tr.t-top))+'px';
   label.style.width=Math.ceil(tr.w)+'px';label.style.height=Math.ceil(tr.h)+'px';
   const cs=getComputedStyle(tag);
   for(const p of ['font','color','background','borderTop','borderRight','borderBottom','borderLeft','borderRadius','textShadow','lineHeight','letterSpacing','boxShadow','textAlign','paddingLeft','paddingRight'])label.style[p]=cs[p];
