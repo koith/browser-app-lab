@@ -38145,6 +38145,42 @@
           "source_url": "",
           "quality": "direct_public_original_bytes_not_publisher_master_verified",
           "numbering_provenance": "archive_append_order_not_publisher_number"
+        },
+        {
+          "number": 107,
+          "url": "stored-albums/djawa-pop-kitty-party/850e99226777194954d7.jpg",
+          "sha256": "850e99226777194954d794e2435eea3a4fc04e9721b28d3e83489fc9240b174e",
+          "bytes": 46867,
+          "width": 320,
+          "height": 320,
+          "origin_page": "https://djawaphoto.com/portfolio/pop-kitty-party/",
+          "source_url": "",
+          "quality": "direct_public_original_bytes_not_publisher_master_verified",
+          "numbering_provenance": "archive_append_order_not_publisher_number"
+        },
+        {
+          "number": 108,
+          "url": "stored-albums/djawa-pop-kitty-party/240498f7b26939af7da3.jpg",
+          "sha256": "240498f7b26939af7da3502b69f608bb6ee3edc39494c4398851e1fadcbaadc3",
+          "bytes": 13827027,
+          "width": 5760,
+          "height": 8640,
+          "origin_page": "https://djawaphoto.com/portfolio/pop-kitty-party/",
+          "source_url": "",
+          "quality": "direct_public_original_bytes_not_publisher_master_verified",
+          "numbering_provenance": "archive_append_order_not_publisher_number"
+        },
+        {
+          "number": 109,
+          "url": "stored-albums/djawa-pop-kitty-party/255ea1660c55b68f420c.jpg",
+          "sha256": "255ea1660c55b68f420cb1a2b3f23cd23f828264e1af0ffebc3253df04d3f5ee",
+          "bytes": 14760489,
+          "width": 5760,
+          "height": 8640,
+          "origin_page": "https://djawaphoto.com/portfolio/pop-kitty-party/",
+          "source_url": "",
+          "quality": "direct_public_original_bytes_not_publisher_master_verified",
+          "numbering_provenance": "archive_append_order_not_publisher_number"
         }
       ]
     },
@@ -39045,5 +39081,5 @@
       ]
     }
   ],
-  "physical_verified_image_count": 3734
+  "physical_verified_image_count": 3737
 }
