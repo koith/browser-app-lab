@@ -212,3 +212,35 @@ html[data-leaf-phone-fit="landscape"] #app.app-classic-dice #game #roll-btn{
  white-space:nowrap!important;
  touch-action:manipulation!important;
 }
+
+/* 2026-12-08 landscape phone touch targets. The 800x600 battle frame is
+ * drawn at ~0.64 and the 794x404 lobby at ~0.88 on an 844x390 phone, which
+ * left the source ROLL (74x53) at 59x31 and READY (105x33) at 92x29 CSS px,
+ * under the 44 px touch minimum. A transparent border enlarges only the
+ * tappable box: absolutely positioned art stays inside the unchanged padding
+ * box, at the same place and size as the original. */
+html[data-leaf-phone-fit="landscape"] #app.app-classic-dice #game #dice-source-roll{
+ border:solid transparent!important;
+ border-width:10px 11px!important;
+ width:96px!important;height:73px!important;
+ bottom:-1px!important;
+ background-clip:padding-box!important;
+}
+html[data-leaf-phone-fit="landscape"] #lobby .dice-native-stage #start-game{
+ border:solid transparent!important;
+ border-width:12px 5px!important;
+ left:519px!important;top:349px!important;
+ width:115px!important;height:57px!important;
+ box-sizing:border-box!important;
+}
+/* Same for the map's "+ 방 만들기" (53x21 CSS px on an 844x390 phone). */
+html[data-leaf-phone-fit="landscape"] #social-new-room{
+ border-top:8px solid transparent!important;
+ border-bottom:8px solid transparent!important;
+ margin-top:-8px!important;margin-bottom:-8px!important;
+ background-clip:padding-box!important;
+}
+/* Room pins on the chat map: 11 px room names are unreadable once the
+ * frame is scaled for a phone; keep the portrait layout's legibility floor. */
+html[data-leaf-phone-fit="landscape"] #rooms #social-directory-list .social-directory-row b{font-size:14px!important;line-height:1.15!important}
+html[data-leaf-phone-fit="landscape"] #rooms #social-directory-list .social-directory-row small{font-size:12px!important}

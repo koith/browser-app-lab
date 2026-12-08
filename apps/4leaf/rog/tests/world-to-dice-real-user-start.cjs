@@ -106,7 +106,9 @@ const warmPwa=process.env.FOURLEAF_SW_ENABLED==='1';
   // On a narrow phone the original 794px ROOM is enlarged for readability.
   // READY lives in its real source pixel position; the user first taps
   // the visible focus control, never a hidden route/game-start shortcut.
-  if(phone)await press(page.locator('#dice-room-ready-focus'));
+  // Landscape phones (the only supported phone orientation) show the whole
+  // room, so the portrait-only READY focus control stays hidden there.
+  if(phone&&await page.locator('#dice-room-ready-focus').isVisible())await press(page.locator('#dice-room-ready-focus'));
   await press(page.locator('#start-game'));
   await page.waitForTimeout(350);state=await inspect('ready-tap-game-start');
   assert.equal(state.route,'game',

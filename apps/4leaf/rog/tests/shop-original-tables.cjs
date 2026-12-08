@@ -14,6 +14,10 @@ const BOX={normal:[272,147,111,90],valuable:[430,142,160,123]};
   await page.goto(process.env.FOURLEAF_TEST_URL||'file://'+path.resolve(__dirname,'../index.html'));
   await page.waitForFunction(()=>window.__ROG_TEST__&&window.__LEAF_SHOP_STAGE__);
   await page.evaluate(()=>window.__ROG_TEST__.go('shop'));
+  // This test checks the recovered 2002 CardShop tables; since SHOP-02 the
+  // shop opens on the 2004 layout, so select the 2002 era explicitly.
+  await page.waitForFunction(()=>window.__LEAF_SHOP_ERA__);
+  await page.evaluate(()=>window.__LEAF_SHOP_ERA__.setEra('2002'));
   // WebKit can lay out the native CardShop scene after the first viewport
   // transition. Never divide anchors by a 0 scale during frame hydration.
   await page.waitForFunction(()=>{

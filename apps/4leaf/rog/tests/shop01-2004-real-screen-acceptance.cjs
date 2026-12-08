@@ -119,7 +119,9 @@ const approx=(got,want,name,tol=4)=>assert.ok(Math.abs(got-want)<=tol, name+' na
   assert.equal(await page.locator('#shop-grid .shop-card:not(.shop-empty)').count(),0,
    'historical issued Rare roster must not be fabricated');
   assert.equal(await page.locator('#shop-buy').isDisabled(),true);
-  await page.locator('#shop .group-tab[data-group="all"]').click();
+  // The 2004 screen has only NORMAL / VALUABLE / RARE tabs (no "all");
+  // buy from NORMAL, where the issued roster lives.
+  await page.locator('#shop .group-tab[data-group="normal"]').click();
   const beforeGP=await page.locator('#shop-gp').textContent();
   const first=page.locator('#shop-grid .shop-card[data-owned="false"]').first();
   assert.ok(await first.count(),'need a real unowned source actor in 8 slots');
