@@ -235,9 +235,9 @@ html[data-leaf-phone-fit="landscape"] #lobby .dice-native-stage #start-game{
 }
 /* Same for the map's "+ 방 만들기" (53x21 CSS px on an 844x390 phone). */
 html[data-leaf-phone-fit="landscape"] #social-new-room{
- border-top:8px solid transparent!important;
- border-bottom:8px solid transparent!important;
- margin-top:-8px!important;margin-bottom:-8px!important;
+ border-top:11px solid transparent!important;
+ border-bottom:11px solid transparent!important;
+ margin-top:-11px!important;margin-bottom:-11px!important;
  background-clip:padding-box!important;
 }
 /* Room pins on the chat map: 11 px room names are unreadable once the
