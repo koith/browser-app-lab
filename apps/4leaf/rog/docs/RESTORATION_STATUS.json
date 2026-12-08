@@ -4,11 +4,11 @@
   "legacyEvidence": "apps/4leaf/rog/docs/RESTORATION_LEDGER.json",
   "counts": {
     "total": 60,
-    "done": 45,
+    "done": 48,
     "in_progress": 11,
     "todo": 1,
-    "review_required": 3,
-    "remaining": 15
+    "review_required": 0,
+    "remaining": 12
   },
   "tasks": [
     {
@@ -61,8 +61,8 @@
       "issue": 1238,
       "title": "카메라 투영·발판 크기 원본 시점 맞춤",
       "priority": "P0",
-      "status": "review_required",
-      "acceptance": "closed-without-acceptance",
+      "status": "done",
+      "acceptance": "accepted-with-evidence",
       "url": "https://github.com/koith/browser-app-lab/issues/1238"
     },
     {
@@ -457,8 +457,8 @@
       "issue": 1242,
       "title": "원작 특수칸·이벤트 데이터 검증",
       "priority": "P0",
-      "status": "review_required",
-      "acceptance": "closed-without-acceptance",
+      "status": "done",
+      "acceptance": "accepted-with-evidence",
       "url": "https://github.com/koith/browser-app-lab/issues/1242"
     },
     {
@@ -493,8 +493,8 @@
       "issue": 1241,
       "title": "구매·판매·GP·장착 카드 원본 룰 검증",
       "priority": "P1",
-      "status": "review_required",
-      "acceptance": "closed-without-acceptance",
+      "status": "done",
+      "acceptance": "accepted-with-evidence",
       "url": "https://github.com/koith/browser-app-lab/issues/1241"
     },
     {

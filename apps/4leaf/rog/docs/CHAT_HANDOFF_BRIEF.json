@@ -7,11 +7,11 @@
   "activeFocus": "P0-CHAT",
   "counts": {
     "total": 60,
-    "done": 45,
+    "done": 48,
     "in_progress": 11,
     "todo": 1,
-    "review_required": 3,
-    "remaining": 15
+    "review_required": 0,
+    "remaining": 12
   },
   "openTasks": [
     {
@@ -21,14 +21,6 @@
       "title": "체스맨 카드 초상화(CardData chm_N) 원본 근거 매핑",
       "status": "in_progress",
       "url": "https://github.com/koith/browser-app-lab/issues/1244"
-    },
-    {
-      "id": "BRD-01",
-      "issue": 1238,
-      "priority": "P0",
-      "title": "카메라 투영·발판 크기 원본 시점 맞춤",
-      "status": "review_required",
-      "url": "https://github.com/koith/browser-app-lab/issues/1238"
     },
     {
       "id": "BTL-04",
@@ -109,22 +101,6 @@
       "title": "원작 복원 최종 화면·기능 수용 게이트",
       "status": "in_progress",
       "url": "https://github.com/koith/browser-app-lab/issues/1236"
-    },
-    {
-      "id": "RULE-01",
-      "issue": 1242,
-      "priority": "P0",
-      "title": "원작 특수칸·이벤트 데이터 검증",
-      "status": "review_required",
-      "url": "https://github.com/koith/browser-app-lab/issues/1242"
-    },
-    {
-      "id": "SHOP-02",
-      "issue": 1241,
-      "priority": "P1",
-      "title": "구매·판매·GP·장착 카드 원본 룰 검증",
-      "status": "review_required",
-      "url": "https://github.com/koith/browser-app-lab/issues/1241"
     },
     {
       "id": "SRC-01",
