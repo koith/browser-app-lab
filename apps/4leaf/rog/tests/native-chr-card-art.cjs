@@ -33,6 +33,9 @@ const {chromium,webkit}=require('playwright');
     'no-verified-CardData-portrait');
   }
   await page.locator('[data-route="shop"]').first().click();
+  // nine cards = the 2002 CardShop page; 2004 (default since SHOP-02) shows 8
+  await page.waitForFunction(()=>window.__LEAF_SHOP_ERA__);
+  await page.evaluate(()=>window.__LEAF_SHOP_ERA__.setEra('2002'));
   await page.waitForFunction(()=>{
    const imgs=[...document.querySelectorAll('#shop-grid .shop-card:not(.shop-empty) img')];
    return imgs.length===9&&imgs.every(i=>i.complete&&i.naturalWidth>0);
@@ -49,6 +52,8 @@ const {chromium,webkit}=require('playwright');
   await broken.route('**/original/OBS/**/*.png',r=>r.abort('failed'));
   await broken.goto(base,{waitUntil:'domcontentloaded'});
   await broken.locator('[data-route="shop"]').first().click();
+  await broken.waitForFunction(()=>window.__LEAF_SHOP_ERA__);
+  await broken.evaluate(()=>window.__LEAF_SHOP_ERA__.setEra('2002'));
   await broken.waitForFunction(()=>{
    const imgs=[...document.querySelectorAll('#shop-grid .shop-card:not(.shop-empty) img')];
    return imgs.length===9&&imgs.every(i=>i.complete&&i.naturalWidth>0&&

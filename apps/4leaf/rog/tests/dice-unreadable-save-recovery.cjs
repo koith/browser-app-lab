@@ -10,7 +10,7 @@ const engine=process.env.FOURLEAF_BROWSER==='webkit'?webkit:chromium;
 const mobile=process.env.FOURLEAF_MOBILE==='1';
 (async()=>{
  const browser=await engine.launch({headless:true,...(engine===chromium?{args:['--no-sandbox']}:{})});
- const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1280,height:900},
+ const page=await browser.newPage({viewport:mobile?{width:844,height:390}:{width:1280,height:900},
   isMobile:mobile,hasTouch:mobile,serviceWorkers:'block'});
  const raw1='{"version":5,"players":[{"id":0},';
  const raw2='{"pending":[';
