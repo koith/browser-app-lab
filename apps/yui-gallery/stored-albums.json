@@ -777,6 +777,18 @@
           "source_url": "",
           "quality": "direct_public_original_bytes_not_publisher_master_verified",
           "numbering_provenance": "archive_append_order_not_publisher_number"
+        },
+        {
+          "number": 499,
+          "url": "stored-albums/public-yui-sns/6fbf33fb9a12531b484c.jpg",
+          "sha256": "6fbf33fb9a12531b484cb9ab5216e0c91916a426dd8c9b0f1ef5a192b61c36f7",
+          "bytes": 400532,
+          "width": 1366,
+          "height": 2048,
+          "origin_page": "https://teapawt.net/super_yuisan",
+          "source_url": "",
+          "quality": "direct_public_original_bytes_not_publisher_master_verified",
+          "numbering_provenance": "archive_append_order_not_publisher_number"
         }
       ]
     },
@@ -9857,5 +9869,5 @@
       ]
     }
   ],
-  "physical_verified_image_count": 721
+  "physical_verified_image_count": 722
 }
