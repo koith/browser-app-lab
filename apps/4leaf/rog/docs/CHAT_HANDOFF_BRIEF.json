@@ -7,11 +7,11 @@
   "activeFocus": "P0-CHAT",
   "counts": {
     "total": 60,
-    "done": 48,
-    "in_progress": 11,
+    "done": 49,
+    "in_progress": 10,
     "todo": 1,
     "review_required": 0,
-    "remaining": 12
+    "remaining": 11
   },
   "openTasks": [
     {
@@ -37,14 +37,6 @@
       "title": "결과값별 하늘 낙하·통통 반동·착지 원본 애니",
       "status": "in_progress",
       "url": "https://github.com/koith/browser-app-lab/issues/1240"
-    },
-    {
-      "id": "M04",
-      "issue": 1229,
-      "priority": "P0",
-      "title": "주잔 DMP·TIS 보드 복원",
-      "status": "in_progress",
-      "url": "https://github.com/koith/browser-app-lab/issues/1229"
     },
     {
       "id": "M05",

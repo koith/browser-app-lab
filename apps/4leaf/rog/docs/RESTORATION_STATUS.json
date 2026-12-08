@@ -4,11 +4,11 @@
   "legacyEvidence": "apps/4leaf/rog/docs/RESTORATION_LEDGER.json",
   "counts": {
     "total": 60,
-    "done": 48,
-    "in_progress": 11,
+    "done": 49,
+    "in_progress": 10,
     "todo": 1,
     "review_required": 0,
-    "remaining": 12
+    "remaining": 11
   },
   "tasks": [
     {
@@ -313,8 +313,8 @@
       "issue": 1229,
       "title": "주잔 DMP·TIS 보드 복원",
       "priority": "P0",
-      "status": "in_progress",
-      "acceptance": "open",
+      "status": "done",
+      "acceptance": "accepted-with-evidence",
       "url": "https://github.com/koith/browser-app-lab/issues/1229"
     },
     {
