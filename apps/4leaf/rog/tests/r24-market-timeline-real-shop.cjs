@@ -47,7 +47,11 @@ for(const [name,[before,after]] of Object.entries(expected)){
   await page.goto(process.env.FOURLEAF_TEST_URL||'http://127.0.0.1:8765/');
   await page.waitForFunction(()=>window.__ROG_TEST__&&window.__LEAF_HISTORIC_MARKET__);
   await page.locator('[data-route="shop"]').first().click();
-  await page.waitForSelector('#shop:not(.hidden) #shop-market-date');
+  // the 2003 market-date control now sits in the MainFrame toolbar
+  await page.waitForSelector('#shop:not(.hidden)');
+  await page.waitForSelector('#shop-market-date',{state:'visible'});
+  // the scan below uses the 2002 "all" tab; 2004 is the default since SHOP-02
+  await page.locator('#shop-era-toggle button[data-era="2002"]').click();
   assert.equal(await page.locator('#shop-market-date').inputValue(),'2003-01-05');
   let jan05=await readCards();
   assert.ok(Object.keys(jan05).length>=90,'real source card inventory is rendered');

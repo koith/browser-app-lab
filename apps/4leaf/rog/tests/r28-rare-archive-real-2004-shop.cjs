@@ -16,6 +16,10 @@ const {chromium,webkit}=require('playwright');
   await page.waitForFunction(()=>window.__LEAF_SHOP_ERA__&&window.__ROG_TEST__);
   await page.locator('[data-route="shop"]').first().click();
   await page.waitForSelector('#shop:not(.hidden)');
+  // Since SHOP-02 the shop opens on 2004; this test starts from the 2002
+  // CardShop and then switches, so it selects 2002 first.
+  assert.equal(await page.evaluate(()=>window.__LEAF_SHOP_ERA__.getState().era),'2004','2004 is the default era');
+  await page.locator('#shop-era-toggle button[data-era="2002"]').click();
   const first=await page.evaluate(()=>({
    era:window.__LEAF_SHOP_ERA__.getState(),
    tabs:[...document.querySelectorAll('#shop .group-tab')].map(b=>({group:b.dataset.group,visible:getComputedStyle(b).display!=='none'})),
