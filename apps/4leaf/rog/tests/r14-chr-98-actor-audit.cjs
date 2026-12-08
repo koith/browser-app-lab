@@ -105,7 +105,11 @@ function readState(sel){
      const exp=n?window.__LEAF_NATIVE_CARD_ACTIONS__.sequenceFor(n,p.dataset.chessmanId,action,travel,{duel:false,rest:travel}):null;
      return exp?{expected:exp.map(f=>f.index),expectedMirror:Boolean(exp.mirror),expectedTable:exp.table,expectedSlot:exp.nativeSlot||null,evidence:exp.nativeEvidence}:{expected:null}},[sel,action,travel]);
     await settled(page,sel);
-    const got=await page.evaluate(readState,sel);
+    let got=await page.evaluate(readState,sel);
+    // WebKit can report the previous frame's element mid-swap (naturalWidth
+    // 0) on a different card each run; read once more after it settles. A
+    // frame that never decodes still fails.
+    if(ident.recovered&&(!got.img||!got.img.w)){await page.waitForTimeout(600);await settled(page,sel);got=await page.evaluate(readState,sel)}
     const key=action+(action==='walk'?'-'+travel:'');
     rec.states[key]={...got,...st};
     // defects
