@@ -9,7 +9,7 @@ const {chromium}=require('playwright');
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  const mobile=process.env.FOURLEAF_MOBILE==='1';
- const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1280,height:900},
+ const page=await browser.newPage({viewport:mobile?{width:844,height:390}:{width:1280,height:900},
   isMobile:mobile,hasTouch:mobile,serviceWorkers:'block'});
  const errors=[];page.on('pageerror',e=>errors.push(String(e)));
  try{

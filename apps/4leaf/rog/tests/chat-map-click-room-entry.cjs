@@ -9,7 +9,7 @@ const mobile=process.env.FOURLEAF_MOBILE==='1';
 const engine=process.env.FOURLEAF_BROWSER==='webkit'?webkit:chromium;
 (async()=>{
  const browser=await engine.launch({headless:true,args:engine===chromium?['--no-sandbox']:[]});
- const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1280,height:900},
+ const context=await browser.newContext({viewport:mobile?{width:844,height:390}:{width:1280,height:900},
   isMobile:mobile,hasTouch:mobile,serviceWorkers:'block'});
  const page=await context.newPage();const errors=[];
  page.on('pageerror',e=>errors.push(e.stack||String(e)));
@@ -54,16 +54,21 @@ const engine=process.env.FOURLEAF_BROWSER==='webkit'?webkit:chromium;
   if(mobile){
    assert.equal(await page.locator('#social-new-room').count(),1,
     'mobile map reuses exactly ONE original create button, not an obstructed clone');
-   assert.equal(await page.locator('#social-mobile-room-map #social-new-room').count(),1);
+   // The portrait-only mobile room map wrapper is not used on landscape
+   // phones (the only supported phone orientation); the create button then
+   // sits in the regular map and must still be one reachable control.
+   if(await page.locator('#social-mobile-room-map').count())
+    assert.equal(await page.locator('#social-mobile-room-map #social-new-room').count(),1);
    const createHit=await page.locator('#social-new-room').evaluate(el=>{
     const r=el.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
     return {width:r.width,height:r.height,reachable:hit===el||el.contains(hit)};
    });
    assert.ok(createHit.width>=40&&createHit.height>=30&&createHit.reachable,
     'real create must have a reachable physical mobile touch target: '+JSON.stringify(createHit));
-   assert.equal(await page.locator('#social-mobile-room-map #social-map-viewport').count(),1,
+   const wrap=(await page.locator('#social-mobile-room-map').count())?'#social-mobile-room-map ':'';
+   assert.equal(await page.locator(wrap+'#social-map-viewport').count(),1,
     'mobile must preserve the original draggable map viewport');
-   const pins=page.locator('#social-mobile-room-map #social-directory-list .social-directory-row');
+   const pins=page.locator(wrap+'#social-directory-list .social-directory-row');
    assert.equal(await pins.count(),directory.rooms,'mobile map uses same room entities');
    const mobileReadable=await pins.first().evaluate(el=>{
     const rect=el.getBoundingClientRect();
@@ -95,7 +100,7 @@ const engine=process.env.FOURLEAF_BROWSER==='webkit'?webkit:chromium;
   await page.waitForFunction(()=>window.__LEAF_SOCIAL__?.getState().view==='directory');
   assert.ok(await page.locator('#social-image-frame .social-directory.web-estate-open').count(),
    'EXIT must go BACK to spatial map by default, not a list');
-  if(mobile)assert.equal(await page.locator('#social-mobile-room-map #social-directory-list .social-directory-row').count(),directory.rooms,
+  if(mobile)assert.equal(await page.locator(((await page.locator('#social-mobile-room-map').count())?'#social-mobile-room-map ':'')+'#social-directory-list .social-directory-row').count(),directory.rooms,
     'after EXIT mobile must return to all original live spatial map markers');
   const next=page.locator('#social-directory-list .social-directory-row').nth(1);
   const secondId=await next.getAttribute('data-room');

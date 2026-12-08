@@ -11,7 +11,7 @@ const mobile=process.env.FOURLEAF_MOBILE==='1';
 (async()=>{
  const browser=await browserType.launch({headless:true,...(browserType===chromium?{args:['--no-sandbox']}:{})});
  const page=await browser.newPage({
-  viewport:mobile?{width:390,height:844}:{width:1280,height:900},
+  viewport:mobile?{width:844,height:390}:{width:1280,height:900},
   isMobile:mobile,hasTouch:mobile,serviceWorkers:'block'
  });
  const errors=[];

@@ -218,6 +218,11 @@ const path=require('path');
  assert.ok(await host.locator('#shop:not(.hidden)').isVisible(),'native MainStreet card building enters working Magic Carden shop');
  // CardShop/cardshopback.png is a 794x404 native screen. Uniform scaling
  // must leave the original card backs visible beneath accessible controls.
+ // Since SHOP-02 the shop opens on the 2004 layout; this block checks the
+ // recovered 2002 CardShop source, so it selects that era explicitly.
+ await host.waitForFunction(()=>window.__LEAF_SHOP_ERA__,null,{timeout:9000});
+ assert.equal(await host.evaluate(()=>window.__LEAF_SHOP_ERA__.getState().era),'2004','shop opens on the 2004 era by default');
+ await host.evaluate(()=>window.__LEAF_SHOP_ERA__.setEra('2002'));
  await host.waitForFunction(()=>Number(document.querySelector('#shop-native-stage')?.dataset.scale)>0,null,{timeout:9000});
  const nativeShop=await host.evaluate(()=>{
   const viewport=document.querySelector('#shop .shop-scene'),stage=document.getElementById('shop-native-stage');

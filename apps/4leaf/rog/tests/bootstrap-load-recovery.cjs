@@ -10,7 +10,7 @@ const {chromium}=require('playwright');
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  const base=process.env.FOURLEAF_TEST_URL||'http://127.0.0.1:8765/';
  try{
-  const context=await browser.newContext({viewport:{width:390,height:844},
+  const context=await browser.newContext({viewport:{width:844,height:390},
    isMobile:true,hasTouch:true,serviceWorkers:'block'});
   const page=await context.newPage();
   let failures=0,visits=0;
@@ -39,7 +39,7 @@ const {chromium}=require('playwright');
   console.log('4LEAF_BOOT_RECOVERY_ONE_FAILURE_PASS',JSON.stringify({visits,failures}));
   await context.close();
 
-  const second=await browser.newContext({viewport:{width:390,height:844},
+  const second=await browser.newContext({viewport:{width:844,height:390},
    isMobile:true,hasTouch:true,serviceWorkers:'block'});
   const broken=await second.newPage();
   let brokenVisits=0;

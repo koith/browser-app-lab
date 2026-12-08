@@ -11,7 +11,7 @@ const mobile=process.env.FOURLEAF_MOBILE==='1';
 const engine=process.env.FOURLEAF_BROWSER==='webkit'?webkit:chromium;
 (async()=>{
  const browser=await engine.launch({headless:true,...(engine===chromium?{args:['--no-sandbox']}:{})});
- const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1280,height:900},
+ const page=await browser.newPage({viewport:mobile?{width:844,height:390}:{width:1280,height:900},
   isMobile:mobile,hasTouch:mobile,serviceWorkers:'block'});
  const errors=[];
  page.on('pageerror',e=>errors.push(e.stack||String(e)));

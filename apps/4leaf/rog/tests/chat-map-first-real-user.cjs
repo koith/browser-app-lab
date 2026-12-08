@@ -41,11 +41,14 @@ const phone=process.env.FOURLEAF_MOBILE==='1';
   assert.equal(state.terrain,'unverified','room coords are NOT original EXE source');
   assert.equal(state.capacity,200,'2002 v0.9 announced up to 200 distinct rooms per ChatTown');
   if(phone){
-   const mobile=await page.evaluate(()=>({
-    viewportInOverlay:!!document.querySelector('#social-mobile-room-map #social-map-viewport'),
+   // Portrait phones used a separate overlay (#social-mobile-room-map);
+   // landscape phones (the only supported orientation) keep the map in the
+   // original frame. Either way the live viewport and toggle must be there.
+   const mobile=await page.evaluate(()=>{const w=document.querySelector('#social-mobile-room-map')?'#social-mobile-room-map ':'';return {
+    viewportInOverlay:!!document.querySelector(w+'#social-map-viewport'),
     markerOnMap:getComputedStyle(document.querySelector('.social-directory-row')).position,
-    toggleInOverlay:!!document.querySelector('#social-mobile-room-map #social-web-estate-toggle')
-   }));
+    toggleInOverlay:!!document.querySelector(w+'#social-web-estate-toggle')
+   }});
    assert.equal(mobile.viewportInOverlay,true,'phone must show live draggable map, not a detached two-column room grid');
    assert.equal(mobile.markerOnMap,'absolute','phone room markers must occupy spatial positions in the map');
    assert.equal(mobile.toggleInOverlay,true,'map/list toggle must be reachable above the phone overlay');

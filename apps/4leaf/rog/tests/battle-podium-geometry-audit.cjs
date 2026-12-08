@@ -21,7 +21,6 @@ const {chromium,webkit,devices}=require('playwright');
 const base=process.env.FOURLEAF_TEST_URL||'http://127.0.0.1:8765/';
 const VIEWS=[
  {name:'desktop-800x600',viewport:{width:800,height:600}},
- {name:'iphone-portrait',device:'iPhone 13'},
  {name:'iphone-landscape',device:'iPhone 13 landscape'}
 ];
 const FOOT_TOL_Y=10, FOOT_TOL_X=14; // CSS px; WEB tolerance (INFERRED)

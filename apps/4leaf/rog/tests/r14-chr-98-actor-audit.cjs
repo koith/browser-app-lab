@@ -36,7 +36,10 @@ async function settled(page,sel){
   if(p.dataset.actorSourceLoad==='loading')return false;
   if(p.dataset.actorRig!=='original-obs-sprite')return true;
   const img=p.querySelector('img.leaf-chess-original-obs');
-  return Boolean(img&&img.complete&&img.naturalWidth>0&&img.getAttribute('src'))},sel,{timeout:8000}).catch(()=>{});
+  return Boolean(img&&img.complete&&img.naturalWidth>0&&img.getAttribute('src'))},sel,{timeout:20000}).catch(()=>{});
+ // CI WebKit decodes a cold frame PNG late (11-28: 0050 walk-right, 0055
+ // walk-away failed at 8 s on different cards each run); 20 s still
+ // reports a frame that never decodes as a defect.
 }
 function readState(sel){
  const p=document.querySelector(sel);if(!p)return null;
@@ -102,7 +105,11 @@ function readState(sel){
      const exp=n?window.__LEAF_NATIVE_CARD_ACTIONS__.sequenceFor(n,p.dataset.chessmanId,action,travel,{duel:false,rest:travel}):null;
      return exp?{expected:exp.map(f=>f.index),expectedMirror:Boolean(exp.mirror),expectedTable:exp.table,expectedSlot:exp.nativeSlot||null,evidence:exp.nativeEvidence}:{expected:null}},[sel,action,travel]);
     await settled(page,sel);
-    const got=await page.evaluate(readState,sel);
+    let got=await page.evaluate(readState,sel);
+    // WebKit can report the previous frame's element mid-swap (naturalWidth
+    // 0) on a different card each run; read once more after it settles. A
+    // frame that never decodes still fails.
+    if(ident.recovered&&(!got.img||!got.img.w)){await page.waitForTimeout(600);await settled(page,sel);got=await page.evaluate(readState,sel)}
     const key=action+(action==='walk'?'-'+travel:'');
     rec.states[key]={...got,...st};
     // defects

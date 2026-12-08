@@ -180,9 +180,14 @@ const assert=require('node:assert/strict');
   assert.ok(await page.locator('#lobby-players .lobby-seat').count()===8,'native PLAYER panel displays eight distinct seats');
   assert.equal(await page.locator('#dice-team-picker').getAttribute('aria-expanded'),'false');
   await page.locator('#dice-team-picker').click();
-  assert.ok(await page.locator('#dice-room-config .team-select').isVisible(),
+  // dice-native-room-chessmen.js: the source SELECT drives the native
+  // chessman table drawn in the room bitmap (no HTML overlay any more).
+  assert.equal(await page.locator('#dice-team-picker').getAttribute('aria-expanded'),'true');
+  assert.ok(await page.locator('#dice-native-owned-chessmen').isVisible(),
    'native SELECT hotspot opens real interactive chessman controls');
-  await page.keyboard.press('Escape');
+  assert.ok(await page.evaluate(()=>document.getElementById('dice-native-owned-chessmen').contains(document.activeElement)),
+   'SELECT moves focus into the native owned-chessman table');
+  await page.locator('#dice-team-picker').focus();
   assert.equal(await page.locator('#dice-team-picker').getAttribute('aria-expanded'),'false',
    'chessman panel closes without concealing recovered client art');
   await page.screenshot({path:'leaf-dice-native-ready-room.png'});

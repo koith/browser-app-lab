@@ -9,7 +9,7 @@ const {webkit}=require('playwright');
 (async()=>{
  const browser=await webkit.launch({headless:true});
  try{
-  const page=await browser.newPage({viewport:{width:390,height:844},
+  const page=await browser.newPage({viewport:{width:844,height:390},
     deviceScaleFactor:2,isMobile:true,hasTouch:true,serviceWorkers:'block'});
   const errors=[];
   page.on('pageerror',e=>errors.push(String(e)));
@@ -47,6 +47,19 @@ const {webkit}=require('playwright');
   for(const size of [{width:390,height:844},{width:844,height:390}]){
    await page.setViewportSize(size);
    await page.waitForTimeout(300);
+   if(size.width<size.height){
+    // Phones are landscape-only (2026-11 decision): portrait shows the
+    // full-screen rotate notice and must not touch the match.
+    const notice=await page.evaluate(()=>{const n=document.getElementById('leaf-phone-rotate');
+     const r=n?.getBoundingClientRect();return {fit:document.documentElement.dataset.leafPhoneFit,
+      shown:!!n&&getComputedStyle(n).display!=='none'&&r.width>=innerWidth-1&&r.height>=innerHeight-1,
+      match:window.__ROG_TEST__.getMatch().players.map(p=>p.position)}});
+    assert.equal(notice.fit,'portrait');
+    assert.ok(notice.shown,'portrait phone shows the full-screen rotate notice');
+    assert.deepEqual(notice.match,positions,'portrait notice cannot change the match');
+    orientations.push({screen:[size.width,size.height],rotateNotice:true});
+    continue;
+   }
    const layout=await page.evaluate(()=>{
     const rect=el=>{const r=el.getBoundingClientRect();return {
       x:r.x,y:r.y,w:r.width,h:r.height,visible:r.width>8&&r.height>8}};
@@ -92,7 +105,7 @@ const {webkit}=require('playwright');
   await page.screenshot({path:'leaf-webkit-iphone-landscape-v084.png'});
   console.log('4LEAF WEBKIT PORTRAIT/LANDSCAPE ACTUAL ROLL PASS',
    JSON.stringify({version,orientations:orientations.map(o=>({
-    screen:o.screen,board:o.board,roll:o.roll,tiles:o.tiles,actors:o.rigs})),
+    screen:o.screen,rotateNotice:o.rotateNotice||false,board:o.board,roll:o.roll,tiles:o.tiles,actors:o.rigs})),
     rolledPosition:await page.evaluate(()=>window.__ROG_TEST__.getMatch().players[0].position)}));
  }finally{await browser.close()}
 })().catch(e=>{console.error('4LEAF WEBKIT LANDSCAPE RELEASE FAILED',e.stack||e);process.exit(1)});

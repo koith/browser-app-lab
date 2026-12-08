@@ -6,7 +6,7 @@ const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
- const context=await browser.newContext({viewport:{width:390,height:844},
+ const context=await browser.newContext({viewport:{width:844,height:390},
   isMobile:true,hasTouch:true,serviceWorkers:'allow'});
  const page=await context.newPage(),errors=[];
  page.on('pageerror',error=>errors.push(String(error)));

@@ -1827,20 +1827,24 @@ function showBattleScene(attacker,defender,attack,defense,attackerPoints,defende
   // Both native SPR frames share a signed source pivot: heading
   // (-112,-205), podium (-180,-4). Preserve that 68,-201 offset
   // at the actual object-fit scale instead of a viewport percentage.
+  // getBoundingClientRect() is in screen px; the custom properties below
+  // are CSS px inside the stage. On a landscape phone the whole frame is
+  // drawn at ~0.64, so convert back (k is 1 on desktop).
+  const k=canvas.width/(stage.offsetWidth||canvas.width)||1;
   const sourceScale=imageWidth/355;
   stage.style.setProperty('--leaf-native-battle-heading-left',
-   (imageLeft-canvas.left+68*sourceScale)+'px');
+   ((imageLeft-canvas.left+68*sourceScale)/k)+'px');
   stage.style.setProperty('--leaf-native-battle-heading-top',
-   Math.max(0,imageTop-canvas.top-201*sourceScale)+'px');
-  stage.style.setProperty('--leaf-native-battle-heading-width',(222*sourceScale)+'px');
-  stage.style.setProperty('--leaf-native-battle-heading-height',(42*sourceScale)+'px');
+   Math.max(0,(imageTop-canvas.top-201*sourceScale)/k)+'px');
+  stage.style.setProperty('--leaf-native-battle-heading-width',(222*sourceScale/k)+'px');
+  stage.style.setProperty('--leaf-native-battle-heading-height',(42*sourceScale/k)+'px');
   // Scale of the drawn 355x113 source podium; battle.jpg anchor offsets in
   // dice-native-battle-podium.css are source pixels multiplied by this.
-  stage.style.setProperty('--leaf-native-podium-scale',String(sourceScale));
-  stage.style.setProperty('--leaf-native-podium-left-x',left+'px');
-  stage.style.setProperty('--leaf-native-podium-right-x',right+'px');
+  stage.style.setProperty('--leaf-native-podium-scale',String(sourceScale/k));
+  stage.style.setProperty('--leaf-native-podium-left-x',(left/k)+'px');
+  stage.style.setProperty('--leaf-native-podium-right-x',(right/k)+'px');
   stage.style.setProperty('--leaf-native-podium-actor-bottom',
-   (canvas.bottom-sourceDeckY-obsPivot)+'px');
+   ((canvas.bottom-sourceDeckY-obsPivot*k)/k)+'px');
   stage.dataset.nativePodiumActorAnchors='source-winBattle-2d-deck/WEB-depth-inferred';
  };
  nativePodiums.addEventListener('load',()=>{
