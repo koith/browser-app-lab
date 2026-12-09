@@ -63,7 +63,7 @@ const assert=require('node:assert/strict');
    });
    assert.ok(during.visible,'previously verified UI OBS image must render in the die');
    assert.equal(during.chains,'','miscoloured additional source chains must not be live');
-   assert.match(during.status,/index-ordered-INFERRED|partial-|slot20-fall\+slot12-impact/,'native own-palette roll slot 20/12 is permitted');
+   assert.match(during.status,/index-ordered-INFERRED|partial-|slot20-fall\+slot12-impact|Dice\.dll-mode0-slot20\+rest-slot\d/,'native own-palette roll slots are permitted');
    assert.match(during.role,/landing-faces-VERIFIED/);
    assert.ok(during.url?.startsWith('./original/OBS/ui/')||
     during.url?.startsWith('./original/OBS/dice-blocks/'),

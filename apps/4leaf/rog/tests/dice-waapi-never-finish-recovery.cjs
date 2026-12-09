@@ -37,8 +37,11 @@ const browserType=process.env.FOURLEAF_BROWSER==='webkit'?webkit:chromium;
   });
   assert.deepEqual(result.result,[2,4],'same authoritative D6/D4 results, even with frozen animations');
   assert.ok(result.duration>950&&result.duration<6200,'presentation safeguard must be bounded: '+JSON.stringify(result));
-  assert.equal(result.simulated,4,'both drop and spin of two actual dice were suspended');
-  assert.equal(result.cancellations,4,'all suspended WAAPI animations must be explicitly cancelled');
+  // M07: with verified original roll tables the move roll runs the Dice.dll
+  // mode-0 timeline on wall-clock timers and never awaits WAAPI at all.
+  const native=result.after.nativeRolls>0;
+  assert.equal(result.simulated,native?0:4,'both drop and spin of two actual dice were suspended');
+  assert.equal(result.cancellations,native?0:4,'all suspended WAAPI animations must be explicitly cancelled');
   assert.equal(result.after.active,false,'subsequent real dice rolls cannot be blocked');
   assert.deepEqual(result.after.last,[2,4]);
   assert.deepEqual(result.after.lastSides,[6,4]);

@@ -1,7 +1,7 @@
 'use strict';
-/* Live Chromium/WebKit: original block-0 fall (slot 20) and own-palette
- * impact (slot 12) followed by verified original final pip face.
- * Original frame indices/ticks VERIFIED; mapping fall/impact and ms INFERRED.
+/* Live Chromium/WebKit: the original Dice.dll move roll (mode 0): slot 20
+ * loops while the die falls and bounces, then the die rests on slot
+ * (result-1); 33 ms ticks (docs/evidence/m07/dice-mode0-native.json).
  * No dice roll result or match-state mutation is allowed.
  */
 const {chromium,webkit}=require('playwright');
@@ -42,29 +42,23 @@ const assert=require('node:assert/strict');
     let values;
     try{values=await window.__LEAF_DICE_FALL__.roll([result],{sides})}
     finally{clearInterval(watch);observe.disconnect()}
-    const face=(sides===4?window.__LEAF_DICE_FALL__.originalD4():
-     window.__LEAF_DICE_FALL__.originalD6()).faces[result-1];
-    return {values,log,face:face.url,
+    const rest=table.rest[result-1].frames[0];
+    return {values,log,rest:rest.url,restKey:rest.block+':'+rest.index,
      tumble:piece?.dataset.tumbleSource,role:piece?.dataset.rollTableRole,
-     fall:table.fall.frames.map(f=>f.block+':'+f.index),
-     impact:table.impact.frames.map(f=>f.block+':'+f.index),
-     member:table.member,sounds:table.impact.sounds};
+     settle:piece?.dataset.nativeSettleTicks,
+     fall:table.fall.frames.map(f=>f.block+':'+f.index),member:table.member};
    },{sides,result});
    assert.ok(!out.failure,JSON.stringify(out));
    assert.deepEqual(out.values,[result],'original animation must not modify engine result');
-   assert.equal(out.tumble,'original-OBS-'+out.member+'/slot20-fall+slot12-impact');
-   assert.match(out.role,/frames-and-ticks-VERIFIED\/fall-impact-role-INFERRED\/ms-UNVERIFIED/);
+   assert.equal(out.tumble,'original-OBS-'+out.member+'/Dice.dll-mode0-slot20+rest-slot'+(result-1));
+   assert.match(out.role,/Dice\.dll-mode0-slot20-loop\+rest-slot\(r-1\)\/33ms-tick-VERIFIED/);
    const falls=out.log.filter(x=>x.phase==='fall/slot20'&&x.frame.includes(':')).map(x=>x.frame);
-   const impacts=out.log.filter(x=>x.phase==='impact/slot12'&&x.frame.includes(':')).map(x=>x.frame);
-   const ordered=(seen,ref)=>{let i=0;for(const val of seen){while(i<ref.length&&ref[i]!==val)i++;if(i===ref.length)return false}return true};
-   assert.ok(falls.length>=2,'slot-20 source tumble must render multiple original frames: '+falls);
-   assert.ok(falls.every(x=>out.fall.includes(x)),'no unverified source outside slot 20');
-   assert.ok(impacts.length>=3&&ordered(impacts,out.impact),
-    'slot-12 source impact must progress in original key order: '+impacts);
-   assert.equal(impacts.at(-1),out.impact.at(-1),'source impact must reach final original key');
-   assert.equal(out.log.at(-1).url,out.face,'die rests on engine-predetermined verified D4/D6 pip face');
-   assert.deepEqual(out.sounds,[[1,2125]],'impact 2125 is archived only, NOT guessed audio');
-   report['D'+sides+'-'+result]={fallObserved:falls.length,impactObserved:impacts.length};
+   assert.ok(falls.length>=8,'slot-20 source tumble must render many original frames: '+falls.length);
+   assert.ok(falls.every(x=>out.fall.includes(x)),'only slot-20 frames while falling');
+   assert.equal(out.log.at(-1).url,out.rest,'die rests on original rest slot (result-1)');
+   assert.equal(Number(out.restKey.split(':')[1]),(sides===6?6:4)+result-1,'rest frame shows the result');
+   assert.equal(out.settle,'62');
+   report['D'+sides+'-'+result]={fallObserved:falls.length,settleTicks:out.settle};
   }
   assert.equal(Object.keys(report).length,10,'all D4x4 + D6x6 original result faces must be checked');
   assert.equal(await page.evaluate(()=>JSON.stringify(window.__ROG_TEST__.getMatch())),before,

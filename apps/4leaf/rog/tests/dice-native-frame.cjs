@@ -195,6 +195,14 @@ const path=require('node:path');
   const originalCamera=await page.locator('#board-world').evaluate(el=>el.style.transform);
   await page.locator('#roll-btn').click();
   await page.waitForFunction(()=>window.__ROG_TEST__.getMatch()?.players[0].position>0,{timeout:12000});
+  // The original move roll lasts 62 ticks of 33 ms per die (M07); let the
+  // move and any following automatic turn settle before zooming the camera.
+  for(let still=0,last='';still<3;){
+   await page.waitForTimeout(400);
+   const now=await page.evaluate(()=>JSON.stringify([window.__LEAF_DICE_FALL__?.getState().active,
+    window.__ROG_TEST__.getMatch()?.players.map(p=>p.position),window.__ROG_TEST__.getMatch()?.active]));
+   still=now===last&&!JSON.parse(now)[0]?still+1:0;last=now;
+  }
   assert.equal(await page.locator('#mini-map-canvas').count(),1,'the minimap survives an actual move');
   await page.evaluate(()=>window.__LEAF_CAMERA__?.viewport(1.65,24,16));
   await page.waitForFunction(()=>window.__LEAF_CAMERA__?.getState()?.scale===1.65);
