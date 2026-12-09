@@ -7,11 +7,11 @@
   "activeFocus": "P0-CHAT",
   "counts": {
     "total": 60,
-    "done": 52,
-    "in_progress": 7,
+    "done": 53,
+    "in_progress": 6,
     "todo": 1,
     "review_required": 0,
-    "remaining": 8
+    "remaining": 7
   },
   "openTasks": [
     {
@@ -37,14 +37,6 @@
       "title": "주잔 배틀 원본 발판·시점",
       "status": "in_progress",
       "url": "https://github.com/koith/browser-app-lab/issues/1231"
-    },
-    {
-      "id": "M07",
-      "issue": 1232,
-      "priority": "P0",
-      "title": "주사위 원본 모델·결과별 모션",
-      "status": "in_progress",
-      "url": "https://github.com/koith/browser-app-lab/issues/1232"
     },
     {
       "id": "M09",

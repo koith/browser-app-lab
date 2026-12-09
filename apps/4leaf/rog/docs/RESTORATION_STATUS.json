@@ -4,11 +4,11 @@
   "legacyEvidence": "apps/4leaf/rog/docs/RESTORATION_LEDGER.json",
   "counts": {
     "total": 60,
-    "done": 52,
-    "in_progress": 7,
+    "done": 53,
+    "in_progress": 6,
     "todo": 1,
     "review_required": 0,
-    "remaining": 8
+    "remaining": 7
   },
   "tasks": [
     {
@@ -340,8 +340,8 @@
       "issue": 1232,
       "title": "주사위 원본 모델·결과별 모션",
       "priority": "P0",
-      "status": "in_progress",
-      "acceptance": "open",
+      "status": "done",
+      "acceptance": "accepted-with-evidence",
       "url": "https://github.com/koith/browser-app-lab/issues/1232"
     },
     {
