@@ -3,7 +3,7 @@
  * graphics. A surviving image is a 541x402 scaled version of the original
  * 794px client; native 794x404 shop starts about screenshot y=44.
  * Pixel anchors were hand traced from the reference source, not from
- * our CSS. Never count exact CardData face/sales rules as restored.
+ * our CSS. Card faces are the 2002 CSItemInfo CardData/chm_N (ACT-05).
  */
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -94,7 +94,8 @@ const approx=(got,want,name,tol=4)=>assert.ok(Math.abs(got-want)<=tol, name+' na
    };
    return {buy:hit('shop-buy'),sell:hit('shop-sell'),
     art:[...document.querySelectorAll('#shop-grid .shop-card .pixel-portrait')]
-     .filter(x=>x.dataset.cardArtEvidence==='verified-CHR-own-body-not-CardData-portrait')
+     .filter(x=>x.dataset.cardArtEvidence==='verified-CSItemInfo-CardData-face'&&
+      /\/original\/CardData\/chm_\d+\.png$/.test(x.getAttribute('src'))&&x.naturalWidth>0)
      .map(x=>getComputedStyle(x).transform),
     infoOverflow:getComputedStyle(document.querySelector('#shop .shop-detail')).overflow};
   });
@@ -102,9 +103,9 @@ const approx=(got,want,name,tol=4)=>assert.ok(Math.abs(got-want)<=tol, name+' na
   assert.equal(visible.sell.target,'shop-sell','real SELL atlas must be physically visible at screenshot position');
   assert.equal(visible.buy.visible,'visible');assert.equal(visible.sell.visible,'visible');
   assert.equal(visible.infoOverflow,'visible','real buttons lie just outside the source Card Info rectangle');
-  assert.ok(visible.art.length>=7,'real CHR source preview images are displayed, not replaced by invented faces');
-  assert.ok(visible.art.every(transform=>transform.includes('-1')),
-   '2002 own-body OBS frame preview was inverted in CardShop; must display upright');
+  assert.ok(visible.art.length>=7,'original CSItemInfo CardData faces are displayed');
+  assert.ok(visible.art.every(transform=>transform==='none'),
+   'CardData GIF faces are top-down; they must not be flipped');
   await page.screenshot({path:'leaf-shop01-historical-2004-trace-'+engine.name()+'.png'});
   // Both native authentic era modes must remain individually interactive.
   await page.locator('#shop .group-tab[data-group="valuable"]').click();
@@ -184,7 +185,7 @@ const approx=(got,want,name,tol=4)=>assert.ok(Math.abs(got-want)<=tol, name+' na
    inventory:landmark.inventory,detail:landmark.detail,GP:landmark.money,
    buy:landmark.buy,sell:landmark.sell,realOwned:landmark.ownedRealRows,
    sourceActorsOnly:true,rareMembership:'no-issued-source-actors',
-   cardId,price,purchaseSaved:true,originalCardDataFaceMap:'still-unverified'
+   cardId,price,purchaseSaved:true,originalCardDataFaceMap:'CSItemInfo-verified'
   }));
  }finally{await browser.close()}
 })().catch(e=>{console.error('SHOP01_SOURCE_TRACE_FAILED',e.stack||e);process.exit(1)});

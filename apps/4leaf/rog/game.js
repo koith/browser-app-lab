@@ -153,13 +153,13 @@ const MAPS={
 const BOT_NAMES=['티치엘','막시민','보리스','루시안','이스핀','시벨린','루시아'];
 const COLORS=['#fff3bf','#91f2d1','#ffb4c4','#abc3ff','#e9b8fb','#ffda80','#ff9bab','#d9efff'];
 const PAWNS=['♞','♜','♛','♝','♟','♙','♕','♗'];
-/* CardData/chm_N is authentic art, but the original CHR-card to chm_N
- * facial identity table has NOT been verified. Earlier seven guesses and
- * demo-roster portraits MUST NOT impersonate the actual 2002 chessman.
- * For a real CHR card, show frame 0 of its OWN SHA256-verified CHR +260
- * original body instead. This is explicitly a full-BODY thumbnail, not
- * a historically verified CardData face. Genuine missing 0156 stays blank
- * with the authentic IMG cardback; never borrow another card's original. */
+/* ACT-05: the 2002 client formats CardData/chm_%d.gif from byte +0x23 of
+ * the card's DBInfo/CSItemInfo.dat record (4Leaf.dll 0x40094A0F). The CHR
+ * id -> chm_N table in original/card-face-map.js is derived from that record
+ * (name + element + score). Card UIs show that face. Actors keep using the
+ * card's own SHA256-verified CHR body (imageFor). 0156 has no CSItemInfo
+ * face (chm_124 is absent from the 2002 CardData), so it stays the
+ * authentic IMG cardback; never borrow another card's art. */
 const NEUTRAL_CARD_ART='./original/IMG/avatarback.png';
 const originalBodyCardArt=id=>{
  const record=CARD_MAP[id];
@@ -167,16 +167,21 @@ const originalBodyCardArt=id=>{
  const body=window.__LEAF_CHR_BODY_MAP__?.resolve?.(record.sourceId);
  return body?.frames?.find(f=>f.index===0)?.url||null;
 };
+const originalCardFace=id=>{
+ const face=window.ORIGINAL_LEAF_CARD_FACES?.[CARD_MAP[id]?.sourceId];
+ return Number.isInteger(face)?'./original/CardData/chm_'+face+'.png':null;
+};
 const imageFor=id=>originalBodyCardArt(id)||NEUTRAL_CARD_ART;
-const portraitEvidence=id=>originalBodyCardArt(id)
- ?'verified-CHR-own-body-not-CardData-portrait':'no-verified-CardData-portrait';
+const cardFaceFor=id=>originalCardFace(id)||NEUTRAL_CARD_ART;
+const portraitEvidence=id=>originalCardFace(id)
+ ?'verified-CSItemInfo-CardData-face':'no-verified-CardData-portrait';
 function assignCardImage(image,id){
- const src=imageFor(id);
+ const src=cardFaceFor(id);
  image.dataset.cardArtEvidence=portraitEvidence(id);
  image.onerror=()=>{
   image.onerror=null;
   if(src!==NEUTRAL_CARD_ART){
-   image.dataset.cardArtEvidence='original-CHR-image-unavailable/cardback-fallback';
+   image.dataset.cardArtEvidence='original-CardData-face-unavailable/cardback-fallback';
    image.src=NEUTRAL_CARD_ART;
   }
  };
@@ -1171,7 +1176,7 @@ function drawNativeChessmen(){
     img.onerror=()=>{
      img.onerror=null;assignCardImage(img,source.id);
      img.classList.remove('dice-chessman-original-obs');
-     slot.dataset.rightPortraitSource='CHR/verified-own-body-fallback';
+     slot.dataset.rightPortraitSource='CardData/verified-face-fallback';
      slot.dataset.rightPortraitFacingEvidence='source-load-failed';
     };
    }else{
@@ -1179,7 +1184,7 @@ function drawNativeChessmen(){
     // Source-owned frame 0 is a real BODY; front pose is not verified.
     slot.dataset.rightPortraitSource=img.src.endsWith(NEUTRAL_CARD_ART.slice(1))
      ?'IMG/avatarback/no-sourced-portrait'
-     :'CHR/verified-own-body-not-front';
+     :'CardData/verified-CSItemInfo-face';
     slot.dataset.rightPortraitFacingEvidence='unknown';
    }
    slot.dataset.portraitEvidence=portraitEvidence(source.id);
@@ -2555,5 +2560,5 @@ function init(){installBoardControls();installNativeDiceMenu();
      else if(action==='ability')await useAbility();
      else await useItem(index,steps);
    }finally{remoteAct=false}
- }};window.__ROG_TEST__={imageFor,portraitEvidence,startGame,drawGame,drawShop,takeTurn,teamStats,generateTiles,getMatch:()=>match,go:navigate,resumeGameFromUserAction,setRoll:()=>{},setMatch:v=>{match=v;drawGame()},getSourceMaps:()=>SOURCE_INFO,getSourceTiles:()=>SOURCE_TILES,getMapRules:()=>MAPS,isNonBattleTitle:isHistoricalNonBattleTitle,resolveTile,finishGame,calculateMatchReward,elementalModifier,resolveBattle,moveValues,activePlayer,playerCanAct,refreshResume};if(match&&!match.finished){log('저장된 경기가 있습니다. 주사위 대기실의 이어하기로 복원하세요.')}refreshResume()}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+ }};window.__ROG_TEST__={imageFor,cardFaceFor,portraitEvidence,startGame,drawGame,drawShop,takeTurn,teamStats,generateTiles,getMatch:()=>match,go:navigate,resumeGameFromUserAction,setRoll:()=>{},setMatch:v=>{match=v;drawGame()},getSourceMaps:()=>SOURCE_INFO,getSourceTiles:()=>SOURCE_TILES,getMapRules:()=>MAPS,isNonBattleTitle:isHistoricalNonBattleTitle,resolveTile,finishGame,calculateMatchReward,elementalModifier,resolveBattle,moveValues,activePlayer,playerCanAct,refreshResume};if(match&&!match.finished){log('저장된 경기가 있습니다. 주사위 대기실의 이어하기로 복원하세요.')}refreshResume()}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
