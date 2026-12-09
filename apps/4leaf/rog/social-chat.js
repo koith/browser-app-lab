@@ -139,34 +139,31 @@
  // Room foreground and seat maps are based on the recovered ChatRoom PNG compositions.
  // Exact historical anchors are not stored in the extracted bitmap assets, so these
  // values remain image-grounded approximations, not decoded native engine coordinates.
+ // P0-CHAT: seat anchors are the 2002 client's own table (4Leaf.dll 0x400C7E50,
+ // 20 int16 x/y slots per room; facing flags 0x400C8030), registered to the
+ // web Registry actor's feet (+5,+9 px; fitted on the 2004 chat_ref.jpg crowd).
+ // Slots after `native` exist only because web rooms allow up to 12 people
+ // (INFERRED). See docs/evidence/p0-chat/chatroom-native-seats.json.
  const ROOM_LAYOUTS={
-  // Seat placements measured against the six original backdrops. Only room4
-  // has a photographed crowd reference; other room coordinates are INFERRED.
-  // Adjacent 75px-tall Registry actors are staggered between feet bands.
-  0:{seats:[[27.1,56.8],[42.2,56.8],[57.3,56.8],[72.4,56.8],[19.5,71.0],[34.6,71.0],[49.7,71.0],[64.9,71.0],[27.1,86.2],[42.2,86.2],[57.3,86.2],[72.4,86.2]]},
-  1:{seats:[[22.7,54.9],[37.8,54.9],[52.9,54.9],[68.0,54.9],[30.2,69.1],[45.3,69.1],[60.5,69.1],[75.6,69.1],[22.7,83.3],[37.8,83.3],[52.9,83.3],[68.0,83.3]]},
-  2:{seats:[[35.3,60.6],[50.4,60.6],[65.5,60.6],[80.6,60.6],[27.7,74.8],[42.8,74.8],[57.9,74.8],[73.0,74.8],[20.2,89.0],[35.3,89.0],[65.5,89.0],[80.6,89.0]]},
+  0:{seats:[[57.4,82.0],[37.0,97.0],[73.3,96.6],[15.1,96.8],[90.1,94.5],[38.7,68.4],[75.1,69.9],[23.7,72.3],[90.8,67.4],[53.7,54.9],[13.6,51.3],[88.3,37.3],[37.8,38.1],[23.9,37.3],[66.0,37.3]],facing:[1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0],native:15},
+  1:{seats:[[48.0,83.7],[36.4,92.4],[62.7,96.4],[23.7,97.2],[75.4,97.0],[10.2,95.5],[89.3,93.2],[25.9,62.3],[58.8,72.9],[9.6,65.9],[70.8,67.4],[35.9,52.1],[44.3,38.3],[14.7,40.3],[56.0,40.2]],facing:[1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0],native:15},
+  2:{seats:[[52.8,78.6],[36.9,90.5],[67.0,91.1],[21.0,94.9],[81.9,92.6],[11.3,72.0],[92.4,82.4],[52.3,57.4],[35.1,55.7],[66.8,57.6],[24.2,64.0],[78.1,59.8]],facing:[0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1],native:12},
   // VERIFIED ARCHIVE: room3t.png is 272×102 and room5t.png is 176×128.
   // Previous CSS geometry stretched them to 568×213 and 260×170, unlike
-  // room4's now-proven native 1:1 bitmap. Positions below are INFERRED from
-  // the room3 backdrop's table legs and room5 rug/shadow, NOT decoded native
-  // seat anchors or contemporary screenshot registration.
-  3:{seats:[[18.9,65.3],[34.0,65.3],[49.1,65.3],[64.2,65.3],[79.3,65.3],[11.3,79.5],[26.4,79.5],[71.8,79.5],[86.9,79.5],[18.9,93.8],[41.6,93.8],[56.7,93.8]],
+  // room4's now-proven native 1:1 bitmap.
+  3:{seats:[[44.6,90.3],[58.4,90.2],[24.6,97.2],[76.7,97.3],[33.4,61.0],[69.3,58.0],[17.5,70.5],[85.1,67.6],[49.1,65.3],[71.8,79.5],[26.4,79.5],[11.3,79.5]],facing:[0, 1, 1, 0, 0, 1, 1, 0],native:8,
      foreground:{file:'room3t',x:261,y:363,w:272,h:102,depth:80}},
   // ARCHIVE-MEASURED: apps/4leaf/assets/chat_ref.jpg contains the exact
   // original ChatRoom/room4.png environment. Robust transparent-sprite
   // registration places room4t.png at (427,425), 115x103 (native 1:1).
-  // The eleven visible character baselines below were mapped separately
-  // from the actual screenshot (INFERRED; not decoded server seat slots).
-  // Slot twelve is an additional usable position for the reconstructed room.
-  4:{seats:[[17,65],[32,61],[45,70],[61,72],[73,64],[91,65],
-            [8,97],[29,97],[48,97],[73,97],[91,97],[52,62]],
+  // Its eleven native seats match the 2004 crowd within 18 px.
+  4:{seats:[[47.5,97.3],[29.1,97.3],[72.4,98.3],[9.3,95.6],[90.8,98.1],[43.8,69.3],[61.3,71.2],[31.9,61.0],[73.2,63.8],[17.4,66.3],[91.1,63.3],[52,62]],facing:[1, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1],native:11,
      foreground:{file:'room4t',x:427,y:425,w:115,h:103,depth:80}},
-  5:{seats:[[23.9,65.3],[39.0,65.3],[54.2,65.3],[78.1,65.3],[16.4,78.6],[31.5,78.6],[70.5,78.6],[85.6,78.6],[23.9,93.8],[50.4,93.8],[63.0,93.8],[78.1,93.8]],
+  5:{seats:[[42.2,77.5],[58.2,77.8],[29.1,97.2],[73.6,97.3],[12.3,95.5],[90.1,97.5],[32.0,63.1],[69.0,62.3],[18.6,65.9],[81.7,68.0],[50.4,93.8],[70.5,78.6]],facing:[0, 1, 1, 1, 1, 0, 1, 0, 1, 0],native:10,
      foreground:{file:'room5t',x:307,y:357,w:176,h:128,depth:78}}
  };
  const roomLayout=(bg=currentRoom()?.background)=>ROOM_LAYOUTS[bg]||ROOM_LAYOUTS[2];
- const roomSeats=(bg=currentRoom()?.background)=>roomLayout(bg).seats.map(([x,y])=>({x,y}));
+ const roomSeats=(bg=currentRoom()?.background)=>roomLayout(bg).seats.map(([x,y],i)=>({x,y,facing:roomLayout(bg).facing?.[i]?-1:1,native:i<(roomLayout(bg).native??0)}));
  function closestSeat(x,y,occupied=new Set(),seats=roomSeats()){
   const list=seats.map((seat,i)=>({i,d:(seat.x-x)**2*2.26+(seat.y-y)**2}))
    .sort((a,b)=>a.d-b.d||a.i-b.i);
@@ -1082,7 +1079,9 @@
    .map(peer=>closestSeat(peer.position?.x??52,peer.position?.y??76,new Set(),seats)));
   const preferred=seats[hash%seats.length];
   const seatIndex=closestSeat(preferred.x,preferred.y,occupied,seats);
-  state.position={...seats[seatIndex]};
+  state.position={x:seats[seatIndex].x,y:seats[seatIndex].y};
+  // Each original slot has its own facing flag (4Leaf.dll 0x400C8030).
+  state.facing=seats[seatIndex].facing;
   render();return true;
  }
  /* Source ChatRoom/ringbtn.png is the *actual* historical 104x330
@@ -1108,7 +1107,8 @@
   const others=onlinePeers(state.scope).filter(p=>p.id!==tabId);
   const occupied=new Set(others.map(p=>closestSeat(p.position?.x??52,p.position?.y??76)));
   const seat=closestSeat(x,y,occupied);
-  state.position={...roomSeats()[seat]};
+  const target=roomSeats()[seat];
+  state.position={x:target.x,y:target.y};state.facing=target.facing;
   closeActorMenu();
   sendLocal({kind:'move',position:state.position});
   sendRTC({kind:'move',from:tabId,position:state.position});
@@ -1825,7 +1825,7 @@
   presence();render();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
- window.__LEAF_SOCIAL__={openRegion,openKnightTown,openBoard,openDirectory,joinRoom,enterRoom,createRoom:(name,background=2,capacity=12)=>{
+ window.__LEAF_SOCIAL__={roomSeats,openRegion,openKnightTown,openBoard,openDirectory,joinRoom,enterRoom,createRoom:(name,background=2,capacity=12)=>{
   const room={id:uuid(),name:safe(name,26),region:state.region,district:state.district,owner:nick(),ownerId:tabId,passwordProof:'',passwordSalt:'',background:allowedBackground(background),capacity:allowedCapacity(capacity),created:now()};
   state.rooms.push(room);saveRooms();sendLocal({kind:'roomCreated',room});enterRoom(room,true);return room.id;
  },send:publishText,getState:()=>({avatar:state.avatar,region:state.region,district:state.district,view:state.view,scope:state.scope,knightDistrict:state.knightDistrict,roomId:state.roomId,offlineRoom:state.offlineRoom,centralReady:central.ready===true,people:onlinePeers(),rooms:catalogue()}),
