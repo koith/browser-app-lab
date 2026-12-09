@@ -9,6 +9,10 @@ on:
       - 'apps/4leaf/rog/chatroom-native-scrollbar.css'
       - 'apps/4leaf/rog/chatroom-native-panels.js'
       - 'apps/4leaf/rog/tests/chatroom-userlist-scroll-source-anchors.cjs'
+      - 'apps/4leaf/rog/chattown-native-frame.js'
+      - 'apps/4leaf/rog/chattown-native-frame.css'
+      - 'apps/4leaf/rog/tests/chattown-native-layout.cjs'
+      - 'apps/4leaf/rog/social-chat.js'
   pull_request:
     branches: [main]
     paths:
@@ -19,6 +23,10 @@ on:
       - 'apps/4leaf/rog/chatroom-native-scrollbar.css'
       - 'apps/4leaf/rog/chatroom-native-panels.js'
       - 'apps/4leaf/rog/tests/chatroom-userlist-scroll-source-anchors.cjs'
+      - 'apps/4leaf/rog/chattown-native-frame.js'
+      - 'apps/4leaf/rog/chattown-native-frame.css'
+      - 'apps/4leaf/rog/tests/chattown-native-layout.cjs'
+      - 'apps/4leaf/rog/social-chat.js'
   workflow_dispatch:
 jobs:
   original-2004-jpg-geometry:
@@ -52,6 +60,12 @@ jobs:
         env:
           FOURLEAF_BROWSER: webkit
         run: node apps/4leaf/rog/tests/chatroom-userlist-scroll-source-anchors.cjs
+      - name: ChatTown 2002 DChatTownMap layout with two real participants (Chromium)
+        run: node apps/4leaf/rog/tests/chattown-native-layout.cjs
+      - name: ChatTown 2002 DChatTownMap layout with two real participants (WebKit)
+        env:
+          FOURLEAF_BROWSER: webkit
+        run: node apps/4leaf/rog/tests/chattown-native-layout.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

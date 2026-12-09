@@ -1,0 +1,23 @@
+{
+ "id": "P0-CHAT",
+ "installerSHA1": "86526d89679ae39b85fe9808da97ad871b7888d9",
+ "binary": {"path": "4Leaf_Files/4Leaf.dll", "sha256": "a784158c04e5bf1efcaaf67a2889f62d966ccc123a1fe2903961e9edab6e6234",
+  "function": "DChatTownMap::OnCreate (0x400418F5 .. 0x40042E90), Lime.dll control calls; never executed"},
+ "status": "VERIFIED",
+ "layout": {
+  "agentArea": [0, 0, 800, 565],
+  "town": [0, 0, 794, 404],
+  "panel": {"rect": [0, 404, 794, 124], "source": "MainFrame/Pannel (0,0,322,124)", "edges": "1px from x=322 at x=0 and x=793", "fill": "style 0x40000; laid as repeated 322px tiles (tiling INFERRED)"},
+  "channel": {"rect": [633, 382, 161, 24], "source": "MainFrame/AgentBtn (97,0,161,24)"},
+  "chatBar": {"rect": [10, 414, 426, 113], "slice": "MainFrame/AgentBtn tl(0,0,10,6) l(0,7,10,16) bl(0,24,10,6) t(11,0,16,2) c(11,7,16,16) b(11,28,16,2) tr(28,0,6,6) r(28,7,6,16) br(28,24,6,6)"},
+  "console": [15, 424, 397, 77],
+  "chatScroll": [416, 424, 13, 98],
+  "editStrip": {"rect": [15, 505, 397, 17], "source": "MainFrame/AgentBtn (0,35,397,17)"},
+  "nameEdit": {"rect": [19, 505, 70, 18], "textLimit": 20},
+  "messageEdit": {"rect": [94, 505, 316, 18], "textLimit": 60},
+  "userBar": {"rect": [444, 414, 340, 113], "slice": "same as chatBar"},
+  "userList": {"rect": [449, 424, 310, 98], "columns": 2},
+  "userScroll": [765, 424, 13, 98]
+ },
+ "web": "chattown-native-frame.js/.css apply this on desktop windows of at least 801x700; the MainFrame title/tool bars stay for navigation"
+}
