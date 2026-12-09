@@ -4,11 +4,11 @@
   "legacyEvidence": "apps/4leaf/rog/docs/RESTORATION_LEDGER.json",
   "counts": {
     "total": 60,
-    "done": 50,
-    "in_progress": 9,
+    "done": 51,
+    "in_progress": 8,
     "todo": 1,
     "review_required": 0,
-    "remaining": 10
+    "remaining": 9
   },
   "tasks": [
     {
@@ -502,8 +502,8 @@
       "issue": 1237,
       "title": "리소스 출처·실제 용도 전수 정합",
       "priority": "P0",
-      "status": "in_progress",
-      "acceptance": "open",
+      "status": "done",
+      "acceptance": "accepted-with-evidence",
       "url": "https://github.com/koith/browser-app-lab/issues/1237"
     },
     {

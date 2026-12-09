@@ -7,11 +7,11 @@
   "activeFocus": "P0-CHAT",
   "counts": {
     "total": 60,
-    "done": 50,
-    "in_progress": 9,
+    "done": 51,
+    "in_progress": 8,
     "todo": 1,
     "review_required": 0,
-    "remaining": 10
+    "remaining": 9
   },
   "openTasks": [
     {
@@ -85,14 +85,6 @@
       "title": "원작 복원 최종 화면·기능 수용 게이트",
       "status": "in_progress",
       "url": "https://github.com/koith/browser-app-lab/issues/1236"
-    },
-    {
-      "id": "SRC-01",
-      "issue": 1237,
-      "priority": "P0",
-      "title": "리소스 출처·실제 용도 전수 정합",
-      "status": "in_progress",
-      "url": "https://github.com/koith/browser-app-lab/issues/1237"
     }
   ],
   "rules": [
