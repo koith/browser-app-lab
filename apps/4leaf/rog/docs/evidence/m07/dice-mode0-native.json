@@ -1,0 +1,31 @@
+{
+ "id": "M07",
+ "installerSHA1": "86526d89679ae39b85fe9808da97ad871b7888d9",
+ "binary": {
+  "path": "4Leaf_Files/Dice/Dice.dll",
+  "packedSHA256": "0987e96cb2d954b98e5815396874488d3bd50560f364df3bcacb588024270060",
+  "packer": "UPX (statically unpacked with upx -d; the binary was never executed)",
+  "unpackedSHA256": "246cd9538461d586bd3303096aa413a8fea59e5252e6b84b92eec157d8f23a26",
+  "imageBase": "0x41000000"
+ },
+ "status": "VERIFIED",
+ "findings": [
+  {"what": "D6/D4 OBS members are loaded by number: 1171 (0x493) and 1223 (0x4C7)", "at": "0x4100ADA0", "bytes": "6893040000 e8.. 68c7040000"},
+  {"what": "Fixed logic step 33 ms: the frame budget is advanced by 0x21 per logic tick (initial 0x21 at 0x410357D7)", "at": "0x41039573", "bytes": "83c02133f63bc1a3887c0b41"},
+  {"what": "One OBS tick per logic tick; a slot reports its end when tick >= slot length", "at": "0x41005210"},
+  {"what": "Move-roll dice object (mode 0) starts every die on slot 20 (0x14)", "at": "0x4100B473", "bytes": "8b562c6a148b0caae8609bffff"},
+  {"what": "Per-die setup: y=0, sound volume 100, volume step 5, x0=rand()%landingX, vx=(flight/2-x0+landingX)/flight, landing x steps by 66", "at": "0x4100B480"},
+  {"what": "Die struct default flight = 60 ticks", "at": "0x4100BCB0", "bytes": "8bc133c9c7003c000000"},
+  {"what": "Physics of the CURRENT die only: vy+=5; y+=vy; if y>300 {y=300; vy=10-vy; play sound 3000 (0xBB8) at volume; volume-=step; step*=2}; x advances by vx clamped to landing x", "at": "0x4100BA20"},
+  {"what": "When slot 20 ends: if y==300 and vy<=5 the die rests on slot (result-1) and the next die starts; otherwise slot 20 restarts", "at": "0x4100BB02"},
+  {"what": "Rest slot r-1 is block 0 frame 6+(r-1) for D6 and 4+(r-1) for D4 (OBS animation table); its front face shows r pips (checked by pip count)"}
+ ],
+ "notUsedInMoveRoll": "slot 12 (with event 2125) and slot 13 belong to the other dice modes (battle/idle), not to mode 0",
+ "perResult": "every D4 1-4 and D6 1-6 single roll: 62 ticks (2046 ms), bounce sounds at ticks 10,28,42,52,58,60,61 with volumes 100,95,85,65,25,-55,-215",
+ "web": {
+  "implementation": "apps/4leaf/rog/dice-fall.js nativeMoveRollPlan/nativeMoveRoll",
+  "pixelScale": "WEB: original 300-unit fall mapped into the game layer",
+  "rng": "presentation-only generator for x0; the engine RNG and results are untouched",
+  "audio": "sound 3000 recorded per bounce in data only; no audio file is claimed"
+ }
+}

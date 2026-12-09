@@ -236,9 +236,12 @@
    return frames.every(Boolean)?{index,ticks:a.ticks,frames,sounds:a.sounds}:null;
   };
   const fall=resolveSlot(20),impact=resolveSlot(12);
-  if(!fall||!impact)return null;
-  return {member,fall,impact,
-   role:'OBS-'+member+'-slots-20-12-frames-and-ticks-VERIFIED/fall-impact-role-INFERRED/ms-UNVERIFIED'};
+  // Mode-0 rest pose for result r is slot r-1 (Dice.dll 0x4100BB20).
+  const rest=Array.from({length:sides},(_,r)=>resolveSlot(r));
+  if(!fall||!impact||rest.some(x=>!x))return null;
+  return {member,fall,impact,rest,
+   role:'OBS-'+member+'-slots-20-12-frames-and-ticks-VERIFIED/fall-impact-role-INFERRED/ms-UNVERIFIED',
+   moveRollRole:'OBS-'+member+'/Dice.dll-mode0-slot20-loop+rest-slot(r-1)/33ms-tick-VERIFIED'};
  }
  const rollImageCache=new Map();
  function prefetchRollTables(){
@@ -258,7 +261,8 @@
  const prefetchSourceDice=prefetchOriginalDice;
  if(document.readyState==='complete')prefetchSourceDice();
  else window.addEventListener('load',prefetchSourceDice,{once:true});
- const state=()=>({active:active>0,last:last.slice(),lastSides:lastSides.slice(),complete,
+ let nativeRolls=0;
+ const state=()=>({active:active>0,nativeRolls,last:last.slice(),lastSides:lastSides.slice(),complete,
   source:'user-reported fall/bounce; outcome from live game engine',
   // Full original roll (all tumble frames + trajectory) is not recovered.
   originalFramesRecovered:false,
@@ -482,6 +486,115 @@
    node.style.transform='translate3d(0,0,0)';
   }
  }
+
+ /* M07 ORIGINAL MOVE ROLL (mode 0), read from the 2002 Dice.dll (UPX-packed;
+  * statically unpacked, never executed; see docs/evidence/m07):
+  *  - fixed game step 33 ms (0x41039550: frame budget += 0x21, logic tick)
+  *  - one OBS tick per game step (0x41005210)
+  *  - dice fall ONE AT A TIME (0x4100BA20 updates only die [obj+0x24]):
+  *      vy += 5; y += vy; if y > 300 { y = 300; vy = 10 - vy; bounce sound
+  *      3000 at volume 100, then -5, -10, -20 ... }
+  *      x moves toward its landing x by vx per tick (clamped)
+  *  - the falling die loops slot 20; each time slot 20 ends it settles if
+  *    y == 300 and vy <= 5, then shows rest slot (result - 1) and the next
+  *    die starts (0x4100BB02..BB3D)
+  *  - setup (0x4100B3A0): y = 0, x = rand() % landingX,
+  *    vx = (60/2 - x + landingX) / 60, landing x = centre + 33(n-1) - 66k
+  * The pixel scale/placement inside this web layer is WEB; the timing,
+  * physics, slot order and rest frame are the original's. */
+ const NATIVE_MOVE_ROLL=Object.freeze({tickMs:33,gravity:5,floor:300,bounce:10,
+  settleVy:5,flightTicks:60,spacing:66,centre:400,soundId:3000,soundVolume:100,soundStep:5,
+  source:'Dice.dll mode 0 (0x4100B3A0/0x4100BA20/0x4100BB02, 0x41039550)'});
+ // Presentation-only generator: never touches Math.random (engine RNG).
+ function presentationRandom(seed){let x=(seed>>>0)||0x4c454146;
+  return ()=>(x=(Math.imul(x,1103515245)+12345)>>>0)>>>16;}
+ function nativeMoveRollPlan(values,sides,seed=1){
+  const n=values.length,M=NATIVE_MOVE_ROLL,rand=presentationRandom(seed);
+  const tables=values.map((_,i)=>originalRollTable(sides[i]));
+  if(tables.some(t=>!t))return null;
+  const dice=values.map((result,k)=>{
+   const target=M.centre+33*(n-1)-M.spacing*k;
+   const x0=rand()%target;
+   const vx=Math.trunc((M.flightTicks/2-x0+target)/M.flightTicks);
+   return {result,sides:sides[k],target,x0,vx,table:tables[k]};
+  });
+  const frameAt=(slot,tick)=>{let f=slot.frames[0];
+   for(const k of slot.frames){if(k.tick<=tick)f=k;else break}return f};
+  let tick=0;const steps=[];
+  for(const d of dice){
+   let x=d.x0,y=0,vy=0,obs=0,vol=M.soundVolume,dec=M.soundStep;
+   d.startTick=tick;d.sounds=[];
+   const fall=d.table.fall;
+   for(let guard=0;guard<600;guard++){
+    vy+=M.gravity;y+=vy;
+    if(y>M.floor){y=M.floor;vy=M.bounce-vy;d.sounds.push([tick-d.startTick,M.soundId,vol]);vol-=dec;dec*=2;}
+    if(x<d.target)x=Math.min(d.target,x+d.vx);
+    // OBS step: at the end of slot 20 either settle or restart it (no step
+    // that tick, as SetAction(20) only rewinds); otherwise show and advance.
+    let settled=false,f;
+    if(obs>=fall.ticks){
+     if(y===M.floor&&vy<=M.settleVy){settled=true;f=d.table.rest[d.result-1].frames[0];}
+     else{obs=0;f=frameAt(fall,0);}
+    }else{f=frameAt(fall,obs);obs++;}
+    steps.push({tick,die:dice.indexOf(d),x,y,frame:f});
+    tick++;
+    if(settled){d.settleTick=tick-d.startTick;break;}
+   }
+   if(d.settleTick==null)return null;
+  }
+  return {dice,steps,ticks:tick,tickMs:M.tickMs,durationMs:tick*M.tickMs};
+ }
+ async function nativeMoveRoll(dice,values,sides,layer){
+  const plan=nativeMoveRollPlan(values,sides,(complete+1)*2654435761^values.reduce((a,v)=>a*7+v,0));
+  if(!plan)return false;
+  const layerBox=layer.getBoundingClientRect();
+  const dieH=dice[0].track.getBoundingClientRect().height||57;
+  const fallPx=Math.max(28,Math.min(NATIVE_MOVE_ROLL.floor*(layerBox.width/800||1),layerBox.height-dieH-12));
+  const u=fallPx/NATIVE_MOVE_ROLL.floor;
+  layer.dataset.nativeRoll='Dice.dll-mode0';
+  nativeRolls++;
+  layer.dataset.nativeTickMs=String(plan.tickMs);
+  layer.dataset.nativeDurationMs=String(plan.durationMs);
+  const place=(die,i,x,y,frame)=>{
+   die.node.style.transform='translate3d('+((x-plan.dice[i].target)*u).toFixed(1)+'px,'+((y-NATIVE_MOVE_ROLL.floor)*u).toFixed(1)+'px,0)';
+   if(frame&&die.sprite&&die.sprite.dataset.frame!==frame.block+':'+frame.index){
+    die.sprite.src=frame.url;die.sprite.dataset.frame=frame.block+':'+frame.index;
+    die.sprite.dataset.sourceChain=frame.sourceChain;
+   }
+  };
+  dice.forEach((die,i)=>{
+   const d=plan.dice[i];
+   die.node.classList.add('leaf-fall-native');
+   die.node.dataset.tumbleSource='original-OBS-'+d.table.member+'/Dice.dll-mode0-slot20+rest-slot'+(d.result-1);
+   die.node.dataset.rollTableRole=d.table.moveRollRole;
+   die.node.dataset.nativeSettleTicks=String(d.settleTick);
+   die.node.dataset.nativeBounceSounds=d.sounds.map(s=>s.join(':')).join(',');
+   die.node.dataset.motionProvenance='Dice.dll-mode0-physics/WEB-pixel-scale';
+   die.node.dataset.rollPhase='waiting/slot20';
+   die.track.style.setProperty('--leaf-dice-shadow-duration',(d.settleTick*plan.tickMs)+'ms');
+   place(die,i,d.x0,0,d.table.fall.frames[0]);
+  });
+  let t0=performance.now(),shown=-1;
+  await new Promise(resolve=>{
+   const render=()=>{
+    const t=Math.min(plan.ticks-1,Math.floor((performance.now()-t0)/plan.tickMs));
+    for(let k=shown+1;k<=t;k++){
+     const s=plan.steps[k],die=dice[s.die],d=plan.dice[s.die];
+     const rest=k-d.startTick+1===d.settleTick;
+     die.node.dataset.rollPhase=rest?'rest/slot'+(d.result-1):'fall/slot20';
+     if(rest)die.node.dataset.originalFace=String(s.frame.index);
+     place(die,s.die,s.x,s.y,s.frame);
+    }
+    shown=t;
+    if(t>=plan.ticks-1){clearInterval(timer);clearTimeout(watchdog);resolve();}
+   };
+   const timer=setInterval(render,16);
+   // Never hold the real turn if timers are throttled: jump to the end.
+   const watchdog=setTimeout(()=>{t0-=1e9;render();},plan.durationMs+650);
+   render();
+  });
+  return true;
+ }
  async function roll(results,options={}){
   const values=Array.isArray(results)?results.map(Number):[];
   const sides=Array.isArray(options.sides)?options.sides.slice():
@@ -512,7 +625,9 @@
   const instant=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false;
   active=1;
   try{
-   await Promise.all(dice.map((die,index)=>animateDie(die,instant?0:1120+index*115,instant)));
+   const native=!instant&&dice.every(d=>d.sprite&&d.source?.rollTable)&&
+    await nativeMoveRoll(dice,values,sides,layer);
+   if(!native)await Promise.all(dice.map((die,index)=>animateDie(die,instant?0:1120+index*115,instant)));
    last=values.slice();
    lastSides=sides.slice();
    complete++;
@@ -532,6 +647,6 @@
  }
  window.__LEAF_DICE_FALL__={roll,getState:state,
   faces:PIPS,orientation:ROTATION,originalD6,originalD4,originalEmbeddedDice,playableEmbeddedDice,
-  originalRollTable,diceBlocksReady,prefetchD4,prefetchD6,prefetchEmbeddedDice,prefetchNumerals,prefetchOriginalDice,
+  originalRollTable,nativeMoveRollPlan,nativeMoveRoll:NATIVE_MOVE_ROLL,diceBlocksReady,prefetchD4,prefetchD6,prefetchEmbeddedDice,prefetchNumerals,prefetchOriginalDice,
   tetraOrientation:{...TETRA_LAND},tetraDihedralDegrees:TETRA_ANGLE};
 })();

@@ -72,7 +72,8 @@ const {chromium,webkit}=require('playwright');
     const height=stage.getBoundingClientRect().height;
     const trackHeight=piece.parentElement.getBoundingClientRect().height;
     return {height,trackHeight,drop:Number(piece.dataset.webFallHeight),
-     bounce:piece.dataset.webBounceHeights.split(',').map(Number),
+     bounce:(piece.dataset.webBounceHeights||'').split(',').map(Number),
+     settle:Number(piece.dataset.nativeSettleTicks||0),
      provenance:piece.dataset.motionProvenance};
    }),
    grounded:[...document.querySelectorAll('#leaf-dice-fall-layer .leaf-fall-track')]
@@ -102,6 +103,9 @@ const {chromium,webkit}=require('playwright');
   assert.equal(mid.overlay,'none','physics never blocks underlying game input');
   assert.equal(mid.original,104,'104 real TIS tiles unaffected by physics overlay');
   assert.ok(mid.trajectories.length===mid.total&&mid.trajectories.every(t=>
+    // M07: original Dice.dll mode-0 physics (33 ms ticks) when the
+    // SHA-verified roll tables are present, else the responsive WEB fallback.
+    (t.provenance==='Dice.dll-mode0-physics/WEB-pixel-scale'&&t.settle===62)||
     t.provenance==='responsive-WEB-fallback/not-original-MVE'&&
     t.drop===Math.round(Math.max(28,Math.min(260,t.height-t.trackHeight-12)))&&
     t.bounce[0]===Math.round(Math.min(66,t.drop*.26))&&
