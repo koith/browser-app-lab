@@ -123,7 +123,9 @@
   frame:layer?.dataset.nativeFrame||'pending',users:layer?.querySelectorAll('#leaf-town-users li').length||0})};
  let busy=false,queued=false;
  const tick=()=>{if(busy)return;if(queued)return;queued=true;
-  requestAnimationFrame(()=>{queued=false;busy=true;try{sync()}catch(e){console.error('4LEAF town frame',e)}finally{busy=false}})};
+  // Microtask, not requestAnimationFrame: a background tab may never paint,
+  // and the town layout must still be undone when its user enters a room.
+  queueMicrotask(()=>{queued=false;busy=true;try{sync()}catch(e){console.error('4LEAF town frame',e)}finally{busy=false}})};
  new MutationObserver(tick).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class']});
  window.addEventListener('resize',tick);
  window.addEventListener('scroll',tick,true);

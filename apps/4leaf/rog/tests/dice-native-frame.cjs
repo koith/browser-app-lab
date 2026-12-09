@@ -227,7 +227,10 @@ const path=require('node:path');
   await page.setViewportSize({width:390,height:844});
   await page.waitForFunction(()=>window.__LEAF_DICE_FRAME__.getState().docked===false);
   assert.equal(await page.locator('#board-mini').evaluate(el=>el.parentElement.id),'board-area','mobile keeps minimap over game board');
-  // With the original 62-tick move roll a bot turn may still be finishing.
+  // With the original 62-tick move roll (M07) a resumed bot turn may still
+  // be playing; wait for the human player's own turn before checking.
+  await page.waitForFunction(()=>{const m=window.__ROG_TEST__.getMatch();
+   return !m||m.finished||(m.active===0&&!window.__LEAF_DICE_FALL__?.getState().active)},null,{timeout:120000});
   await page.locator('#roll-btn').waitFor({state:'visible',timeout:30000}).catch(()=>{});
   assert.ok(await page.locator('#roll-btn').isVisible(),'roll button is available after responsive reflow');
   const mobile=await page.locator('.messenger').boundingBox();
