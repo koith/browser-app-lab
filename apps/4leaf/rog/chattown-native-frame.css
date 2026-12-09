@@ -1,0 +1,63 @@
+/* P0-CHAT: original 2002 ChatTown (DChatTownMap) composition, 794x528:
+ * town 794x404 1:1, MainFrame/Pannel 124px band, chat bar and user list.
+ * Geometry: chattown-native-frame.js / docs/evidence/p0-chat. Desktop only;
+ * narrow screens keep the regular navigation layout. */
+@media(min-width:801px) and (min-height:700px){
+ /* Keep the MainFrame title/tool bars: they are the way out of ChatTown. */
+ html.leaf-town-native #rooms.native-town-scene .social-layout,
+ html.leaf-town-native #rooms.native-town-scene #social-stage{
+  display:block!important;position:relative!important;box-sizing:border-box!important;
+  width:794px!important;height:528px!important;min-width:794px!important;max-width:794px!important;
+  min-height:528px!important;max-height:528px!important;
+  margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;
+  transform:none!important;
+ }
+ html.leaf-town-native #rooms.native-town-scene #social-image-frame{
+  position:absolute!important;left:0!important;top:0!important;
+  width:794px!important;height:404px!important;transform:none!important;
+  margin:0!important;overflow:hidden!important;
+ }
+ html.leaf-town-native #rooms.native-town-scene .social-town-map{
+  position:absolute!important;left:0!important;top:0!important;
+  width:794px!important;height:404px!important;transform:none!important;
+  background-size:794px 404px!important;
+ }
+ #leaf-town-native{position:absolute;left:0;top:0;width:794px;height:528px;pointer-events:none;z-index:40}
+ #leaf-town-native>*{position:absolute;pointer-events:auto}
+ #leaf-town-native .leaf-town-panel{background:var(--leaf-town-panel) no-repeat 0 0/794px 124px;pointer-events:none}
+ #leaf-town-native .leaf-town-channel{background:var(--leaf-town-channel) no-repeat 0 0/161px 24px;pointer-events:none}
+ #leaf-town-native .leaf-town-chatbar{background:var(--leaf-town-chatbar) no-repeat 0 0/426px 113px;pointer-events:none}
+ #leaf-town-native .leaf-town-userbar{background:var(--leaf-town-userbar) no-repeat 0 0/340px 113px;pointer-events:none}
+ #leaf-town-native .leaf-town-strip{background:var(--leaf-town-strip) no-repeat 0 0/397px 17px;pointer-events:none}
+ #leaf-town-users{
+  margin:0;padding:0;list-style:none;overflow-y:auto;box-sizing:border-box;
+  columns:2;column-gap:0;background:#fff;color:#000;font:12px/16px Gulim,"굴림",sans-serif;
+ }
+ #leaf-town-users li{break-inside:avoid;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ /* The live messenger: console (15,424) 397x77, edits (19,505)/(94,505). */
+ html.leaf-town-native .messenger[data-town-native]{
+  position:fixed!important;left:var(--leaf-town-x)!important;top:var(--leaf-town-y)!important;
+  width:794px!important;height:528px!important;z-index:41!important;
+  margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;
+  pointer-events:none!important;display:block!important;
+ }
+ html.leaf-town-native .messenger[data-town-native]>*{pointer-events:auto}
+ html.leaf-town-native .messenger[data-town-native] #chat-log{
+  position:absolute!important;left:15px!important;top:424px!important;width:397px!important;height:77px!important;
+  margin:0!important;padding:0 2px!important;border:0!important;box-sizing:border-box!important;
+  background:#fff!important;color:#000!important;overflow-y:auto!important;font:12px/16px Gulim,"굴림",sans-serif!important;
+ }
+ html.leaf-town-native .messenger[data-town-native] #chat-form{
+  position:absolute!important;left:0!important;top:0!important;width:0!important;height:0!important;
+  margin:0!important;padding:0!important;border:0!important;background:none!important;display:block!important;
+ }
+ html.leaf-town-native .messenger[data-town-native] #chat-form>*:not(#nick):not(#message){display:none!important}
+ html.leaf-town-native .messenger[data-town-native] #nick,
+ html.leaf-town-native .messenger[data-town-native] #message{
+  position:absolute!important;top:505px!important;height:18px!important;min-height:0!important;
+  margin:0!important;padding:0 2px!important;border:0!important;box-sizing:border-box!important;
+  background:transparent!important;color:#000!important;font:12px/18px Gulim,"굴림",sans-serif!important;
+ }
+ html.leaf-town-native .messenger[data-town-native] #nick{left:19px!important;width:70px!important}
+ html.leaf-town-native .messenger[data-town-native] #message{left:94px!important;width:316px!important}
+}

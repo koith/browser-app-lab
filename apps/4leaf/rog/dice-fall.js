@@ -261,7 +261,7 @@
  const prefetchSourceDice=prefetchOriginalDice;
  if(document.readyState==='complete')prefetchSourceDice();
  else window.addEventListener('load',prefetchSourceDice,{once:true});
- let nativeRolls=0;
+ let nativeRolls=0,cancelNative=null;
  const state=()=>({active:active>0,nativeRolls,last:last.slice(),lastSides:lastSides.slice(),complete,
   source:'user-reported fall/bounce; outcome from live game engine',
   // Full original roll (all tumble frames + trajectory) is not recovered.
@@ -586,9 +586,11 @@
      place(die,s.die,s.x,s.y,s.frame);
     }
     shown=t;
-    if(t>=plan.ticks-1){clearInterval(timer);clearTimeout(watchdog);resolve();}
+    if(t>=plan.ticks-1){clearInterval(timer);clearTimeout(watchdog);cancelNative=null;resolve();}
    };
    const timer=setInterval(render,16);
+   // A new roll (e.g. a resumed turn) may finish this one immediately.
+   cancelNative=()=>{t0-=1e9;render();};
    // Never hold the real turn if timers are throttled: jump to the end.
    const watchdog=setTimeout(()=>{t0-=1e9;render();},plan.durationMs+650);
    render();
@@ -603,6 +605,12 @@
     sides.some(n=>n!==4&&n!==6)||
     values.some((v,i)=>!Number.isInteger(v)||v<1||v>sides[i]))
    throw new Error('Dice results must agree with D4/D6 source rules');
+  if(active&&cancelNative){
+   // The original roll lasts 62 ticks per die; a turn resumed meanwhile must
+   // not fail. Finish the running presentation at once (results unchanged).
+   cancelNative();
+   for(let i=0;i<50&&active;i++)await delay(20);
+  }
   if(active)throw new Error('Falling Dice presentation already running');
   const game=$('game');
   if(!game||!game.isConnected)return values.slice();

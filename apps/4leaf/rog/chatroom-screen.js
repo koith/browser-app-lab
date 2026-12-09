@@ -172,8 +172,12 @@
   // (local self-only rosters before it are not). Offline/BroadcastChannel
   // rooms have no snapshot, so they settle after GRACE.
   if(!settled){
-   if(opts.central?serverSeen:now-presenceSince>GRACE){settled=true;known=next;return}
-   known=next;return;
+   if(opts.central?serverSeen:now-presenceSince>GRACE){
+    settled=true;
+    if(!opts.freshOwn){known=next;return}
+    // freshly created own room: only the creator was there at the start
+    known=new Map([...next].filter(([id])=>(opts.selfIds||[]).map(String).includes(id)));
+   }else{known=next;return}
   }
   for(const [id,nick] of next)if(!known.has(id))append(noticeLine(nick+' 님이 들어왔습니다.'));
   for(const [id,nick] of known)if(!next.has(id))append(noticeLine(nick+' 님이 나갔습니다.'));

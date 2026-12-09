@@ -1286,7 +1286,12 @@
   if(state.view!=='room')return;
   const layer=$('social-avatar-layer');if(!layer)return;
   const users=onlinePeers(state.scope);
-  window.__LEAF_CHATROOM_SCREEN__?.occupants(state.roomId,users.map(u=>({id:u.id,nick:u.nick})),{central:Boolean(central.enabled&&!state.offlineRoom)});
+  // A room this user just created starts empty except for its creator, even
+  // if a guest is already in the first server snapshot (slow poll).
+  const here=currentRoom(),selfIds=[tabId,central.id].filter(Boolean);
+  const freshOwn=Boolean(here&&selfIds.includes(here.ownerId)&&now()-(Number(here.created)||0)<60000);
+  window.__LEAF_CHATROOM_SCREEN__?.occupants(state.roomId,users.map(u=>({id:u.id,nick:u.nick})),
+   {central:Boolean(central.enabled&&!state.offlineRoom),freshOwn,selfIds});
   const openMenu=$('social-actor-menu');
   if(openMenu&&!users.some(p=>p.id===openMenu.dataset.peer))closeActorMenu();
   for(const stale of [...layer.querySelectorAll('.social-avatar')]){
