@@ -27,7 +27,7 @@
  const wide=()=>window.matchMedia('(min-width:801px) and (min-height:700px)').matches;
  const active=()=>Boolean($('rooms')?.classList.contains('native-town-scene')&&
   !$('rooms')?.classList.contains('hidden')&&wide());
- let art=null,artPending=false,home=null,messenger=null,layer=null;
+ let art=null,artPending=false,messenger=null,layer=null;
  const load=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
  function barFrame(agent,w,h){
   const c=document.createElement('canvas');c.width=w;c.height=h;
@@ -86,23 +86,27 @@
   list.replaceChildren(...names.map(n=>{const li=document.createElement('li');li.textContent=n;return li}));
  }
  function restore(){
-  // Only take back what this module moved; the room module may own it now.
-  if(messenger&&home&&layer&&messenger.parentElement===layer)home.append(messenger);
-  if(messenger?.dataset.townNative)messenger.removeAttribute('data-town-native');
+  // The messenger is never moved (social-chat re-renders the stage); only
+  // its town positioning is removed.
+  if(messenger?.dataset.townNative){messenger.removeAttribute('data-town-native');
+   messenger.style.removeProperty('--leaf-town-x');messenger.style.removeProperty('--leaf-town-y')}
   layer?.remove();layer=null;
   if(document.documentElement.classList.contains('leaf-town-native'))
    document.documentElement.classList.remove('leaf-town-native');
  }
  function sync(){
   messenger||=document.querySelector('#main > .messenger')||document.querySelector('.messenger');
-  if(messenger&&!home&&!messenger.closest('#rooms'))home=messenger.parentElement;
   if(!active()){if(layer||messenger?.dataset.townNative||document.documentElement.classList.contains('leaf-town-native'))restore();return}
   const frame=$('social-stage');if(!frame)return;
   if(!document.documentElement.classList.contains('leaf-town-native'))
    document.documentElement.classList.add('leaf-town-native');
   ensureLayer(frame);
-  if(messenger&&messenger.parentElement!==layer){layer.append(messenger);}
-  if(messenger&&messenger.dataset.townNative!=='true')messenger.dataset.townNative='true';
+  if(messenger){
+   const r=frame.getBoundingClientRect();
+   messenger.style.setProperty('--leaf-town-x',r.left+'px');
+   messenger.style.setProperty('--leaf-town-y',r.top+'px');
+   if(messenger.dataset.townNative!=='true')messenger.dataset.townNative='true';
+  }
   const message=$('message');
   if(message&&message.maxLength!==60)message.maxLength=60;
   if(art){
@@ -122,6 +126,7 @@
   requestAnimationFrame(()=>{queued=false;busy=true;try{sync()}catch(e){console.error('4LEAF town frame',e)}finally{busy=false}})};
  new MutationObserver(tick).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class']});
  window.addEventListener('resize',tick);
+ window.addEventListener('scroll',tick,true);
  setInterval(()=>{if(active())users()},1500);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tick);else tick();
 })();

@@ -35,28 +35,29 @@
  }
  #leaf-town-users li{break-inside:avoid;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  /* The live messenger: console (15,424) 397x77, edits (19,505)/(94,505). */
- #leaf-town-native>.messenger[data-town-native]{
-  position:absolute!important;left:0!important;top:0!important;width:794px!important;height:528px!important;
+ html.leaf-town-native .messenger[data-town-native]{
+  position:fixed!important;left:var(--leaf-town-x)!important;top:var(--leaf-town-y)!important;
+  width:794px!important;height:528px!important;z-index:41!important;
   margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;
   pointer-events:none!important;display:block!important;
  }
- #leaf-town-native>.messenger[data-town-native]>*{pointer-events:auto}
- #leaf-town-native>.messenger[data-town-native] #chat-log{
+ html.leaf-town-native .messenger[data-town-native]>*{pointer-events:auto}
+ html.leaf-town-native .messenger[data-town-native] #chat-log{
   position:absolute!important;left:15px!important;top:424px!important;width:397px!important;height:77px!important;
   margin:0!important;padding:0 2px!important;border:0!important;box-sizing:border-box!important;
   background:#fff!important;color:#000!important;overflow-y:auto!important;font:12px/16px Gulim,"굴림",sans-serif!important;
  }
- #leaf-town-native>.messenger[data-town-native] #chat-form{
+ html.leaf-town-native .messenger[data-town-native] #chat-form{
   position:absolute!important;left:0!important;top:0!important;width:0!important;height:0!important;
   margin:0!important;padding:0!important;border:0!important;background:none!important;display:block!important;
  }
- #leaf-town-native>.messenger[data-town-native] #chat-form>*:not(#nick):not(#message){display:none!important}
- #leaf-town-native>.messenger[data-town-native] #nick,
- #leaf-town-native>.messenger[data-town-native] #message{
+ html.leaf-town-native .messenger[data-town-native] #chat-form>*:not(#nick):not(#message){display:none!important}
+ html.leaf-town-native .messenger[data-town-native] #nick,
+ html.leaf-town-native .messenger[data-town-native] #message{
   position:absolute!important;top:505px!important;height:18px!important;min-height:0!important;
   margin:0!important;padding:0 2px!important;border:0!important;box-sizing:border-box!important;
   background:transparent!important;color:#000!important;font:12px/18px Gulim,"굴림",sans-serif!important;
  }
- #leaf-town-native>.messenger[data-town-native] #nick{left:19px!important;width:70px!important}
- #leaf-town-native>.messenger[data-town-native] #message{left:94px!important;width:316px!important}
+ html.leaf-town-native .messenger[data-town-native] #nick{left:19px!important;width:70px!important}
+ html.leaf-town-native .messenger[data-town-native] #message{left:94px!important;width:316px!important}
 }
