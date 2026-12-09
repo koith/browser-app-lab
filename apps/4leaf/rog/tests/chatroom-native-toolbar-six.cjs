@@ -68,10 +68,10 @@ async function run(engine){
    // clickable-floor teleport handler to two occupied source seat regions,
    // including the historic room3 toolbar collision (#3 and #9).
    // This never fabricates peers nor edits hidden game state directly.
-   const seatPairs=[
-    [[72.4,56.8],[42.2,86.2]],[[68.0,54.9],[37.8,83.3]],[[80.6,60.6],[35.3,89.0]],
-    [[64.2,65.3],[18.9,93.8]],[[61,72],[73,97]],[[78.1,65.3],[50.4,93.8]]
-   ];
+   // Seat anchors come from the live table (the 2002 client's own seat
+   // slots, docs/evidence/p0-chat/chatroom-native-seats.json).
+   const liveSeats=await page.evaluate(bg=>window.__LEAF_SOCIAL__.roomSeats(bg).map(s=>[s.x,s.y]),background);
+   const seatPairs={[background]:[liveSeats[3],liveSeats[9]]};
    for(const [index,point] of [3,9].map((seat,i)=>[seat,seatPairs[background][i]])){
     await page.evaluate(([x,y])=>{
      const frame=document.querySelector('#social-image-frame'),r=frame.getBoundingClientRect();

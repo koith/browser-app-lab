@@ -2,11 +2,13 @@
 /* Real 2002/2004 ChatRoom source acceptance:
  * six original 794x528 room backdrops, two ACTUAL browser participants,
  * instant seat teleportation, native Registry/ChatRoom sprites, distinct
- * user seats and no synthetic NPCs. Seat anchor coordinates are
- * WEB-INFERRED pending historic EXE seat table; do not claim 1:1 origin.
+ * user seats and no synthetic NPCs. Seat anchors are the 2002 client's
+ * own seat table (4Leaf.dll 0x400C7E50) with its per-slot facing flags,
+ * registered to the web actor feet (+5,+9 px).
  */
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const NATIVE=JSON.parse(require('node:fs').readFileSync(require('node:path').resolve(__dirname,'../docs/evidence/p0-chat/chatroom-native-seats.json'),'utf8'));
 
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
@@ -61,6 +63,12 @@ const assert=require('node:assert/strict');
    },background);
    assert.deepEqual(before.native,[75,141],'native full-size Registry original body in each room');
    assert.deepEqual(before.room,[794,528],'real original 794x528 room frame');
+   const live=await host.evaluate(bg=>window.__LEAF_SOCIAL__.roomSeats(bg),background);
+   const ref=NATIVE.rooms[String(background)];
+   assert.deepEqual(live.filter(s=>s.native).map(s=>[s.x,s.y]),
+    ref.seats.map(([x,y])=>[Math.round((x+5)/7.94*10)/10,Math.round((y+9)/5.28*10)/10]),
+    'room'+background+' seats are the original 4Leaf.dll slots');
+   assert.deepEqual(live.filter(s=>s.native).map(s=>s.facing===-1?1:0),ref.facing,'original per-slot facing flags');
    assert.ok(before.bg.includes('/original/ChatRoom/room'+background+'.png'),
     'wrong source room painted: '+JSON.stringify(before));
    assert.notEqual(before.seat,before.peerSeat,'two real people may never occupy the same source seat');
