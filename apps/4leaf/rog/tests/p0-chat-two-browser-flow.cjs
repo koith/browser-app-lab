@@ -52,6 +52,9 @@ async function user(api,view,name){
  return {browser,page,errors,name};
 }
 async function hitClick(page,loc,label){
+ // Leaving the town re-lays the stage (town frame -> map); a real user
+ // clicks once the control has settled, so wait up to 5 s for it.
+ await loc.waitFor({state:'visible',timeout:5000}).catch(()=>{});
  await loc.scrollIntoViewIfNeeded().catch(()=>{});
  assert.ok(await loc.boundingBox(),label+' is visible');
  // A transient overlay (route fade, toast) may sit on the control for a
