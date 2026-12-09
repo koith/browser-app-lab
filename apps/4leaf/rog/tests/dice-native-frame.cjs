@@ -230,7 +230,11 @@ const path=require('node:path');
   // With the original 62-tick move roll (M07) a resumed bot turn may still
   // be playing; wait for the human player's own turn before checking.
   await page.waitForFunction(()=>{const m=window.__ROG_TEST__.getMatch();
-   return !m||m.finished||(m.active===0&&!window.__LEAF_DICE_FALL__?.getState().active)},null,{timeout:120000});
+   return !m||m.finished||(m.active===0&&!window.__LEAF_DICE_FALL__?.getState().active)},null,{timeout:120000})
+   .catch(async e=>{console.error('TURN STATE',JSON.stringify(await page.evaluate(()=>{const m=window.__ROG_TEST__.getMatch();
+    return {active:m?.active,finished:m?.finished,phase:m?.phase,busy:m?.busy,players:m?.players?.map(p=>({pos:p.position,bot:p.bot})),
+     dice:window.__LEAF_DICE_FALL__?.getState?.(),roll:document.getElementById('roll-btn')?.disabled,
+     modal:document.getElementById('modal')?.className,banner:document.getElementById('dice-turn-banner')?.textContent}}).catch(x=>String(x))));throw e});
   await page.locator('#roll-btn').waitFor({state:'visible',timeout:30000}).catch(()=>{});
   assert.ok(await page.locator('#roll-btn').isVisible(),'roll button is available after responsive reflow');
   const mobile=await page.locator('.messenger').boundingBox();
