@@ -47,8 +47,9 @@ const path=require('path');
   assert.ok(hud.empty.every(x=>!x.hasImg&&x.button==='DIV'),'unoccupied source pane cannot show a fake portrait');
   assert.deepEqual(hud.occupied.map(x=>x.id),hud.roster,'original displayed chessmen are actual match party, in role order');
   assert.ok(hud.occupied.every(x=>x.button==='BUTTON'&&
-   (x.source.includes('/original/IMG/avatarback.png')||x.source.includes('/original/OBS/'))&&x.text.length>0),
-   'source CHR bodies or authentic IMG card backs replace fabricated facial previews');
+   (x.source.includes('/original/IMG/avatarback.png')||x.source.includes('/original/OBS/')||
+    /\/original\/CardData\/chm_\d+\.png$/.test(x.source))&&x.text.length>0),
+   'reviewed OBS fronts, CSItemInfo-verified CardData faces or authentic IMG card backs only');
   assert.equal(hud.side,'flex','source 800x600 game shows its dedicated right side UI');
   assert.ok(hud.originalBackground.includes('original/IMG/avatarback.png'),'real source 4LEAF blue atlas used');
   assert.ok(hud.rect.x>=hud.sceneRect.right-194&&hud.rect.right<=hud.sceneRect.right+2, 'the original four chessmen overlay only the rightmost 193px of the 800px scene below the game field');

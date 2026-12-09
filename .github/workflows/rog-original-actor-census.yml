@@ -6,6 +6,7 @@ on:
       - .github/workflows/rog-original-actor-census.yml
       - apps/4leaf/rog/tools/census-original-actors.py
       - apps/4leaf/rog/tools/obs_structure.py
+      - apps/4leaf/rog/tools/act05-card-face-map.py
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,7 +20,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -qq -y unshield
-          python3 -m pip install --break-system-packages pillow numpy
+          python3 -m pip install --break-system-packages pillow numpy pefile
       - name: Synthetic tests (no original bytes)
         run: |
           python3 apps/4leaf/rog/tests/test_census_original_actors.py
@@ -48,6 +49,11 @@ jobs:
           unshield x -d /tmp/leaf-resources /tmp/leaf-source/data1.cab >/dev/null
       - name: Census every original actor source (read-only, no Windows code executed)
         run: python3 apps/4leaf/rog/tools/census-original-actors.py /tmp/leaf-resources "$GITHUB_WORKSPACE" /tmp/census-artifact
+      - name: ACT-05 re-derive the CHR -> CardData face table from 4Leaf.dll and CSItemInfo.dat
+        run: |
+          python3 apps/4leaf/rog/tools/act05-card-face-map.py derive /tmp/leaf-resources
+          git diff --exit-code -- apps/4leaf/rog/docs/evidence/act05/card-face-map.json apps/4leaf/rog/original/card-face-map.js
+          python3 apps/4leaf/rog/tools/act05-card-face-map.py --check
       - name: Verify exported pixels against their manifests
         run: |
           python3 - <<'PY'

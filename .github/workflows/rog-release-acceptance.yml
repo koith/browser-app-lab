@@ -70,6 +70,12 @@ jobs:
         run: python3 apps/4leaf/rog/tools/src01-resource-provenance.py --check
       - name: SRC-01 every image the live app loads matches its recorded source and SHA
         run: node apps/4leaf/rog/tests/src01-runtime-provenance.cjs
+      - name: ACT-05 CHR card -> CardData/chm_N table matches the 2002 CSItemInfo evidence
+        run: python3 apps/4leaf/rog/tools/act05-card-face-map.py --check
+      - name: ACT-05 every card shows only its own CSItemInfo-verified CardData face
+        run: |
+          node apps/4leaf/rog/tests/card-portrait-integrity.cjs
+          node apps/4leaf/rog/tests/r20-card-original-source-safety.cjs
       - name: All native DMP movement directions and real original actor facing
         run: node apps/4leaf/rog/tests/dice-dmp-native-travel-facing.cjs
       - name: Original embedded D6/D4 source PNGs on live game without results mutation

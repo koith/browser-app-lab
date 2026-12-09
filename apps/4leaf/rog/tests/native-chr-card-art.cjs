@@ -20,16 +20,22 @@ const {chromium,webkit}=require('playwright');
     const body=window.__LEAF_CHR_BODY_MAP__.resolve(c.id);
     return {id:c.id,expected:body?.frames?.find(f=>f.index===0)?.url||null,
      art:window.__ROG_TEST__.imageFor('c_'+c.id),
+     face:window.__ROG_TEST__.cardFaceFor('c_'+c.id),
+     verifiedFace:window.ORIGINAL_LEAF_CARD_FACES?.[c.id]??null,
      provenance:window.__ROG_TEST__.portraitEvidence('c_'+c.id)};
    });
   });
   assert.ok(cards.length>=90,'genuine original CHR roster, not synthetic sample');
   assert.ok(cards.filter(x=>x.expected).length>=90,'recovered original CHR source available');
   for(const c of cards){
-   assert.ok(!c.art.includes('CardData/chm_'),'unsupported face: '+c.id);
+   // actors: the card's own CHR body (never a CardData face)
+   assert.ok(!c.art.includes('CardData/chm_'),'actor art must be a body: '+c.id);
    assert.equal(c.art,c.expected||'./original/IMG/avatarback.png',
     'must show only same-card verified source or original cardback for '+c.id);
-   assert.equal(c.provenance,c.expected?'verified-CHR-own-body-not-CardData-portrait':
+   // card UI: only the CSItemInfo-verified face (ACT-05), else the cardback
+   assert.equal(c.face,c.verifiedFace?'./original/CardData/chm_'+c.verifiedFace+'.png':
+    './original/IMG/avatarback.png','card face for '+c.id);
+   assert.equal(c.provenance,c.verifiedFace?'verified-CSItemInfo-CardData-face':
     'no-verified-CardData-portrait');
   }
   await page.locator('[data-route="shop"]').first().click();
@@ -40,6 +46,12 @@ const {chromium,webkit}=require('playwright');
    const imgs=[...document.querySelectorAll('#shop-grid .shop-card:not(.shop-empty) img')];
    return imgs.length===9&&imgs.every(i=>i.complete&&i.naturalWidth>0);
   },null,{timeout:25000});
+  const shown=await page.$$eval('#shop-grid .shop-card:not(.shop-empty)',els=>els.map(b=>({
+   id:b.dataset.cardId.slice(2),src:b.querySelector('img').getAttribute('src')})));
+  for(const s of shown){
+   const f=cards.find(c=>c.id===s.id)?.verifiedFace;
+   assert.equal(s.src,f?'./original/CardData/chm_'+f+'.png':'./original/IMG/avatarback.png','shop face '+s.id);
+  }
   assert.deepEqual(errors,[],'normal original card images do not crash runtime');
   console.log('4LEAF_CARD_OWNED_CHR_ART_PASS',JSON.stringify({
    engine:engine.name(),cards:cards.length,recovered:cards.filter(x=>x.expected).length}));
@@ -49,7 +61,7 @@ const {chromium,webkit}=require('playwright');
    serviceWorkers:'block'});
   const broken=await brokenContext.newPage();
   await broken.addInitScript(()=>{window.LEAF_CENTRAL_API_URL='';});
-  await broken.route('**/original/OBS/**/*.png',r=>r.abort('failed'));
+  await broken.route('**/original/CardData/*.png',r=>r.abort('failed'));
   await broken.goto(base,{waitUntil:'domcontentloaded'});
   await broken.locator('[data-route="shop"]').first().click();
   await broken.waitForFunction(()=>window.__LEAF_SHOP_ERA__);

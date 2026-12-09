@@ -55,7 +55,9 @@ const {chromium}=require('playwright');
      const id=slot.dataset.cardId.slice(2);
      const front=window.__LEAF_GENESIS_ACTORS__.getState().originalFrontVisualAudited[id];
      const expected=window.ORIGINAL_LEAF_OBS_FRAMES[id]?.frames.find(f=>f.index===front)?.url;
+     const face=window.ORIGINAL_LEAF_CARD_FACES?.[id];
      return {src:img.getAttribute('src'),card:slot.dataset.cardId,
+      face:Number.isInteger(face)?'./original/CardData/chm_'+face+'.png':'./original/IMG/avatarback.png',
       artwork:slot.dataset.sourceCardArtwork,source:slot.dataset.rightPortraitSource,
       evidence:slot.dataset.rightPortraitFacingEvidence,expected,
       front:img.dataset.nativeFrontFrame,flip:getComputedStyle(img).transform};
@@ -91,11 +93,10 @@ const {chromium}=require('playwright');
     assert.equal(actor.src,actor.expected);
     assert.ok(actor.flip.startsWith('matrix('),'original upside-down OBS packet is corrected');
    }else{
-    // No reviewed OBS front: show the card's art slot. Since 2026-11-01 that is
-    // either a legacy (unsourced) CardData face or the original card back,
-    // never a face picked by the removed (id%59)+1 formula.
-    assert.ok(['IMG/avatarback/no-sourced-portrait','CHR/verified-own-body-not-front'].includes(actor.source),actor.source);
-    assert.equal(actor.src,actor.artwork,'unverified/missing OBS uses its card art slot');
+    // No reviewed OBS front: show the card's own CardData face from the 2002
+    // CSItemInfo record (ACT-05), or the original card back when none exists.
+    assert.ok(['IMG/avatarback/no-sourced-portrait','CardData/verified-CSItemInfo-face'].includes(actor.source),actor.source);
+    assert.equal(actor.src,actor.face,'non-front party slot shows its own verified CardData face');
    }
   }
   assert.ok(snap.party.some(x=>x.card==='c_0045'&&x.source==='OBS.pak/verified-front'),
