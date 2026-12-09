@@ -4,11 +4,11 @@
   "legacyEvidence": "apps/4leaf/rog/docs/RESTORATION_LEDGER.json",
   "counts": {
     "total": 60,
-    "done": 51,
-    "in_progress": 8,
+    "done": 52,
+    "in_progress": 7,
     "todo": 1,
     "review_required": 0,
-    "remaining": 9
+    "remaining": 8
   },
   "tasks": [
     {
@@ -52,8 +52,8 @@
       "issue": 1244,
       "title": "체스맨 카드 초상화(CardData chm_N) 원본 근거 매핑",
       "priority": "P0",
-      "status": "in_progress",
-      "acceptance": "open",
+      "status": "done",
+      "acceptance": "accepted-with-evidence",
       "url": "https://github.com/koith/browser-app-lab/issues/1244"
     },
     {

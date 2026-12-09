@@ -7,21 +7,13 @@
   "activeFocus": "P0-CHAT",
   "counts": {
     "total": 60,
-    "done": 51,
-    "in_progress": 8,
+    "done": 52,
+    "in_progress": 7,
     "todo": 1,
     "review_required": 0,
-    "remaining": 9
+    "remaining": 8
   },
   "openTasks": [
-    {
-      "id": "ACT-05",
-      "issue": 1244,
-      "priority": "P0",
-      "title": "체스맨 카드 초상화(CardData chm_N) 원본 근거 매핑",
-      "status": "in_progress",
-      "url": "https://github.com/koith/browser-app-lab/issues/1244"
-    },
     {
       "id": "BTL-04",
       "issue": 1239,
