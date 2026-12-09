@@ -77,7 +77,11 @@ const view=page=>page.evaluate(()=>({
  roster:[...document.querySelectorAll('#social-peer-list .social-user-row b')].map(e=>e.textContent).sort(),
  count:document.getElementById('social-native-user-count')?.textContent||'',
  lines:[...document.querySelectorAll('#chat-log>*')].map(e=>e.textContent)}));
-const waitLog=(page,text)=>page.waitForFunction(t=>[...document.querySelectorAll('#chat-log>*')].some(e=>e.textContent===t),text,{timeout:30000});
+const waitLog=(page,text)=>page.waitForFunction(t=>[...document.querySelectorAll('#chat-log>*')].some(e=>e.textContent===t),text,{timeout:30000})
+ .catch(async e=>{const d=await page.evaluate(()=>({lines:[...document.querySelectorAll('#chat-log>*')].map(x=>x.textContent).slice(-8),
+  logs:document.querySelectorAll('#chat-log').length,parent:document.getElementById('chat-log')?.parentElement?.className,
+  town:document.documentElement.classList.contains('leaf-town-native'),view:window.__LEAF_SOCIAL__.getState().view})).catch(()=>null);
+  console.error('WAITLOG',JSON.stringify(text),JSON.stringify(d));throw e});
 const waitAvatars=(page,n)=>page.waitForFunction(n=>document.querySelectorAll('#social-avatar-layer .social-avatar').length===n,n,{timeout:30000});
 async function say(u,text){await u.page.locator('#message').fill(text);await u.page.locator('#message').press('Enter')}
 async function balloonOn(page,speaker,text){
