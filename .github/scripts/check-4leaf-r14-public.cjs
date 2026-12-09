@@ -59,7 +59,7 @@ async function waitForPublishedVersion(){
 (async()=>{
  const meta=await waitForPublishedVersion();
  const browser=await engine.launch(engine===chromium?{headless:true,args:['--no-sandbox']}:{headless:true});
- const context=await browser.newContext({viewport:engine===webkit?{width:390,height:844}:{width:800,height:600},
+ const context=await browser.newContext({viewport:engine===webkit?{width:844,height:390}:{width:800,height:600},
   serviceWorkers:'block',hasTouch:engine===webkit,isMobile:engine===webkit});
  const page=await context.newPage(),errors=[],invalid=[],recoveredCSS=[];
  const sourceRoot=path.resolve(__dirname,'../../apps/4leaf/rog');
