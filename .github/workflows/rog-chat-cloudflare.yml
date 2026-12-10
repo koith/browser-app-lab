@@ -1,0 +1,93 @@
+name: 4LEAF ChatTown authority on Cloudflare (verify, deploy)
+on:
+  pull_request:
+    paths:
+      - 'apps/4leaf/rog/server/**'
+      - 'apps/4leaf/rog/social-chat.js'
+      - 'apps/4leaf/rog/central-client.js'
+      - '.github/workflows/rog-chat-cloudflare.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'apps/4leaf/rog/server/**'
+      - '.github/workflows/rog-chat-cloudflare.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rog-chat-cloudflare-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  local:
+    name: Durable Object authority under wrangler dev (API, restart, two real browsers)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Node authority tests (shared core)
+        working-directory: apps/4leaf/rog/server
+        run: for t in *.test.cjs; do node "$t"; done
+      - name: Install wrangler and Playwright
+        run: |
+          npm install --prefix apps/4leaf/rog/server/cloudflare --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund playwright@1
+          npx playwright install --with-deps chromium
+      - name: Start the Worker locally and run the API smoke with a restart
+        working-directory: apps/4leaf/rog/server/cloudflare
+        run: |
+          cat > /tmp/restart.sh <<'SH'
+          #!/bin/sh
+          pkill -f "wrangler dev" ; pkill -f workerd ; sleep 2
+          cd "$GITHUB_WORKSPACE/apps/4leaf/rog/server/cloudflare"
+          (CI=1 WRANGLER_SEND_METRICS=false npx wrangler dev --port 8788 --ip 127.0.0.1 --var LEAF_CENTRAL_ORIGINS:http://127.0.0.1:8765 --persist-to /tmp/do-state >/tmp/wrangler.log 2>&1 &)
+          for i in $(seq 1 90); do curl -s http://127.0.0.1:8788/api/health | grep -q '"ok":true' && exit 0; sleep 1; done
+          cat /tmp/wrangler.log; exit 1
+          SH
+          chmod +x /tmp/restart.sh && /tmp/restart.sh
+          FOURLEAF_CENTRAL_ORIGIN=http://127.0.0.1:8765 FOURLEAF_RESTART_CMD=/tmp/restart.sh node worker.smoke.cjs
+      - name: Two real browsers chat through the Worker
+        run: |
+          (cd apps/4leaf/rog && python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/pages.log 2>&1 &)
+          sleep 1
+          LEAF_CENTRAL_API_URL=http://127.0.0.1:8788 FOURLEAF_SKIP_WEBKIT=1 node apps/4leaf/rog/tests/p0-chat-two-browser-flow.cjs
+  deploy:
+    name: Deploy to Cloudflare and verify the public authority
+    needs: local
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Skip cleanly until the Cloudflare credentials exist
+        id: creds
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::notice::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set; nothing deployed"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Deploy the Worker and Durable Object
+        if: steps.creds.outputs.ok == 'true'
+        id: deploy
+        working-directory: apps/4leaf/rog/server/cloudflare
+        run: |
+          npm install --no-audit --no-fund
+          npx wrangler deploy | tee /tmp/deploy.log
+          url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' /tmp/deploy.log | head -1)
+          test -n "$url"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "### ChatTown authority: $url" >> "$GITHUB_STEP_SUMMARY"
+      - name: Smoke-test the deployed authority from the Pages origin
+        if: steps.creds.outputs.ok == 'true'
+        env:
+          FOURLEAF_CENTRAL_URL: ${{ steps.deploy.outputs.url }}
+          FOURLEAF_CENTRAL_ORIGIN: https://koith.github.io
+        run: node apps/4leaf/rog/server/cloudflare/worker.smoke.cjs

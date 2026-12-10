@@ -40,3 +40,15 @@ node --test apps/4leaf/rog/server/central.test.cjs
 배포된 HTTPS 서버 URL을 확인한 후에만 `index.html`의 `leaf-central-api` 메타 태그에 그 URL을 연결할 수 있다. 실제 다중 기기·배포 주소에서 자동 QA를 통과해야 운영 완료로 처리한다. Render 서비스 생성/영구 디스크에 비용이 발생할 수 있으므로 계정 연결과 비용 승인은 별도의 사용자 판단 사항이다.
 
 본 서버는 **과거 소프트맥스의 계정 체계나 프로토콜과 동일하다고 증명되지 않은 독립 재구현**이며, 주사위 게임방 서버 권위까지 제공하지는 않는다.
+
+## Cloudflare (Workers + Durable Objects)
+
+`cloudflare/` runs the same request logic (`makeCore` in `central.cjs`) inside
+one Durable Object, so every visitor reaches a single authority and rooms and
+history are stored in Durable Object storage (no external database).
+
+- Local: `npx wrangler dev` in `cloudflare/`, then `node cloudflare/worker.smoke.cjs`.
+- CI: `.github/workflows/rog-chat-cloudflare.yml` runs the Node tests, the
+  Worker under `wrangler dev` (API, restart durability, two real browsers) and,
+  on `main`, deploys with the `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID`
+  repository secrets and smoke-tests the deployed URL from the Pages origin.

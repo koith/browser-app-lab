@@ -5,6 +5,11 @@ const {mkdtempSync,readFileSync,existsSync,rmSync}=require('node:fs');
 const {tmpdir}=require('node:os');
 const path=require('node:path');
 const {makeServer,REGIONS}=require('./central.cjs');
+// Seat anchors (percent of 794x528): the 2002 client seat table as used by
+// the browser; the server must allocate exactly these.
+const SEATS=require('./chat-room-seats.json').seats;
+const nearest=(list,{x,y})=>list.map(([sx,sy],i)=>({i,d:(sx-x)**2*2.26+(sy-y)**2})).sort((a,b)=>a.d-b.d||a.i-b.i)[0].i;
+const at=(bg,i)=>({x:SEATS[bg][i][0],y:SEATS[bg][i][1]});
 async function open(options={}){
  const app=makeServer(options);
  await new Promise(resolve=>app.server.listen(0,'127.0.0.1',resolve));
@@ -61,8 +66,8 @@ test('isolated messages and real peers, with remote character direction and snap
  assert.equal(see.data.peers.length,2);
  const alice=see.data.peers.find(x=>x.id===a.id);
  assert.equal(alice.facing,-1);assert.equal(alice.avatar,4);
- assert.deepEqual(alice.position,{x:19,y:83},
-  '2002 ChatRoom original background 3 source-aligned slots must be the server-authoritative snapped position');
+ assert.deepEqual(alice.position,at(3,nearest(SEATS[3],{x:15,y:86})),
+  '2002 ChatRoom background 3 seat table must be the server-authoritative snapped position');
  const outside=await call('GET','/api/snapshot?after=0',spy.token);
  assert.deepEqual(outside.data.entries,[]);assert.deepEqual(outside.data.peers,[]);
 });
@@ -146,7 +151,7 @@ test('two distinct authenticated browsers atomically reserve non-overlapping rea
  assert.deepEqual(results.map(x=>x.code),[200,200]);
  const first=results.map(x=>x.data.position);
  assert.equal(new Set(first.map(pos=>pos.x+','+pos.y)).size,2);
- const wanted={x:20,y:63}; // original source public room0 uses background #2 slot 0
+ const wanted=at(2,0); // public room slot 0 uses background #2, its seat 0
  const simultaneous=await Promise.all([a,b].map(user=>
   call('POST','/api/presence',user.token,{position:wanted})));
  assert.deepEqual(simultaneous.map(x=>x.code),[200,200]);
@@ -156,7 +161,7 @@ test('two distinct authenticated browsers atomically reserve non-overlapping rea
  const seats=snapshot.data.peers.map(x=>x.position.x+','+x.position.y);
  assert.equal(new Set(seats).size,2,
   'simultaneous genuine clicks on the same native floor slot must yield separate authoritative seats');
- assert.ok(seats.includes('20,63'),'one actual participant receives original requested slot');
+ assert.ok(seats.includes(wanted.x+','+wanted.y),'one actual participant receives original requested slot');
  assert.ok(snapshot.data.peers.every(p=>p.position.x>=0&&p.position.y<=100));
  await call('POST','/api/leave',a.token,{});
  const nowFree=await call('POST','/api/presence',b.token,{position:wanted});
@@ -307,4 +312,12 @@ test('simultaneous CREATE retries do not consume two room slots',async t=>{
  assert.equal(app.inspect().rooms,1);
  assert.equal((await call('POST','/api/rooms',owner.token,
   {...details,createRequestId:'obviously-invalid'})).code,400);
+});
+
+test('server seat table is exactly the browser ROOM_LAYOUTS seat table',()=>{
+ const src=require('node:fs').readFileSync(require('node:path').join(__dirname,'..','social-chat.js'),'utf8');
+ for(let r=0;r<6;r++){
+  const m=new RegExp('\\n  '+r+':\\{seats:(\\[\\[.*?\\]\\])','s').exec(src);
+  assert.deepEqual(JSON.parse(m[1]),SEATS[r],'room'+r);
+ }
 });
