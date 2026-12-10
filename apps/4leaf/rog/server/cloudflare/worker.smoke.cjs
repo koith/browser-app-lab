@@ -48,5 +48,9 @@ const call=async(method,path,token,body)=>{
   const hist=await call('GET','/api/snapshot?after=0',c.token);
   assert.ok(hist.data.entries.some(e=>e.text==='클라우드플레어 채팅 확인'),'history survives a restart');
  }
+ // Leave no QA room in the (possibly public) authority.
+ const owner=process.env.FOURLEAF_RESTART_CMD?(await call('POST','/api/session',null,{resume:a.token,nick:'구름A'})).data:a;
+ const closed=await call('POST','/api/rooms/'+id+'/close',owner.token,{});
+ assert.equal(closed.code,200,'the smoke room is closed again');
  console.log('CLOUDFLARE CHAT AUTHORITY SMOKE PASS',JSON.stringify({base:BASE,room:id,seats:pos}));
 })().catch(e=>{console.error('CLOUDFLARE CHAT AUTHORITY SMOKE FAILED',e.stack||e);process.exit(1)});

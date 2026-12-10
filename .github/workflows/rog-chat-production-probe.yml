@@ -6,6 +6,7 @@ on:
       - '.github/workflows/rog-chat-production-probe.yml'
       - 'apps/4leaf/rog/central-client.js'
       - 'apps/4leaf/rog/app-version.json'
+      - 'apps/4leaf/rog/index.html'
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,12 +19,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify public Pages serves exact chat client and free HTTPS authority is alive
+      - name: Verify public Pages serves exact chat client and Cloudflare chat authority is alive
         shell: bash
         run: |
           set -euo pipefail
           base='https://koith.github.io/browser-app-lab/apps/4leaf/rog'
-          api='https://fourleaf-central-chat-free.onrender.com'
+          api='https://fourleaf-central-chat.gallery-9f7d03138f3f.workers.dev'
           version="$(node -p 'require("./apps/4leaf/rog/app-version.json").version')"
           for attempt in $(seq 1 24); do
             if curl -fsSL --max-time 15 "$base/central-client.js?probe=$GITHUB_SHA" -o /tmp/live-chat.js &&
@@ -44,7 +45,7 @@ jobs:
           const assert=require('node:assert/strict');
           (async()=>{
             const origin='https://koith.github.io';
-            const api='https://fourleaf-central-chat-free.onrender.com';
+            const api='https://fourleaf-central-chat.gallery-9f7d03138f3f.workers.dev';
             const start=await fetch(api+'/api/session',{method:'POST',
               headers:{origin,'content-type':'application/json'},
               body:JSON.stringify({nick:'ReadOnlyQA'})});
@@ -66,3 +67,10 @@ jobs:
           done
           echo 'PUBLISHED CHAT LIVE VERIFICATION FAILED: do not mark as deployed'
           exit 1
+      - name: Two real browsers chat on the public Pages through the public authority
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1
+          npx playwright install --with-deps chromium
+          FOURLEAF_TEST_URL='https://koith.github.io/browser-app-lab/apps/4leaf/rog/' \
+          LEAF_CENTRAL_API_URL=page FOURLEAF_SKIP_WEBKIT=1 \
+            node apps/4leaf/rog/tests/p0-chat-two-browser-flow.cjs

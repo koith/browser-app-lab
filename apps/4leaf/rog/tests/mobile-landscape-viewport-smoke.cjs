@@ -80,7 +80,7 @@ const base=process.env.FOURLEAF_TEST_URL||'http://127.0.0.1:8765/';
      console.log('webkit orientation: separate phone contexts validated; live device rotation requires hardware QA');
     }
    }
-   const unrelatedErrors=errors.filter(e=>!(/fourleaf-central-chat-free\.onrender\.com\/api\/session/.test(e)&&/Fetch API cannot load/.test(e)));
+   const unrelatedErrors=errors.filter(e=>!(/fourleaf-central-chat[.a-z0-9-]*\.(?:onrender\.com|workers\.dev)\/api\/session/.test(e)&&/Fetch API cannot load/.test(e)));
    assert.deepEqual(unrelatedErrors,[],name+' viewport-induced JavaScript errors');
    console.log(name,JSON.stringify({mode:s.mode,scale:s.fit?.scale,device:[s.width,s.height],app:s.app}));
    await ctx.close();

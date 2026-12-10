@@ -158,7 +158,12 @@ async function run(api,viewName){
   rec.linesA=linesA;rec.linesB=linesB;
   assert.deepEqual(A.errors,[]);assert.deepEqual(B.errors,[]);
   return rec;
- }finally{await A.browser.close();await B.browser.close()}
+ }finally{
+  // Leave no QA room behind (matters against the public authority).
+  await A.page.evaluate(async()=>{const s=window.__LEAF_SOCIAL__,id=s?.getState?.().roomId;
+   if(id&&s.closeRoom)await s.closeRoom(id)}).catch(()=>{});
+  await A.browser.close();await B.browser.close();
+ }
 }
 (async()=>{
  const central=await startCentral();
