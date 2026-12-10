@@ -76,13 +76,19 @@ jobs:
           else
             # A pasted secret may carry extra lines or spaces; a Cloudflare
             # account id is exactly 32 hex characters.
-            id=$(printf '%s' "$CLOUDFLARE_ACCOUNT_ID" | grep -oiE '[0-9a-f]{32}' | head -1 | tr 'A-F' 'a-f')
+            id=$(printf '%s' "$CLOUDFLARE_ACCOUNT_ID" | grep -oiE '[0-9a-f]{32}' | head -1 | tr 'A-F' 'a-f' || true)
             lines=$(printf '%s\n' "$CLOUDFLARE_ACCOUNT_ID" | grep -c .)
             echo "account id secret: $lines non-empty line(s), 32-hex id found: $([ -n "$id" ] && echo yes || echo no)"
-            if [ -z "$id" ]; then echo "::error::CLOUDFLARE_ACCOUNT_ID holds no 32-character hex account id"; exit 1; fi
+            tok=$(printf '%s' "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')
+            if [ -z "$id" ]; then
+              # Otherwise ask Cloudflare which account the token belongs to.
+              id=$(curl -fsS -H "Authorization: Bearer $tok" https://api.cloudflare.com/client/v4/accounts \
+                | python3 -c 'import json,sys;a=json.load(sys.stdin)["result"];print(a[0]["id"] if len(a)==1 else "")')
+              echo "account id from the token: $([ -n "$id" ] && echo found || echo none)"
+            fi
+            if [ -z "$id" ]; then echo "::error::No Cloudflare account id in the secret and the token sees no single account"; exit 1; fi
             echo "::add-mask::$id"
             echo "CLOUDFLARE_ACCOUNT_ID=$id" >> "$GITHUB_ENV"
-            tok=$(printf '%s' "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')
             echo "::add-mask::$tok"
             echo "CLOUDFLARE_API_TOKEN=$tok" >> "$GITHUB_ENV"
             echo "ok=true" >> "$GITHUB_OUTPUT"
