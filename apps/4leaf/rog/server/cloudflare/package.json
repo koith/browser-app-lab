@@ -1,0 +1,8 @@
+{
+  "name": "fourleaf-central-chat-cloudflare",
+  "private": true,
+  "description": "4LEAF ChatTown authority on Cloudflare Workers + Durable Objects (reuses ../central.cjs)",
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

@@ -1,10 +1,11 @@
 'use strict';
 // Standalone, authoritative 4LEAF ChatTown backend. Node 22+, no packages.
 // Run behind HTTPS, with LEAF_CENTRAL_ORIGINS set to the trusted front-end origin.
-const http=require('node:http');
-const fs=require('node:fs');
-const path=require('node:path');
+// node:http/fs/path are only needed by the Node process (not by the
+// Cloudflare Durable Object, which reuses makeCore).
+const nodeOnly=name=>require(name);
 const {randomUUID,randomBytes,scryptSync,timingSafeEqual,createHash}=require('node:crypto');
+const {Buffer}=require('node:buffer');
 const {createSupabasePersistence}=require('./persistence-supabase.cjs');
 const {createAbuseGuard}=require('./abuse-guard.cjs');
 const {validateArchive}=require('./archive-validation.cjs');
@@ -15,17 +16,20 @@ const REGIONS={
 const safe=(s,n)=>String(s??'').replace(/[\x00-\x1f\x7f]/g,' ').trim().slice(0,n);
 const valid=(r,d)=>Object.hasOwn(REGIONS,r)&&REGIONS[r].includes(d);
 const secretFingerprint=token=>createHash('sha256').update(token).digest('hex');
-function makeServer(options={}){
+function makeCore(options={}){
+ const fs=options.storageFile||process.env?.LEAF_CENTRAL_STORAGE?nodeOnly('node:fs'):null;
+ const path=fs?nodeOnly('node:path'):null;
  const clock=options.now||Date.now;
  const guard=createAbuseGuard({now:clock});
- const store=options.storageFile||process.env.LEAF_CENTRAL_STORAGE||'';
- const origins=(options.origins??process.env.LEAF_CENTRAL_ORIGINS??'').split(',').map(x=>x.trim()).filter(Boolean);
- const dbUrl=options.dbUrl??process.env.LEAF_CENTRAL_DB_URL??'';
- const dbSecret=options.dbSecret??process.env.LEAF_CENTRAL_DB_SECRET??'';
- const archiveKey=options.archiveKey??process.env.LEAF_CENTRAL_ARCHIVE_KEY??'';
+ const env=options.env||(typeof process!=='undefined'?process.env:{})||{};
+ const store=options.storageFile||env.LEAF_CENTRAL_STORAGE||'';
+ const origins=(options.origins??env.LEAF_CENTRAL_ORIGINS??'').split(',').map(x=>x.trim()).filter(Boolean);
+ const dbUrl=options.dbUrl??env.LEAF_CENTRAL_DB_URL??'';
+ const dbSecret=options.dbSecret??env.LEAF_CENTRAL_DB_SECRET??'';
+ const archiveKey=options.archiveKey??env.LEAF_CENTRAL_ARCHIVE_KEY??'';
  const persistent=options.persistence||(dbUrl||dbSecret||archiveKey?
   createSupabasePersistence({url:dbUrl,secret:dbSecret,archiveKey,
-   slot:(options.dbSlot??process.env.LEAF_CENTRAL_DB_SLOT)||'production'}):null);
+   slot:(options.dbSlot??env.LEAF_CENTRAL_DB_SLOT)||'production'}):null);
  if(persistent&&store)throw new Error('Do not enable both remote and local chat storage; migrate and explicitly choose one');
  const sessions=new Map(),rooms=new Map(),history=new Map(),kicked=new Map(),creatingRooms=new Map();let sequence=0;
  if(store&&fs.existsSync(store)){
@@ -60,7 +64,7 @@ function makeServer(options={}){
   if(persistent){await persistent.save(data);return}
   if(!store)return;
   fs.mkdirSync(path.dirname(store),{recursive:true});
-  const temp=store+'.'+process.pid+'.tmp';
+  const temp=store+'.'+(process.pid||0)+'.tmp';
   fs.writeFileSync(temp,JSON.stringify(data),{mode:0o600});
   fs.renameSync(temp,store);
  };
@@ -83,18 +87,11 @@ function makeServer(options={}){
   }
  };
  const count=id=>[...sessions.values()].filter(s=>s.roomId===id).length;
- // Source ChatRoom 794x528 seat locations are currently picture-measured WEB
- // coordinates, NOT recovered 2002 room SEAT table. Keep the identical table
- // in the browser until EXE seat data is recovered, but ONLY this authority
- // allocates seats when two actual browsers click/join in the same instant.
- const SEATS=Object.freeze([
-  [[21,66],[38,66],[55,66],[73,66],[20,80],[38,80],[55,80],[74,80],[22,92],[39,92],[57,92],[74,92]],
-  [[24,64],[42,64],[60,64],[76,64],[22,78],[40,78],[59,78],[76,78],[22,91],[40,91],[59,91],[76,91]],
-  [[20,63],[37,63],[55,63],[73,63],[21,78],[38,78],[56,78],[73,78],[22,92],[39,92],[57,92],[74,92]],
-  [[19,83],[38,72],[59,72],[81,83],[24,94],[39,94],[56,94],[72,94],[22,69],[77,69],[39,83],[61,83]],
-  [[17,65],[32,61],[45,70],[61,72],[73,64],[91,65],[8,97],[29,97],[48,97],[73,97],[91,97],[52,62]],
-  [[20,66],[38,66],[56,66],[74,66],[20,81],[39,81],[57,81],[75,81],[22,93],[39,93],[57,93],[74,93]]
- ]);
+ // Seat anchors in percent of the 794x528 room: the 2002 client's own seat
+ // table (4Leaf.dll 0x400C7E50) as used by the browser (social-chat.js
+ // ROOM_LAYOUTS; kept identical by server/central.test.cjs). This authority
+ // allocates seats when two real browsers click/join in the same instant.
+ const SEATS=Object.freeze(require('./chat-room-seats.json').seats);
  const nativeSeats=r=>SEATS[Number(r?.background)]||SEATS[2];
  const closestSeat=(list,target,occupied=new Set())=>{
   const x=Number(target?.x)||52,y=Number(target?.y)||76;
@@ -137,18 +134,19 @@ function makeServer(options={}){
   isOwner:!!user&&!r.preset&&r.ownerId===user.id});
  const clean=()=>{for(const [token,s] of sessions)if(clock()-s.lastSeen>45000)sessions.delete(token);
   for(const [key,until] of kicked)if(clock()>=until)kicked.delete(key)};
- const ticker=setInterval(clean,10000);ticker.unref?.();
+ const ticker=options.noTicker?null:setInterval(clean,10000);ticker?.unref?.();
+ // res is a tiny response sink: {done(status,headers,bodyText)}.
  const send=(res,code,data,origin)=>{
-  res.writeHead(code,{'content-type':'application/json; charset=utf-8','cache-control':'no-store',
+  res.done(code,{'content-type':'application/json; charset=utf-8','cache-control':'no-store',
    'x-content-type-options':'nosniff',...(origin&&origins.includes(origin)?{
-    'access-control-allow-origin':origin,'vary':'Origin'}:{})});
-  res.end(JSON.stringify(data));
+    'access-control-allow-origin':origin,'vary':'Origin'}:{})},JSON.stringify(data));
  };
  const fail=(status,msg)=>{const e=new Error(msg);e.status=status;throw e};
+ // req: {method,url,headers (lower-case),remote,body():Promise<Uint8Array|Buffer>}
  const parse=async req=>{
-  let size=0,buffers=[];
-  for await(const chunk of req){size+=chunk.length;if(size>8192)fail(413,'Body too large');buffers.push(chunk)}
-  try{const b=JSON.parse(Buffer.concat(buffers).toString('utf8')||'{}');
+  const raw=await req.body(8193);
+  if(raw.length>8192)fail(413,'Body too large');
+  try{const b=JSON.parse(new TextDecoder().decode(raw)||'{}');
    if(b&&typeof b==='object'&&!Array.isArray(b))return b}catch{}
   fail(400,'Expected JSON object');
  };
@@ -156,9 +154,8 @@ function makeServer(options={}){
   const origin=String(req.headers.origin||'');
   if(origin&&!origins.includes(origin)){send(res,403,{error:'Origin forbidden'},'');return}
   if(req.method==='OPTIONS'){
-   res.writeHead(204,{'access-control-allow-origin':origin,'access-control-allow-methods':'GET,POST,OPTIONS',
-    'access-control-allow-headers':'authorization,content-type','access-control-max-age':'600'});
-   res.end();return;
+   res.done(204,{'access-control-allow-origin':origin,'access-control-allow-methods':'GET,POST,OPTIONS',
+    'access-control-allow-headers':'authorization,content-type','access-control-max-age':'600'},'');return;
   }
   try{
    clean();const u=new URL(req.url,'http://localhost'),route=u.pathname;
@@ -168,7 +165,7 @@ function makeServer(options={}){
     if(persistent?.broken)return send(res,503,{ok:false,version:1,
      archive:'remote-encrypted',error:'Chat archive revision conflict; restart and recover remote state'},origin);
     return send(res,200,{ok:true,version:1,
-     archive:persistent?'remote-encrypted':store?'local-file':'volatile'},origin);
+     archive:persistent?(persistent.kind==='durable-object'?'durable-object':'remote-encrypted'):store?'local-file':'volatile'},origin);
    }
    // Once a remote CAS conflict is known, another authority may have
    // committed newer rooms/messages. Returning this process's old snapshot
@@ -180,7 +177,7 @@ function makeServer(options={}){
     const b=await parse(req);
     // The socket address is the only network peer identity we trust here.
     // An unverified forwarded header can be freely forged by a direct client.
-    guard.session(req.socket.remoteAddress||'unknown');
+    guard.session(req.remote||'unknown');
     let token=/^[a-f0-9]{64}$/.test(b.resume||'')?b.resume:'';
     let existing=token&&sessions.get(token);
     if(!existing&&token){
@@ -388,25 +385,41 @@ function makeServer(options={}){
  // Serialize requests in remote mode so uncommitted mutations cannot become
  // visible in snapshots or race with a second write's optimistic revision.
  let requestQueue=Promise.resolve();
- const server=http.createServer((req,res)=>{
+ const handle=(req,res)=>{
   const execute=async()=>{
    try{await ready;await handler(req,res)}
    catch{
-    if(!res.headersSent)send(res,503,{error:'Chat archive unavailable; retry later'},String(req.headers.origin||''));
+    if(!res.sent)send(res,503,{error:'Chat archive unavailable; retry later'},String(req.headers.origin||''));
    }
   };
   if(persistent){
    const run=requestQueue.then(execute,execute);
    requestQueue=run.catch(()=>{});
-  }else void execute();
- });
- return {server,close:()=>{clearInterval(ticker);return new Promise(done=>server.close(done))},
+   return run;
+  }
+  return execute();
+ };
+ return {handle,ready,close:()=>{if(ticker)clearInterval(ticker)},
   inspect:()=>({rooms:rooms.size,sessions:sessions.size,archive:persistent?.kind||'local',
    abuse:guard.inspect()})};
+}
+// Node adapter: the original HTTP authority (tests, Docker, Render).
+function makeServer(options={}){
+ const http=nodeOnly('node:http');
+ const core=makeCore(options);
+ const server=http.createServer((req,res)=>{
+  const sink={sent:false,done(status,headers,body){if(this.sent)return;this.sent=true;res.writeHead(status,headers);res.end(body)}};
+  const request={method:req.method,url:req.url,headers:req.headers,remote:req.socket.remoteAddress,
+   body:async limit=>{let size=0;const parts=[];
+    for await(const chunk of req){size+=chunk.length;parts.push(chunk);if(size>=limit)break}
+    return Buffer.concat(parts)}};
+  void core.handle(request,sink);
+ });
+ return {server,close:()=>{core.close();return new Promise(done=>server.close(done))},inspect:core.inspect};
 }
 if(require.main===module){
  const port=Number(process.env.PORT||8787);
  makeServer().server.listen(port,process.env.HOST||'0.0.0.0',
   ()=>console.log('4LEAF central chat authority listening on '+port));
 }
-module.exports={makeServer,REGIONS};
+module.exports={makeServer,makeCore,REGIONS};
