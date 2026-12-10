@@ -55,7 +55,11 @@
     "P0-PODIUM",
     "BTL-04",
     "M09",
-    "P0-RELEASE"
+    "P0-RELEASE",
+    "M07",
+    "ACT-05",
+    "SRC-01",
+    "P0-CHAT"
   ],
   "sourceReferencePolicy": [
     "original-assets-and-source-screenshot",
