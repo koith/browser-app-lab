@@ -49,15 +49,11 @@
     "WORLD-02",
     "WORLD-03"
   ],
-  "activeFocus": "P0-CHAT",
+  "activeFocus": "M05",
   "nextFocus": [
-    "M07",
-    "M05",
-    "ACT-05",
     "M06",
     "P0-PODIUM",
     "BTL-04",
-    "SRC-01",
     "M09",
     "P0-RELEASE"
   ],

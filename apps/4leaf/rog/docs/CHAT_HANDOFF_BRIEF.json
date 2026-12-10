@@ -4,14 +4,14 @@
   "sourceOfTruth": "GitHub Issues [4LEAF][ID]",
   "statusSnapshot": "apps/4leaf/rog/docs/RESTORATION_STATUS.json",
   "legacyEvidence": "apps/4leaf/rog/docs/RESTORATION_LEDGER.json",
-  "activeFocus": "P0-CHAT",
+  "activeFocus": "M05",
   "counts": {
     "total": 60,
-    "done": 53,
-    "in_progress": 6,
+    "done": 54,
+    "in_progress": 5,
     "todo": 1,
     "review_required": 0,
-    "remaining": 7
+    "remaining": 6
   },
   "openTasks": [
     {
@@ -45,14 +45,6 @@
       "title": "동일 상태 원본 비교·배포 수용",
       "status": "in_progress",
       "url": "https://github.com/koith/browser-app-lab/issues/1233"
-    },
-    {
-      "id": "P0-CHAT",
-      "issue": 1235,
-      "priority": "P0",
-      "title": "상설 채팅방 원작 화면 정밀 복원",
-      "status": "in_progress",
-      "url": "https://github.com/koith/browser-app-lab/issues/1235"
     },
     {
       "id": "P0-PODIUM",
