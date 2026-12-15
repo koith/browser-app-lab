@@ -6,7 +6,7 @@ import tempfile
 from urllib.parse import urlsplit
 
 from source_alias_search import IDENTITIES
-from source_frontier import read_state, run_frontier, query_jobs, clean_url, outcome, eligible, merge_peer_hosts
+from source_frontier import read_state, run_frontier, query_jobs, clean_url, outcome, eligible, merge_peer_hosts, observed_search_forms, register_search_forms, native_jobs
 from verified_source_bridge import eligible_source_pages
 
 MODEL = "mimmi"
@@ -23,6 +23,62 @@ IDENTITIES[WORK] = ("winter", "portrait")
 def new_db():
     return {"model_names": {MODEL: [{"name": "Mimmi"}, {"name": "밈미"}]},
             "works": {WORK: [{"name": "Winter Portrait", "proof": "catalogue"}]}}
+
+
+def test_native_catalogue_search():
+    from urllib.parse import parse_qs
+    root = "https://museum.example.org/catalogue/"
+    action = "https://museum.example.org/search"
+    listing = (
+        '<form method="get" action="/search"><input type="search" name="q"></form>'
+        '<form action="/login"><input name="q"><input type="password" name="pw"></form>'
+        '<form method="post" action="/search"><input type="search" name="q"></form>'
+        '<form action="https://unrelated.example.org/search"><input type="search" name="q"></form>'
+        '<form action="/search"><input type="hidden" name="token" value="secret">'
+        '<input type="search" name="q"></form>'
+        '<form action="/search"><input type="search" name="q">'
+        '<button formaction="/account">Go</button></form>')
+    assert list(observed_search_forms(listing, root)) == [(action, "q")]
+    db = new_db()
+    with tempfile.TemporaryDirectory() as tmp:
+        checkpoint, report_file = Path(tmp)/"state.json", Path(tmp)/"report.json"
+        state = read_state(checkpoint, MODEL)
+        assert register_search_forms(state, listing, root) == 1
+        assert register_search_forms(state, listing, root) == 0
+        targets = list(native_jobs(db, state, [WORK]))
+        assert any(parse_qs(urlsplit(u).query)["q"] == ["Winter Portrait"] for u, _ in targets)
+        assert any(parse_qs(urlsplit(u).query)["q"] == ["밈미"] for u, _ in targets)
+        assert all(urlsplit(u).hostname == "museum.example.org" for u, _ in targets)
+
+        calls = Counter()
+        def fetch(_session, url, timeout=8):
+            calls[url] += 1
+            if url == root:
+                return listing, "ok"
+            if url.startswith(action + "?"):
+                return '<main><p>Catalogue results</p></main>', "ok"
+            raise AssertionError("Unexpected request: " + url)
+
+        registry = {"sources": [{"model": MODEL, "id": "museum",
+                                 "url": root, "mode": "portfolio"}]}
+        # Disable external search in this fixture to isolate the real native
+        # search execution path. Every completed URL must survive restart.
+        state = read_state(checkpoint, MODEL)
+        report = run_frontier(db, MODEL, state, registry=registry, reverse={},
+            session=object(), checkpoint=checkpoint, report_path=report_file,
+            max_ops=2, fetch=fetch, engines={}, pause=0)
+        assert report["frontier"]["native_forms"] == 1
+        assert report["frontier"]["native_searches"].get("done") == 1
+        first = set(calls)
+        state = read_state(checkpoint, MODEL)
+        report = run_frontier(new_db(), MODEL, state, registry=registry, reverse={},
+            session=object(), checkpoint=checkpoint, report_path=report_file,
+            max_ops=20, fetch=fetch, engines={}, pause=0)
+        assert all(calls[u] == 1 for u in first)
+        assert report["frontier"]["native_searches"]["done"] == len(targets)
+        assert not any("/login" in u or "token=" in u for u in calls)
+        assert report["physical_originals_stored"] == 0
+    print("NATIVE_CATALOGUE_GET_SEARCH_RESUME_PASS")
 
 
 def run():
@@ -116,4 +172,5 @@ def run():
 
 
 if __name__ == "__main__":
+    test_native_catalogue_search()
     run()
