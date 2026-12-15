@@ -134,6 +134,21 @@ def observed_links(html, page, model, works, catalogue):
             yield href, bool(catalogue and pagination)
 
 
+def merge_peer_hosts(state, peer):
+    """Share only verified discovery host names, never peer work identities."""
+    if not isinstance(peer, dict) or peer.get("version") != VERSION:
+        return
+    if peer.get("model") not in MODELS or peer["model"] == state["model"]:
+        return
+    for sources in peer.get("verified", {}).values():
+        for url in sources:
+            canonical = clean_url(url)
+            if canonical:
+                host = urlsplit(canonical).hostname
+                if host not in state["hosts"]:
+                    state["hosts"].append(host)
+
+
 def query_jobs(db, state, works, engines):
     """Breadth-first across every work and spelling; engine order interleaves.
 
@@ -141,7 +156,7 @@ def query_jobs(db, state, works, engines):
     new names cannot restart the old search or strand earlier pending jobs.
     """
     model = state["model"]
-    per_work = [queries(db, model, w.split(":", 1)[1]) for w in works]
+    per_work = [queries(db, model, w.split(":", 1)[1], cap=None) for w in works]
     site_terms = ['site:' + host + ' "' + n["name"].replace('"', " ") + '"'
                   for host in sorted(set(state["hosts"]))
                   for n in db["model_names"].get(model, [])]
@@ -203,11 +218,12 @@ def build_report(db, state, works, stats):
 
 def run_frontier(db, model, state, *, registry, reverse, session,
                  checkpoint, report_path, max_ops=96, seconds=420,
-                 fetch=load_html, hits=hits_from_html, engines=None, pause=.5):
+                 fetch=load_html, hits=hits_from_html, engines=None, pause=.5, peer=None):
     engines = ENGINES if engines is None else engines
     works = [w for w in db["works"] if w.startswith(model + ":")]
     state["run"] += 1
     learn_from_state(db, state, works)
+    merge_peer_hosts(state, peer)
     for row in registry.get("sources", []):
         if row.get("model") == model:
             enqueue(state, row.get("url"), "registered:" + str(row.get("id")),
@@ -263,7 +279,15 @@ def run_frontier(db, model, state, *, registry, reverse, session,
                     ok, _ = verify_identity(html, {"id": album,
                         "title": db["works"][w][0]["name"]}, model, discovered=True)
                     if ok:
-                        title = heading[:220]
+                        soup = BeautifulSoup(html, "html.parser")
+                        # Learn one actual edition label, not the concatenation
+                        # of the page title, repeated H1 and unrelated H2s.
+                        labels = [n.get_text(" ", strip=True) for n in soup.select("article h1,main h1,h1")]
+                        labels += [n.get("content", "") for n in soup.select('meta[property="og:title"]')]
+                        if soup.title:
+                            labels.append(soup.title.get_text(" ", strip=True))
+                        title = next((v for v in labels if 3 <= len(v) <= 220 and
+                                      page_matches(w, v, context)), db["works"][w][0]["name"][:220])
                         state["verified"].setdefault(w, {})[page] = title
                         if 3 <= len(title) <= 220:
                             observe(db, model, album, title, page, PROOF, True)
