@@ -53,7 +53,7 @@ export function privateS3Bucket(env,fetcher=fetch) {
       const response=await fetcher(await signedS3Get(config,key));
       if(response.status===404)return null;
       if(response.status!==200||response.redirected)throw Error('PRIVATE_S3_READ_FAILED');
-      const limit=key.endsWith('/metadata/catalog.json')?6_000_000:8_000_000;
+      const limit=key.endsWith('/metadata/catalog.json')?6_000_000:25_165_824;
       const declared=response.headers.get('content-length');
       if(declared!==null&&(!/^[0-9]+$/.test(declared)||Number(declared)>limit)){
         await response.body?.cancel();throw Error('PRIVATE_S3_OBJECT_TOO_LARGE');

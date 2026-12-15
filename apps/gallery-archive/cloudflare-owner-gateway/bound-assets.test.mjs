@@ -45,8 +45,8 @@ test('bound asset namespace, declared and streamed sizes are bounded',async()=>{
  const {env,calls}=settings();const bucket=boundAssetBucket(env);
  for(const key of ['../file','yui/originals/../file.jpg','yui/%2e%2e/file','yui/metadata/foreign.json'])await assert.rejects(bucket.get(key));
  assert.equal(calls.length,0);
- env.ARCHIVE_ASSETS.fetch=async()=>new Response('small',{headers:{'content-length':'9000000'}});
+ env.ARCHIVE_ASSETS.fetch=async()=>new Response('small',{headers:{'content-length':'25165825'}});
  await assert.rejects(bucket.get('yui/originals/existing-album/1.jpg'),/SIZE/);
- env.ARCHIVE_ASSETS.fetch=async()=>new Response(new ReadableStream({start(c){c.enqueue(new Uint8Array(8_000_001));c.close()}}));
+ env.ARCHIVE_ASSETS.fetch=async()=>new Response(new ReadableStream({start(c){c.enqueue(new Uint8Array(25_165_825));c.close()}}));
  await assert.rejects(bucket.get('yui/originals/existing-album/1.jpg'),/SIZE/);
 });

@@ -16,7 +16,7 @@ from urllib.request import Request, build_opener
 from urllib.error import HTTPError, URLError
 
 from check_cloudflare_connection import NoRedirect
-from cloudflare_assets_snapshot import MODELS, KIND, signature, checked
+from cloudflare_assets_snapshot import MODELS, KIND, signature, checked, MAX_MEDIA_BYTES
 
 NAME = 'gallery-archive-free'
 API = 'https://api.cloudflare.com/client/v4'
@@ -63,7 +63,7 @@ def build_manifest(catalogs, directory):
                 h = photo.get('asset_hash')
                 if (not PATH.fullmatch(path) or not HEX32.fullmatch(h or '') or
                         not isinstance(photo.get('bytes'), int) or photo['bytes'] < 1 or
-                        photo['bytes'] > 8_000_000 or path in paths):
+                        photo['bytes'] > MAX_MEDIA_BYTES or path in paths):
                     raise ValueError('MANIFEST_ENTRY_INVALID')
                 paths.add(path)
                 entries[path] = {'hash': h, 'size': photo['bytes']}
