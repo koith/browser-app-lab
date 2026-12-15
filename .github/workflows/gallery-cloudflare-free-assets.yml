@@ -14,6 +14,8 @@ on:
       - 'apps/gallery-archive/cloudflare_incremental_upload.py'
       - 'apps/gallery-archive/test_cloudflare_incremental_upload.py'
       - 'apps/gallery-archive/test_cloudflare_unserved_rows.py'
+      - 'apps/gallery-archive/test_cloudflare_large_previews.py'
+      - 'apps/gallery-archive/cloudflare-owner-gateway/pages-client*'
       - 'apps/gallery-archive/verification/cloudflare-unserved-rows.json'
       - 'apps/gallery-archive/replica_incremental.py'
       - 'apps/gallery-archive/test_replica_incremental.py'
@@ -61,6 +63,8 @@ jobs:
       - run: python apps/gallery-archive/test_replica_incremental.py
       - run: python apps/gallery-archive/test_cloudflare_incremental_upload.py
       - run: python apps/gallery-archive/test_cloudflare_unserved_rows.py
+      - run: python apps/gallery-archive/test_cloudflare_large_previews.py
+      - run: node apps/gallery-archive/cloudflare-owner-gateway/pages-client-preview.test.mjs
       - run: python apps/gallery-archive/test_cloudflare_recovery_audit.py
       - run: node apps/gallery-archive/cloudflare-owner-gateway/bound-assets.test.mjs
       - run: node apps/gallery-archive/cloudflare-owner-gateway/worker.test.mjs

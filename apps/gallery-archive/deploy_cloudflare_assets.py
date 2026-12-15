@@ -19,7 +19,8 @@ from urllib.parse import quote, urlsplit
 from urllib.request import Request, build_opener
 
 from check_cloudflare_connection import reader, account_for, NoRedirect, ProbeError
-from cloudflare_assets_snapshot import Snapshot, MODELS, KIND, checked, fits_replica, MAX_MEDIA_BYTES
+from cloudflare_assets_snapshot import (Snapshot, MODELS, KIND, checked, checked_preview, fits_replica,
+                                        needs_preview, MAX_MEDIA_BYTES)
 from replica_incremental import local_owner_inventory, inventory_delta
 from cloudflare_incremental_upload import upload_incremental, rollback_to
 
@@ -157,13 +158,14 @@ def classify_worker_http_error(error, phase):
           'known_error', label, flush=True)
 
 
-def media_bytes(base, model, album, photo):
+def media_bytes(base, model, album, photo, variant='original'):
     opener = build_opener(NoRedirect())
     sign = Request(base + '/api/v1/sign', method='POST',
         headers={'Origin': ORIGIN, 'Content-Type': 'application/json',
                  'User-Agent': WORKER_VERIFY_UA},
         data=json.dumps({'model': model, 'album': album, 'number': photo['number'],
-                         'variant': 'original', 'sha256': photo['sha256']}).encode())
+                         'variant': variant,
+                         'sha256': photo['sha256' if variant == 'original' else 'preview_sha256']}).encode())
     try:
         with opener.open(sign, timeout=35) as response:
             data = json.loads(response.read(4097))
@@ -175,8 +177,9 @@ def media_bytes(base, model, album, photo):
         raise
     url = urlsplit(data.get('url', ''))
     if (url.scheme + '://' + url.netloc != base or url.username or url.password or
-        url.path != '/api/v1/media/' + '/'.join((model, album, str(photo['number']), 'original')) or
-        data.get('sha256') != photo['sha256'] or data.get('bytes') != photo['bytes']):
+        url.path != '/api/v1/media/' + '/'.join((model, album, str(photo['number']), variant)) or
+        data.get('sha256') != photo['sha256' if variant == 'original' else 'preview_sha256'] or
+        data.get('bytes') != photo['bytes' if variant == 'original' else 'preview_bytes']):
         raise ValueError('REMOTE_SIGNED_PHOTO_MISMATCH')
     try:
         with opener.open(Request(data['url'], headers={'User-Agent': WORKER_VERIFY_UA}), timeout=45) as response:
@@ -184,7 +187,7 @@ def media_bytes(base, model, album, photo):
     except HTTPError as error:
         classify_worker_http_error(error, 'media')
         raise
-    checked(photo, raw)
+    (checked if variant == 'original' else checked_preview)(photo, raw)
     return raw
 
 
@@ -361,7 +364,10 @@ def main(args):
         print('BOUND_ASSET_OVERSIZE_KEPT_IN_OWNER_STORAGE', oversize, flush=True)
         print('BOUND_ASSET_INVENTORY_DIFF', 'retained', retained,
               'missing', {m: len(missing[m]) for m in MODELS}, flush=True)
-        if not any(missing[m] for m in MODELS):
+        previews_needed = {m: sum(needs_preview(p) and not p.get('preview_asset_hash')
+                                  for a in old[m]['albums'] for p in a['images']) for m in MODELS}
+        print('BOUND_ASSET_LARGE_PREVIEWS_NEEDED', previews_needed, flush=True)
+        if not any(missing[m] or previews_needed[m] for m in MODELS):
             print('BOUND_ASSET_UNCHANGED_NOOP',
                   'original_reads=0', 'original_verifications=0',
                   'deployments=0', flush=True)
@@ -420,6 +426,7 @@ def main(args):
     public = snapshot.public_originals()
     print('BOUND_ASSET_PHASE', 'read_exact_existing_private_originals', flush=True)
     owner = {model: snapshot.existing_owner(model, args.max_new_per_model) for model in MODELS}
+    large_previews = {model: snapshot.large_previews(model) for model in MODELS}
     print('BOUND_ASSET_OWNER_READ_RESULTS', json.dumps(owner, sort_keys=True), flush=True)
     catalogs = snapshot.finish()
     if any(not catalogs[m]['albums'] for m in MODELS):
@@ -433,7 +440,7 @@ def main(args):
     if incremental:
         print('BOUND_ASSET_PHASE', 'deploy_delta_only_preserving_all_old_manifest_entries', flush=True)
         rollback_version = upload_incremental(cf, source, assets, catalogs,
-            retained_reader=(lambda model, album, photo: media_bytes(base, model, album, photo)) if base else None)
+            retained_reader=(lambda model, album, photo, variant='original': media_bytes(base, model, album, photo, variant)) if base else None)
         import atexit
         def rollback_cleanup():
             try:
@@ -443,7 +450,7 @@ def main(args):
                 return
             try:
                 restore_previous_content(cf, work, old, account, release,
-                    (lambda model, album, photo: media_bytes(base, model, album, photo)) if base else None)
+                    (lambda model, album, photo, variant='original': media_bytes(base, model, album, photo, variant)) if base else None)
                 print('CF_INCREMENTAL_PREVIOUS_CONTENT_RESTORED', flush=True)
             except Exception as error:
                 print('CF_INCREMENTAL_PREVIOUS_CONTENT_RESTORE_FAILED', type(error).__name__,
@@ -550,12 +557,19 @@ def main(args):
         verification_scope = 'all_new_plus_previous_model_sentinels'
         print('CF_INCREMENTAL_VERIFY_SCOPE', 'new', len(additions),
               'existing_sentinels', len(sentinels), flush=True)
+    old_previews = {(m, a['id'], p['number']) for m in MODELS for a in (old or {}).get(m, {}).get('albums', [])
+                    for p in a['images'] if p.get('preview_asset_hash')} if incremental else set()
+    preview_tasks = [(m, a['id'], p, 'preview') for m in MODELS for a in catalogs[m]['albums']
+                     for p in a['images'] if p.get('preview_asset_hash')
+                     and (m, a['id'], p['number']) not in old_previews]
+    print('CF_INCREMENTAL_VERIFY_PREVIEWS', len(preview_tasks), flush=True)
+    tasks = [(m, a, p, 'original') for m, a, p in tasks] + preview_tasks
     def verify(task):
-        model, album, photo = task
+        model, album, photo, variant = task
         try:
             for attempt in range(4):
                 try:
-                    media_bytes(base, model, album, photo)
+                    media_bytes(base, model, album, photo, variant)
                     return model, None
                 except HTTPError as error:
                     # Run 49529923852: 25/27 freshly uploaded files served at
@@ -564,9 +578,11 @@ def main(args):
                         raise
                     time.sleep(15)
         except HTTPError as error:
-            return model, {'model': model, 'album': album, 'number': photo['number'], 'http_status': error.code}
+            return model, {'model': model, 'album': album, 'number': photo['number'], 'variant': variant,
+                           'http_status': error.code}
         except Exception as error:
-            return model, {'model': model, 'album': album, 'number': photo['number'], 'failure_type': type(error).__name__}
+            return model, {'model': model, 'album': album, 'number': photo['number'], 'variant': variant,
+                           'failure_type': type(error).__name__}
     with ThreadPoolExecutor(max_workers=6) as pool:
         results = list(pool.map(verify, tasks))
     passed = {m: sum(model == m and failure is None for model, failure in results) for m in MODELS}
@@ -586,7 +602,7 @@ def main(args):
             raise ValueError('RAW_ASSET_EXPOSURE_OR_UNVERIFIED_GUARD')
     report = {'source_commit': release, 'endpoint': base, 'wrangler_version': WRANGLER,
               'retained_rows': retained, 'existing_public_rows_added': public,
-              'existing_private_owner_reads': owner, 'remote_original_SHA_bytes_pixels_pass': passed,
+              'existing_private_owner_reads': owner, 'large_previews': large_previews, 'remote_original_SHA_bytes_pixels_pass': passed,
               'remote_original_failures': failed, 'raw_paths_denied': True,
               'failed_originals_first_30': failures[:30],
               'newly_collected_photos': 0, 'subscriptions_changed': 0,
@@ -595,7 +611,7 @@ def main(args):
     report['verification_scope'] = verification_scope
     print('CLOUDFLARE_ACTUAL_ASSET_READBACK', json.dumps(report, sort_keys=True), flush=True)
     if failed:
-        unserved = [f for f in failures if f.get('http_status') == 404]
+        unserved = [f for f in failures if f.get('http_status') == 404 and f.get('variant') == 'original']
         print('CF_UNSERVED_ROWS', json.dumps({'rows': [
             {k: f[k] for k in ('model', 'album', 'number')} for f in unserved]}), flush=True)
         raise ValueError('REMOTE_PHOTO_READBACK_FAILED')

@@ -16,12 +16,13 @@ from urllib.request import Request, build_opener
 from urllib.error import HTTPError, URLError
 
 from check_cloudflare_connection import NoRedirect
-from cloudflare_assets_snapshot import MODELS, KIND, signature, checked, MAX_MEDIA_BYTES
+from cloudflare_assets_snapshot import MODELS, KIND, signature, checked, checked_preview, MAX_MEDIA_BYTES
 
 NAME = 'gallery-archive-free'
 API = 'https://api.cloudflare.com/client/v4'
 HEX32 = re.compile(r'[a-f0-9]{32}')
 PATH = re.compile(r'/(?:mimmi|yui)/originals/[a-z0-9-]+/[A-Za-z0-9._ -]+\.(?:jpg|jpeg|png|webp)')
+PREVIEW_PATH = re.compile(r'/(?:mimmi|yui)/previews/[a-z0-9-]+/[A-Za-z0-9._ -]+\.(?:jpg|jpeg|png|webp)')
 SAFE_SOURCE_PARTS = ('entry.mjs', 'worker.mjs', 'private-s3.mjs', 'bound-assets.mjs',
                      'private-mimmi-catalog.txt', 'private-yui-catalog.txt')
 
@@ -68,6 +69,18 @@ def build_manifest(catalogs, directory):
                 paths.add(path)
                 entries[path] = {'hash': h, 'size': photo['bytes']}
                 generations[path] = photo.get('asset_hash_generation', 0)
+                if photo.get('preview_asset_hash'):
+                    preview = '/' + model + '/' + photo.get('preview', '')
+                    ph = photo['preview_asset_hash']
+                    if (not PREVIEW_PATH.fullmatch(preview) or
+                            not preview.startswith('/' + model + '/previews/' + album['id'] + '/') or
+                            not HEX32.fullmatch(ph) or type(photo.get('preview_bytes')) is not int or
+                            not 0 < photo['preview_bytes'] <= MAX_MEDIA_BYTES or preview in paths):
+                        raise ValueError('MANIFEST_PREVIEW_ENTRY_INVALID')
+                    paths.add(preview)
+                    entries[preview] = {'hash': ph, 'size': photo['preview_bytes']}
+                    generations[preview] = photo.get('preview_asset_hash_generation', 0)
+                    hashes.setdefault(ph, set()).add(preview)
                 hashes.setdefault(h, set()).add(path)
     if not entries:
         raise ValueError('MANIFEST_EMPTY_REFUSED')
@@ -162,7 +175,9 @@ def _known(catalogs):
     for model in MODELS:
         for album in catalogs[model]['albums']:
             for photo in album['images']:
-                known.setdefault(photo['asset_hash'], (model, album['id'], photo))
+                known.setdefault(photo['asset_hash'], (model, album['id'], photo, 'original'))
+                if photo.get('preview_asset_hash'):
+                    known.setdefault(photo['preview_asset_hash'], (model, album['id'], photo, 'preview'))
     return known
 
 
@@ -186,18 +201,20 @@ def _regenerate_new_hashes(catalogs, directory, stale):
     for model in MODELS:
         for album in catalogs[model]['albums']:
             for photo in album['images']:
-                if photo.get('asset_hash') not in stale:
-                    continue
-                filename = Path(directory) / model / photo['key']
-                if not filename.is_file():
-                    continue  # retained row sharing the bytes: already served
-                raw = filename.read_bytes()
-                checked(photo, raw)
-                generation = photo.get('asset_hash_generation', 0) + 1
-                photo['asset_hash_generation'] = generation
-                photo['asset_hash'] = asset_hash(
-                    raw, filename.suffix.removeprefix('.').lower(), generation)
-                count += 1
+                for key, field, check in (('key', 'asset_hash', checked),
+                                          ('preview', 'preview_asset_hash', checked_preview)):
+                    if not photo.get(field) or photo[field] not in stale:
+                        continue
+                    filename = Path(directory) / model / photo[key]
+                    if not filename.is_file():
+                        continue  # retained row sharing the bytes: already served
+                    raw = filename.read_bytes()
+                    check(photo, raw)
+                    generation = photo.get(field + '_generation', 0) + 1
+                    photo[field + '_generation'] = generation
+                    photo[field] = asset_hash(
+                        raw, filename.suffix.removeprefix('.').lower(), generation)
+                    count += 1
     if not count:
         raise ValueError('STALE_NEW_ASSET_PHOTO_NOT_FOUND')
     return count
@@ -269,12 +286,18 @@ def upload_incremental(cf, source, directory, catalogs, retained_reader=None, al
         for h in group:
             if h in files:
                 continue
-            model, album, photo = known[h]
-            raw = retained_reader(model, album, photo)
-            checked(photo, raw)
-            extension = Path(photo['key']).suffix.lower()
-            if asset_hash(raw, extension.removeprefix('.'),
-                          photo.get('asset_hash_generation', 0)) != h:
+            model, album, photo, variant = known[h]
+            if variant == 'original':
+                raw = retained_reader(model, album, photo)
+                checked(photo, raw)
+                extension = Path(photo['key']).suffix.lower()
+                generation = photo.get('asset_hash_generation', 0)
+            else:
+                raw = retained_reader(model, album, photo, 'preview')
+                checked_preview(photo, raw)
+                extension = Path(photo['preview']).suffix.lower()
+                generation = photo.get('preview_asset_hash_generation', 0)
+            if asset_hash(raw, extension.removeprefix('.'), generation) != h:
                 raise ValueError('RETAINED_ASSET_UPLOAD_HASH_MISMATCH')
             files[h] = (extension, raw)
         # Readback failure above stops before this group or any script deploy.
