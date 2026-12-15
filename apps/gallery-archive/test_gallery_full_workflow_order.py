@@ -14,12 +14,15 @@ stages={
     'reverse': workflow.index('      - name: Search ALL owned photo SHAs'),
     'checkpoint': workflow.index('      - name: Persist reverse-search progress before ANY downstream network research'),
     'sources': workflow.index('      - name: Discover edition-specific public source pages'),
+    'frontier_readback': workflow.index('ADAPTIVE_SOURCE_FRONTIER_PERSISTED_AND_READBACK'),
     'collect': workflow.index('      - name: Acquire every registered work'),
 }
-assert stages['reverse'] < stages['checkpoint'] < stages['sources'] < stages['collect'], stages
+assert stages['reverse'] < stages['checkpoint'] < stages['sources'] < stages['frontier_readback'] < stages['collect'], stages
 assert 'ALL_OWNER_PHOTO_REVERSE_CURSOR_PERSISTED_AND_READBACK' in workflow
 assert 'SOURCE_ALIAS_SEARCH_UNAVAILABLE' in workflow
 assert 'timeout 540s python apps/gallery-archive/source_alias_search.py' in workflow
 assert 'source_alias_status' in workflow
+assert '--frontier-out' in workflow
+assert 'cmp "$STAGE/frontier-next.json" "$STAGE/frontier-readback.json"' in workflow
 assert 'continue_until_exhausted:' in workflow
 print('GALLERY_REVERSE_PROGRESS_DURABLE_BEFORE_OPTIONAL_ALIAS_AND_COLLECTION_PASS',stages)

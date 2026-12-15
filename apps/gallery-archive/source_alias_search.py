@@ -421,11 +421,33 @@ def main():
     p.add_argument("--max-pages",type=int,default=12)
     p.add_argument("--work-budget",type=int,default=16)
     p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--frontier-state",type=Path)
+    p.add_argument("--frontier-peer",type=Path)
+    p.add_argument("--frontier-out",type=Path)
+    p.add_argument("--frontier-ops",type=int,default=96)
+    p.add_argument("--frontier-seconds",type=int,default=420)
     a=p.parse_args()
     if not 0<=a.offset or not 1<=a.per_work<=6 or not 1<=a.max_pages<=96 or not 1<=a.reverse_limit<=128 or not 1<=a.work_budget<=80:
         raise ValueError("bounded_research_budget_required")
     db=json.loads(a.ledger.read_text(encoding="utf-8"))
     new_works=hydrate_all_registered_works(db,a.model)
+    if a.frontier_out:
+        from source_frontier import read_state, run_frontier
+        if not 1<=a.frontier_ops<=200 or not 1<=a.frontier_seconds<=450:
+            raise ValueError("INVALID_FRONTIER_BUDGET")
+        # When running as __main__, hydrate the imported module's identity
+        # registry too: source_frontier imports source_alias_search by name.
+        import source_alias_search as shared
+        shared.IDENTITIES.update(IDENTITIES)
+        registry=json.loads(Path(__file__).with_name("global_source_registry.json").read_text(encoding="utf-8"))
+        reverse=json.loads(a.reverse.read_text(encoding="utf-8")) if a.reverse and a.reverse.is_file() else {}
+        peer=json.loads(a.frontier_peer.read_text(encoding="utf-8")) if a.frontier_peer and a.frontier_peer.is_file() else None
+        report=run_frontier(db,a.model,read_state(a.frontier_state,a.model),
+                            registry=registry,reverse=reverse,session=requests.Session(),
+                            checkpoint=a.frontier_out,report_path=a.out,
+                            max_ops=a.frontier_ops,seconds=a.frontier_seconds,peer=peer)
+        print("ADAPTIVE_SOURCE_FRONTIER",json.dumps(report["frontier"],ensure_ascii=False))
+        return
     report=crawl_names(db,a.model,a.offset,a.per_work,a.max_pages,
                        work_budget=a.work_budget)
     report['additional_registered_works_searched_by_catalog']=new_works
