@@ -104,6 +104,7 @@ jobs:
             --remote "$ARCHIVE_REMOTE" --stage "$RUNNER_TEMP/stage" \
             --existing-previews "$RUNNER_TEMP/existing-previews" \
             --aliases "apps/$MODEL-gallery/album-aliases.json" \
+            --folder-map "apps/$MODEL-gallery/adoption-folder-map.json" \
             $(python -c "import json;print('--only-uncataloged-folders' if json.load(open('apps/gallery-archive/verification/unindexed-adoption-request.json')).get('only_uncataloged_folders') else '')") \
             | tee "$RUNNER_TEMP/adopt.txt"
           counts="$(sed -n "s/^OWNER_UNINDEXED_ADOPTION_STAGE $MODEL //p" "$RUNNER_TEMP/adopt.txt")"

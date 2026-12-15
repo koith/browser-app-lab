@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "purpose": "Private-archive folders under originals/ that are not catalog album IDs. aliases: folder -> existing album. new_albums: folder -> title of a work stored whole but never catalogued. Used only by adopt_unindexed_owner_originals.py.",
+  "aliases": {
+    "v2ph-actor-a887785a": "v2ph-azur-lane-tashkent"
+  },
+  "new_albums": {
+    "pixibb-auto-creamsoda-mimmi-vol-2-neko-mimmi-62-photos-cosplay": "[CreamSoda] Mimmi (밈미): Vol.2 Neko Mimmi"
+  }
+}
