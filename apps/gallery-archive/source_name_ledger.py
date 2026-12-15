@@ -137,7 +137,7 @@ def quote(value):
 def queries(db,model,album,cap=72):
     works=db.get("works",{}).get(model+":"+album,[])
     models=db.get("model_names",{}).get(model,[])
-    if not works or not models or cap<=0:return []
+    if not works or not models or (cap is not None and cap<=0):return []
     # Breadth first across recorded aliases: the first long title must not
     # exhaust the cap before later titles/languages are even represented.
     titles=[forms(item["name"]) for item in works]
@@ -151,7 +151,7 @@ def queries(db,model,album,cap=72):
     result=[]
     seen=set()
     def add(q):
-        if q not in seen and len(result)<cap:
+        if q not in seen and (cap is None or len(result)<cap):
             seen.add(q)
             result.append(q)
     # Cover every observed title and model name early, not just Cartesian
@@ -169,7 +169,7 @@ def queries(db,model,album,cap=72):
         for name in expanded:
             add(quote(name)+" "+quote(title))
             add(quote(name)+" "+title.replace('"'," "))
-            if len(result)>=cap:return result
+            if cap is not None and len(result)>=cap:return result
     return result
 
 def main():
