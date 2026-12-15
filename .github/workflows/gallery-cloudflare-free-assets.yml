@@ -34,6 +34,8 @@ on:
       - 'apps/mimmi-gallery/owner-index.json'
       - 'apps/yui-gallery/owner-index.json'
       - 'apps/gallery-archive/cloudflare-owner-gateway/bound-assets*'
+      - 'apps/gallery-archive/cloudflare-owner-gateway/worker.mjs'
+      - 'apps/gallery-archive/cloudflare-owner-gateway/private-s3.mjs'
       - 'apps/gallery-archive/cloudflare_assets_snapshot.py'
       - 'apps/gallery-archive/deploy_cloudflare_assets.py'
       - 'apps/gallery-archive/cloudflare_incremental_upload.py'

@@ -276,3 +276,27 @@ test('Pages client rejects an external, wrong-SHA or expired signed URL instead 
     await assert.rejects(client.asset(photo),/INVALID_SIGNED_PHOTO/);
   }
 });
+
+test('large content-addressed bound assets skip only the per-request re-hash', async () => {
+  const big = new Uint8Array(8_000_100); big.set(bytes);
+  const digests = [];
+  const original = crypto.subtle.digest.bind(crypto.subtle);
+  crypto.subtle.digest = async (algorithm, data) => { digests.push(data.byteLength); return original(algorithm, data); };
+  try {
+    for (const contentAddressed of [true, false]) {
+      resetCatalogCacheForTests(); digests.length = 0;
+      const { env, store } = makeEnv();
+      for (const model of ['mimmi','yui']) {
+        const doc = JSON.parse(new TextDecoder().decode(store.get(model + '/metadata/catalog.json')));
+        Object.assign(doc.albums[0].images[0], { sha256: digest(big), bytes: big.length });
+        store.set(model + '/metadata/catalog.json', new TextEncoder().encode(JSON.stringify(doc)));
+        store.set(model + '/originals/example-photo-album/one photo.jpg', big);
+      }
+      const get = env.ARCHIVE_BUCKET.get;
+      env.ARCHIVE_BUCKET.get = async key => { const o = await get(key); return o && key.includes('/originals/') ? { ...o, contentAddressed } : o; };
+      const r = await worker.fetch(request(await signed(env,'mimmi')), env);
+      assert.equal(r.status, 200);
+      assert.equal(digests.some(n => n === big.length), !contentAddressed);
+    }
+  } finally { crypto.subtle.digest = original; }
+});
