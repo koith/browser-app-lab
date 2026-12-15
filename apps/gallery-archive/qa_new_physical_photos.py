@@ -35,7 +35,11 @@ async def current_card(page,selector,click=False):
             if click:await page.locator(selector).click(timeout=4000)
             return
         except PlaywrightError as error:
-            if time.monotonic()>=deadline or not any(word in str(error).lower() for word in ('not attached','detached','not stable')):raise
+            # A card re-rendered by a preview/owner-catalog swap can also make
+            # scroll_into_view time out; retry within the same 30 s deadline.
+            message=str(error).lower()
+            if time.monotonic()>=deadline or not any(word in message for word in
+                    ('not attached','detached','not stable','timeout')):raise
             await asyncio.sleep(.15)
 
 
@@ -143,14 +147,34 @@ async def run(args):
                         'prior_successful_native_job':proof,'current_gallery_exact_SHA_route_verified':True})
                 else:routed.setdefault(photo['gallery_album'],[]).append(photo)
             selected=[{'id':aid,'images':photos} for aid,photos in routed.items()]
-            for album in selected:
-                aid=album['id'];card=f'#albumgrid .album[data-id="{aid}"]'
+            async def open_album(aid):
+                card=f'#albumgrid .album[data-id="{aid}"]'
                 await current_card(page,card)
                 await page.wait_for_function('''id=>{const im=document.querySelector('#albumgrid [data-id="'+id+'"] img');
                     return im?.complete&&im.naturalWidth>=160}''',arg=aid,timeout=105000)
                 await current_card(page,card,click=True);await page.locator('#detail').wait_for(state='visible')
+            large_in_page=0
+            for album in selected:
+                aid=album['id']
+                await open_album(aid)
                 for expected in album['images']:
                     number=expected['number']
+                    large=expected['bytes']>8_000_000 or expected['width']*expected['height']>40_000_000
+                    if large and large_in_page>=4:
+                        # 50 MP originals decoded one after another in one tab
+                        # stall headless Chromium (QA 49581660564: Pop Kitty 17
+                        # after 5-16 passed, no Worker response recorded). Use a
+                        # fresh tab every 4 large photos; same gallery, same album.
+                        old_page=page
+                        page=await context.new_page()
+                        page.on('pageerror',lambda error:report['page_errors'].append(str(error)[:220]))
+                        await old_page.close()
+                        await page.goto(report['deployed_url'],wait_until='domcontentloaded',timeout=60000)
+                        await page.wait_for_function('typeof stored!=="undefined" && stored.length>0',timeout=45000)
+                        await open_album(aid)
+                        report['fresh_tabs_for_large_photos']=report.get('fresh_tabs_for_large_photos',0)+1
+                        large_in_page=0
+                    if large:large_in_page+=1
                     report['active_photo']={'album':expected['physical_album'],'number':number}
                     position=await page.evaluate('''([id,n,sha])=>photosFor(stored.find(a=>a.id===id))
                         .findIndex(p=>p.number===n&&p.sha256===sha)''',[aid,expected['display_number'],expected['sha256']])
