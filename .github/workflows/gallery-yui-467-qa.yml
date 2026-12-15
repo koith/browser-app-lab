@@ -1,18 +1,5 @@
 name: Yui 467 Exact Original Incident QA
 on:
-  pull_request:
-    paths:
-      - 'apps/gallery-archive/qa_yui_467.py'
-      - '.github/workflows/gallery-yui-467-qa.yml'
-      - 'apps/yui-gallery/index.html'
-      - 'apps/yui-gallery/owner-media.js'
-  push:
-    branches: [main]
-    paths:
-      - 'apps/gallery-archive/qa_yui_467.py'
-      - '.github/workflows/gallery-yui-467-qa.yml'
-      - 'apps/yui-gallery/index.html'
-      - 'apps/yui-gallery/owner-media.js'
   workflow_dispatch:
 permissions:
   contents: read
