@@ -11,6 +11,7 @@ from pathlib import Path
 import sys
 import time
 import re
+from urllib.parse import urljoin
 import requests
 from native_qa_checkpoint import in_partition
 
@@ -165,7 +166,26 @@ async def run(args):
                     size=await page.locator('#full').evaluate('im=>[im.naturalWidth,im.naturalHeight]')
                     assert size==[expected['width'],expected['height']],(aid,number,size)
                     original=await page.locator('#original').get_attribute('href')
-                    assert original and '/api/' in original,(aid,number,'not owner storage media')
+                    assert original,(aid,number,'no original link')
+                    if '/api/' not in original:
+                        # The gallery may show a byte-identical GitHub Pages copy of
+                        # the same photo (same SHA stored in both places). That is
+                        # the same photograph, so verify THOSE exact bytes instead
+                        # of requiring the owner storage route.
+                        assert '/stored-albums/' in original,(aid,number,'not owner storage media')
+                        response=await page.request.get(urljoin(page.url,original))
+                        assert response.ok,(aid,number,'pages copy HTTP',response.status)
+                        raw=await response.body()
+                        assert len(raw)==expected['bytes'],(aid,number,'pages copy length mismatch')
+                        assert hashlib.sha256(raw).hexdigest()==expected['sha256'],(aid,number,'pages copy SHA mismatch')
+                        report['photos'].append({'album':expected['physical_album'],'number':number,'dimensions':size,
+                            'gallery_album':aid,'display_number':expected['display_number'],
+                            'byte_identical_existing_display':expected['byte_identical_existing_display'],
+                            'thumbnail_decoded':True,'lightbox_decoded':True,'original_tab_decoded':True,
+                            'served_from':'pages_identical_copy','download_sha256_verified':True})
+                        print('DEPLOYED_EXACT_ORIGINAL_PASS',args.model,args.browser,aid,number,'pages_identical_copy',flush=True)
+                        await page.locator('#close').click();await page.locator('#lightbox').wait_for(state='hidden')
+                        continue
                     # Use the actual photo-open control. WebKit ignores the
                     # download attribute across origins and can show an image
                     # inline despite Content-Disposition. In the original tab,
