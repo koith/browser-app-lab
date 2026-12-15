@@ -136,5 +136,15 @@ if __name__ == '__main__':
         result = inspect(os.environ.get('CLOUDFLARE_API_TOKEN', '').strip(), os.environ.get('CLOUDFLARE_ACCOUNT_ID', '').strip())
         print('CLOUDFLARE_READ_ONLY_RECOVERY_AUDIT', json.dumps(result, sort_keys=True), flush=True)
     except Exception as error:
-        print('CLOUDFLARE_AUDIT_BLOCKED', type(error).__name__, flush=True)
+        # Phase names and HTTP status are fixed strings/ints from our own probe,
+        # never token, account ID or response body.
+        phase = getattr(error, 'phase', '')
+        status = getattr(error, 'status', 0)
+        print('CLOUDFLARE_AUDIT_BLOCKED', type(error).__name__,
+              phase if isinstance(phase, str) and phase.isupper() else '',
+              status if type(status) is int else 0, flush=True)
+        print('::error title=cloudflare-audit-blocked::'
+              + json.dumps({'error': type(error).__name__,
+                            'phase': phase if isinstance(phase, str) and phase.isupper() else '',
+                            'http': status if type(status) is int else 0}), flush=True)
         raise SystemExit(2) from None
