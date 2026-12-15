@@ -26,11 +26,22 @@ SAFE_SOURCE_PARTS = ('entry.mjs', 'worker.mjs', 'private-s3.mjs', 'bound-assets.
                      'private-mimmi-catalog.txt', 'private-yui-catalog.txt')
 
 
-def asset_hash(raw, suffix):
-    """Provider document's base64+extension SHA256/128 asset upload key."""
+def asset_hash(raw, suffix, generation=0):
+    """Provider document's base64+extension SHA256/128 asset upload key.
+
+    generation > 0 gives the same bytes a fresh key. It is used only when the
+    provider reports a NEW file as already stored (e.g. left behind by an
+    aborted upload session) but would serve it as 404. The generation is kept
+    in the private catalog row so later re-uploads verify the same key.
+    """
     if suffix not in ('jpg', 'jpeg', 'png', 'webp'):
         raise ValueError('ASSET_EXTENSION_NOT_ALLOWED')
-    return hashlib.sha256(base64.b64encode(raw) + suffix.encode('ascii')).hexdigest()[:32]
+    data = base64.b64encode(raw) + suffix.encode('ascii')
+    if generation:
+        if type(generation) is not int or not 0 < generation < 1000:
+            raise ValueError('ASSET_HASH_GENERATION_INVALID')
+        data += b'#cf-asset-generation-' + str(generation).encode('ascii')
+    return hashlib.sha256(data).hexdigest()[:32]
 
 
 def build_manifest(catalogs, directory):
@@ -41,7 +52,7 @@ def build_manifest(catalogs, directory):
     """
     if set(catalogs) != set(MODELS):
         raise ValueError('MANIFEST_MODEL_SET_INVALID')
-    entries, hashes, paths = {}, {}, set()
+    entries, hashes, paths, generations = {}, {}, set(), {}
     for model in MODELS:
         cat = catalogs[model]
         if cat.get('archive_kind') != KIND or cat.get('model') != model or cat.get('schema_version') != 1:
@@ -56,6 +67,7 @@ def build_manifest(catalogs, directory):
                     raise ValueError('MANIFEST_ENTRY_INVALID')
                 paths.add(path)
                 entries[path] = {'hash': h, 'size': photo['bytes']}
+                generations[path] = photo.get('asset_hash_generation', 0)
                 hashes.setdefault(h, set()).add(path)
     if not entries:
         raise ValueError('MANIFEST_EMPTY_REFUSED')
@@ -74,7 +86,8 @@ def build_manifest(catalogs, directory):
                 raise ValueError('LOCAL_FILE_OUTSIDE_REPLICA_MANIFEST')
             raw = filename.read_bytes()
             if (len(raw) != record['size'] or
-                    asset_hash(raw, filename.suffix.removeprefix('.').lower()) != record['hash']):
+                    asset_hash(raw, filename.suffix.removeprefix('.').lower(),
+                               generations[path]) != record['hash']):
                 raise ValueError('LOCAL_ASSET_HASH_OR_LENGTH_INVALID')
             files[record['hash']] = (filename.suffix.lower(), raw)
     return entries, files
@@ -130,6 +143,66 @@ def _upload_bucket(account, jwt, names, files):
     return data.get('jwt') if isinstance(data, dict) else None
 
 
+def _start_session(cf, manifest):
+    start = cf.call('workers/scripts/' + NAME + '/assets-upload-session', 'POST',
+                    {'manifest': manifest})['result']
+    if not isinstance(start, dict) or not isinstance(start.get('jwt'), str):
+        raise ValueError('ASSET_UPLOAD_SESSION_NOT_CONFIRMED')
+    groups = start.get('buckets') or []
+    if not isinstance(groups, list) or any(not isinstance(group, list) for group in groups):
+        raise ValueError('ASSET_UPLOAD_SESSION_BUCKETS_INVALID')
+    requested = [h for group in groups for h in group]
+    if len(requested) != len(set(requested)):
+        raise ValueError('DUPLICATE_ASSET_UPLOAD_BUCKET_HASH')
+    return start, groups, requested
+
+
+def _known(catalogs):
+    known = {}
+    for model in MODELS:
+        for album in catalogs[model]['albums']:
+            for photo in album['images']:
+                known.setdefault(photo['asset_hash'], (model, album['id'], photo))
+    return known
+
+
+def _check_requested(catalogs, local, requested, retained_reader):
+    # Reuse is guaranteed only for recently uploaded versions. The provider
+    # can request an older immutable file again. Recover exactly those hashes
+    # from the still-active verified replica, never omit their manifest rows.
+    known = _known(catalogs)
+    if any(not isinstance(h, str) or not HEX32.fullmatch(h) or h not in known for h in requested):
+        raise ValueError('UNRECOGNIZED_REQUESTED_ASSET_HASH')
+    missing = set(requested) - set(local)
+    print('CF_INCREMENTAL_UPLOAD_REQUEST', 'requested', len(requested),
+          'new_local', len(set(requested) & set(local)), 'retained_reupload', len(missing), flush=True)
+    if missing and retained_reader is None:
+        raise ValueError('REFUSE_MISSING_EXISTING_CLOUDFLARE_ASSET_HASH')
+
+
+def _regenerate_new_hashes(catalogs, directory, stale):
+    """Bump the key generation of NEW local photos whose key was not requested."""
+    count = 0
+    for model in MODELS:
+        for album in catalogs[model]['albums']:
+            for photo in album['images']:
+                if photo.get('asset_hash') not in stale:
+                    continue
+                filename = Path(directory) / model / photo['key']
+                if not filename.is_file():
+                    continue  # retained row sharing the bytes: already served
+                raw = filename.read_bytes()
+                checked(photo, raw)
+                generation = photo.get('asset_hash_generation', 0) + 1
+                photo['asset_hash_generation'] = generation
+                photo['asset_hash'] = asset_hash(
+                    raw, filename.suffix.removeprefix('.').lower(), generation)
+                count += 1
+    if not count:
+        raise ValueError('STALE_NEW_ASSET_PHOTO_NOT_FOUND')
+    return count
+
+
 def deployed_version(cf):
     """Remember exact active version before modifying live traffic."""
     result = cf.call('workers/scripts/' + NAME + '/deployments')['result']
@@ -165,31 +238,26 @@ def upload_incremental(cf, source, directory, catalogs, retained_reader=None):
           'new_local_files', len(local), flush=True)
     if not local:
         raise ValueError('INCREMENTAL_NO_NEW_LOCAL_BYTES')
-    start = cf.call('workers/scripts/' + NAME + '/assets-upload-session', 'POST',
-                    {'manifest': manifest})['result']
-    if not isinstance(start, dict) or not isinstance(start.get('jwt'), str):
-        raise ValueError('ASSET_UPLOAD_SESSION_NOT_CONFIRMED')
-    groups = start.get('buckets') or []
-    if not isinstance(groups, list) or any(not isinstance(group, list) for group in groups):
-        raise ValueError('ASSET_UPLOAD_SESSION_BUCKETS_INVALID')
-    requested = [h for group in groups for h in group]
-    if len(requested) != len(set(requested)):
-        raise ValueError('DUPLICATE_ASSET_UPLOAD_BUCKET_HASH')
-    # Reuse is guaranteed only for recently uploaded versions. The provider
-    # can request an older immutable file again. Recover exactly those hashes
-    # from the still-active verified replica, never omit their manifest rows.
-    known = {}
-    for model in MODELS:
-        for album in catalogs[model]['albums']:
-            for photo in album['images']:
-                known.setdefault(photo['asset_hash'], (model, album['id'], photo))
-    if any(not isinstance(h, str) or not HEX32.fullmatch(h) or h not in known for h in requested):
-        raise ValueError('UNRECOGNIZED_REQUESTED_ASSET_HASH')
+    start, groups, requested = _start_session(cf, manifest)
+    _check_requested(catalogs, local, requested, retained_reader)
+    stale = set(local) - set(requested)
+    if stale:
+        # Run 49524868709: 27 new files that earlier aborted sessions had
+        # partly sent were reported as stored, not requested, then served 404.
+        # Give exactly those files a fresh key and ask again.
+        count = _regenerate_new_hashes(catalogs, directory, stale)
+        for model in MODELS:
+            (Path(source) / f'private-{model}-catalog.txt').write_text(
+                json.dumps(catalogs[model], separators=(',', ':')))
+        manifest, local = build_manifest(catalogs, directory)
+        start, groups, requested = _start_session(cf, manifest)
+        print('CF_INCREMENTAL_STALE_NEW_HASHES_REGENERATED', 'hashes', len(stale),
+              'photos', count, flush=True)
+        if set(local) - set(requested):
+            raise ValueError('NEW_ASSET_NOT_REQUESTED_AFTER_REGENERATION')
+        _check_requested(catalogs, local, requested, retained_reader)
+    known = _known(catalogs)
     missing = set(requested) - set(local)
-    print('CF_INCREMENTAL_UPLOAD_REQUEST', 'requested', len(requested),
-          'new_local', len(set(requested) & set(local)), 'retained_reupload', len(missing), flush=True)
-    if missing and retained_reader is None:
-        raise ValueError('REFUSE_MISSING_EXISTING_CLOUDFLARE_ASSET_HASH')
     completion = start['jwt'] if not groups else None
     for group in groups:
         files = {h: local[h] for h in group if h in local}
@@ -200,7 +268,8 @@ def upload_incremental(cf, source, directory, catalogs, retained_reader=None):
             raw = retained_reader(model, album, photo)
             checked(photo, raw)
             extension = Path(photo['key']).suffix.lower()
-            if asset_hash(raw, extension.removeprefix('.')) != h:
+            if asset_hash(raw, extension.removeprefix('.'),
+                          photo.get('asset_hash_generation', 0)) != h:
                 raise ValueError('RETAINED_ASSET_UPLOAD_HASH_MISMATCH')
             files[h] = (extension, raw)
         # Readback failure above stops before this group or any script deploy.
