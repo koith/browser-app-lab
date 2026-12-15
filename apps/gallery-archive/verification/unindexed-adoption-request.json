@@ -2,5 +2,5 @@
   "schema_version": 1,
   "purpose": "Adopt originals already in the owner archive but missing from its catalog. Change requested_at to run the next batch (max 400 per model per run).",
   "only_uncataloged_folders": true,
-  "requested_at": "2026-12-15T07:45:00Z"
+  "requested_at": "2026-12-15T08:20:00Z"
 }

@@ -96,5 +96,13 @@ class AdoptTests(unittest.TestCase):
                            lambda path, size: self.files[path], None, only_uncataloged_folders=True)
         self.assertEqual(c2["held_folders"], {"ghost-album": 1})
 
+    def test_uncatalogued_whole_work_becomes_new_album_from_folder_map(self):
+        c = adopt.prepare("mimmi", self.catalog, self.listing, self.stage,
+                          lambda path, size: self.files[path], None, only_uncataloged_folders=True,
+                          new_albums={"ghost-album": "Ghost Work"})
+        self.assertEqual((c["new_albums_created"], c["staged_new_unique_photos"]), (1, 1))
+        album = json.loads((self.stage / "metadata/catalog.json").read_text())["albums"][0]
+        self.assertEqual((album["id"], album["title"], album["images"][0]["number"]), ("ghost-album", "Ghost Work", 1))
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
