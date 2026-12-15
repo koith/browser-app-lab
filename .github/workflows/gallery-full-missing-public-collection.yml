@@ -327,7 +327,19 @@ jobs:
             echo "FULL_COLLECTION_NO_NEW_BYTES model=$MODEL"
             exit 0
           fi
-          git commit -m "feat(gallery): publish $MODEL verified photos, quality upgrades and compact retry checkpoint"
+          # A checkpoint-only commit is not a new photo. Use the staged
+          # physical files, not the commit existence, to classify the change.
+          physical_change=no
+          if ! git diff --cached --quiet -- "apps/$MODEL-gallery/stored-albums/"; then
+            physical_change=yes
+          fi
+          if [ "$physical_change" = yes ]; then
+            git commit -m "feat(gallery): publish $MODEL verified photos and quality upgrades"
+          elif ! git diff --cached --quiet -- "apps/$MODEL-gallery/"; then
+            git commit -m "chore(gallery): refresh $MODEL gallery manifest and retry checkpoint"
+          else
+            git commit -m "checkpoint(gallery): update $MODEL incomplete-work state only"
+          fi
           for i in 1 2 3; do
             git fetch origin main
             if ! git rebase origin/main; then
@@ -336,8 +348,13 @@ jobs:
               exit 1
             fi
             if git push origin HEAD:refs/heads/main; then
-              echo "MODEL=$MODEL NEW_VERIFIED_SHA_COMMITTED=yes" >> "$GITHUB_STEP_SUMMARY"
-              echo "FULL_COLLECTION_NEW_PHOTO_COMMIT model=$MODEL sha=$(git rev-parse HEAD)"
+              if [ "$physical_change" = yes ]; then
+                echo "MODEL=$MODEL PHYSICAL_FILE_CHANGE_COMMITTED=yes" >> "$GITHUB_STEP_SUMMARY"
+                echo "FULL_COLLECTION_PHYSICAL_FILE_COMMIT model=$MODEL sha=$(git rev-parse HEAD)"
+              else
+                echo "MODEL=$MODEL PHYSICAL_FILE_CHANGE_COMMITTED=no" >> "$GITHUB_STEP_SUMMARY"
+                echo "FULL_COLLECTION_METADATA_OR_CHECKPOINT_COMMIT model=$MODEL sha=$(git rev-parse HEAD)"
+              fi
               exit 0
             fi
             sleep 3
@@ -345,9 +362,9 @@ jobs:
           backup="auto/gallery-photos-$MODEL-$GITHUB_RUN_ID"
           git push origin "HEAD:refs/heads/$backup"
           gh pr create --base main --head "$backup" \
-            --title "Gallery: newly verified $MODEL public image originals" \
-            --body "SHA-verified new public-photo files, requiring Pages browser acceptance."
-          echo "MODEL=$MODEL NEW_BYTES_STAGED_PR=yes" >> "$GITHUB_STEP_SUMMARY"
+            --title "Gallery: $MODEL archive changes (physical files changed: $physical_change)" \
+            --body "Staged archive changes; use the replay summary for actual verified new SHA and quality-upgrade counts."
+          echo "MODEL=$MODEL STAGED_PR=yes PHYSICAL_FILE_CHANGE=$physical_change" >> "$GITHUB_STEP_SUMMARY"
       - name: Preserve audit metadata, never bundle originals as CI artifacts
         if: always()
         uses: actions/upload-artifact@v4
