@@ -225,8 +225,9 @@ class SnapshotChecks(unittest.TestCase):
 class FitsReplicaTests(unittest.TestCase):
     def test_limits_match_checked(self):
         from cloudflare_assets_snapshot import fits_replica
-        self.assertTrue(fits_replica({'bytes': 8_000_000, 'width': 5000, 'height': 8000}))
-        self.assertFalse(fits_replica({'bytes': 9_910_454, 'width': 5760, 'height': 8640}))
-        self.assertFalse(fits_replica({'bytes': 7_000_000, 'width': 5760, 'height': 8640}))
+        # Largest owner original (Pop Kitty): 18,768,897 bytes, 5760x8640.
+        self.assertTrue(fits_replica({'bytes': 18_768_897, 'width': 5760, 'height': 8640}))
+        self.assertFalse(fits_replica({'bytes': 26_000_000, 'width': 5760, 'height': 8640}))
+        self.assertFalse(fits_replica({'bytes': 7_000_000, 'width': 8000, 'height': 8000}))
 
 if __name__ == '__main__': unittest.main()

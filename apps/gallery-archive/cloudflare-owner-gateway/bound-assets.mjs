@@ -32,13 +32,13 @@ export function boundAssetBucket(env) {
     if(r.status===404)return null;
     if(r.status!==200||r.redirected)throw Error('BOUND_ASSET_READ_FAILED');
     const declared=r.headers.get('content-length');
-    if(declared!==null&&(!/^\d+$/.test(declared)||Number(declared)>8_000_000)){
+    if(declared!==null&&(!/^\d+$/.test(declared)||Number(declared)>25_165_824)){
       await r.body?.cancel();throw Error('BOUND_ASSET_SIZE');
     }
     if(!r.body)throw Error('BOUND_ASSET_EMPTY');
     let size=0;const chunks=[],reader=r.body.getReader();
     try{while(true){const {value,done}=await reader.read();if(done)break;
-      size+=value.length;if(size>8_000_000){await reader.cancel();throw Error('BOUND_ASSET_SIZE')}
+      size+=value.length;if(size>25_165_824){await reader.cancel();throw Error('BOUND_ASSET_SIZE')}
       chunks.push(value);
     }}finally{reader.releaseLock()}
     if(declared!==null&&size!==Number(declared))throw Error('BOUND_ASSET_TRUNCATED');

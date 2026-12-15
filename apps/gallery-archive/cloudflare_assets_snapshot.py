@@ -23,19 +23,24 @@ def signature(p):
     return tuple(p.get(k) for k in ('sha256', 'bytes', 'width', 'height'))
 
 
+# Cloudflare Workers Free static assets allow 25 MiB per file. Keep a margin.
+MAX_MEDIA_BYTES = 24 * 1024 * 1024
+MAX_MEDIA_PIXELS = 60_000_000
+
+
 def fits_replica(photo):
     """Per-file limits checked() enforces; larger originals stay in owner storage."""
-    return (photo.get('bytes', 0) <= 8_000_000
-            and photo.get('width', 0) * photo.get('height', 0) <= 40_000_000)
+    return (photo.get('bytes', 0) <= MAX_MEDIA_BYTES
+            and photo.get('width', 0) * photo.get('height', 0) <= MAX_MEDIA_PIXELS)
 
 
 def checked(photo, raw):
-    if (not isinstance(raw, bytes) or not 0 < len(raw) <= 8_000_000
+    if (not isinstance(raw, bytes) or not 0 < len(raw) <= MAX_MEDIA_BYTES
             or len(raw) != photo.get('bytes')
             or hashlib.sha256(raw).hexdigest() != photo.get('sha256')):
         raise ValueError('PHOTO_EXACT_INTEGRITY_FAILED')
     with Image.open(io.BytesIO(raw)) as image:
-        if image.size != (photo.get('width'), photo.get('height')) or image.width * image.height > 40_000_000:
+        if image.size != (photo.get('width'), photo.get('height')) or image.width * image.height > MAX_MEDIA_PIXELS:
             raise ValueError('PHOTO_DIMENSIONS_FAILED')
         extension = {'JPEG': 'jpg', 'PNG': 'png', 'WEBP': 'webp'}.get(image.format)
         if extension is None:

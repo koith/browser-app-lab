@@ -78,14 +78,14 @@ async function catalog(env, model, albumId) {
       const n = photo?.number;
       if (!Number.isSafeInteger(n) || n < 1 || n >= 10000 ||
           !isHex(photo.sha256, 64) || !Number.isSafeInteger(photo.bytes) ||
-          photo.bytes < 1 || photo.bytes > 8_000_000 || !safeKey(photo.key, album.id, 'original')) return null;
+          photo.bytes < 1 || photo.bytes > 25_165_824 || !safeKey(photo.key, album.id, 'original')) return null;
       const id = album.id + ':' + n;
       if (entries.has(id)) return null;
       entries.set(id, {
         original: { key: photo.key, sha: photo.sha256, bytes: photo.bytes },
         preview: photo.preview && isHex(photo.preview_sha256, 64) &&
           Number.isSafeInteger(photo.preview_bytes) &&
-          photo.preview_bytes > 0 && photo.preview_bytes <= 8_000_000 &&
+          photo.preview_bytes > 0 && photo.preview_bytes <= 25_165_824 &&
           safeKey(photo.preview, album.id, 'preview')
           ? { key: photo.preview, sha: photo.preview_sha256, bytes: photo.preview_bytes }
           : null
@@ -169,7 +169,7 @@ async function handle(request, env) {
     const expiresText = u.searchParams.get('e'), signature = u.searchParams.get('s');
     const expires = Number(expiresText), bytes = Number(size), now = Math.floor(Date.now() / 1000);
     if (!identifier(model, album, number, variant) || !isHex(sha, 64) ||
-        !/^[1-9][0-9]{0,7}$/.test(size || '') || bytes > 8_000_000 ||
+        !/^[1-9][0-9]{0,7}$/.test(size || '') || bytes > 25_165_824 ||
         !/^[1-9][0-9]{9,10}$/.test(expiresText || '') ||
         expires < now || expires > now + 300 || !isHex(signature, 64))
       return response(request, env, 403, 'SIGNATURE_INVALID');

@@ -40,7 +40,7 @@ export function pagesGateway({endpoint,model,fetcher=fetch,now=()=>Date.now()}) 
     const digest=variant==='original'?photo.sha256:photo.preview_sha256;
     const size=variant==='original'?photo.bytes:photo.preview_bytes;
     if(!ID.test(album)||!Number.isSafeInteger(number)||number<1||number>=10000||
-       !SHA.test(digest)||!Number.isSafeInteger(size)||size<1||size>8_000_000)
+       !SHA.test(digest)||!Number.isSafeInteger(size)||size<1||size>25_165_824)
       throw Error('INVALID_STORED_PHOTO');
     const key=[album,number,variant,digest,size].join('|');
     const previous=cache.get(key);
