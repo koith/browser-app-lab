@@ -241,7 +241,9 @@ def upload_incremental(cf, source, directory, catalogs, retained_reader=None, al
     start, groups, requested = _start_session(cf, manifest)
     _check_requested(catalogs, local, requested, retained_reader)
     stale = set(local) - set(requested)
-    if stale:
+    for round_number in range(1, 6):
+        if not stale:
+            break
         # Run 49524868709: 27 new files that earlier aborted sessions had
         # partly sent were reported as stored, not requested, then served 404.
         # Give exactly those files a fresh key and ask again.
@@ -251,11 +253,14 @@ def upload_incremental(cf, source, directory, catalogs, retained_reader=None, al
                 json.dumps(catalogs[model], separators=(',', ':')))
         manifest, local = build_manifest(catalogs, directory)
         start, groups, requested = _start_session(cf, manifest)
-        print('CF_INCREMENTAL_STALE_NEW_HASHES_REGENERATED', 'hashes', len(stale),
-              'photos', count, flush=True)
-        if set(local) - set(requested):
-            raise ValueError('NEW_ASSET_NOT_REQUESTED_AFTER_REGENERATION')
+        print('CF_INCREMENTAL_STALE_NEW_HASHES_REGENERATED', 'round', round_number,
+              'hashes', len(stale), 'photos', count, flush=True)
         _check_requested(catalogs, local, requested, retained_reader)
+        # A fresh key from an earlier run's re-key may itself already be stored
+        # (e.g. that deployment was rolled back): bump again until requested.
+        stale = set(local) - set(requested)
+    if stale:
+        raise ValueError('NEW_ASSET_NOT_REQUESTED_AFTER_REGENERATION')
     known = _known(catalogs)
     missing = set(requested) - set(local)
     completion = start['jwt'] if not groups else None

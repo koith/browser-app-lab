@@ -550,8 +550,16 @@ def main(args):
     def verify(task):
         model, album, photo = task
         try:
-            media_bytes(base, model, album, photo)
-            return model, None
+            for attempt in range(4):
+                try:
+                    media_bytes(base, model, album, photo)
+                    return model, None
+                except HTTPError as error:
+                    # Run 49529923852: 25/27 freshly uploaded files served at
+                    # once, 2 answered 404. Allow edge propagation time.
+                    if error.code != 404 or attempt == 3:
+                        raise
+                    time.sleep(15)
         except HTTPError as error:
             return model, {'model': model, 'album': album, 'number': photo['number'], 'http_status': error.code}
         except Exception as error:

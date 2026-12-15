@@ -201,6 +201,21 @@ class StaleNewHashTests(unittest.TestCase):
         old = self.catalogs['mimmi']['albums'][0]['images'][0]
         self.assertNotIn('asset_hash_generation', old)
 
+    def test_already_stored_fresh_key_is_bumped_again(self):
+        gen1, gen2 = asset_hash(SRC, 'jpg', 1), asset_hash(SRC, 'jpg', 2)
+        cf = FakeCF()
+        orig = cf.call
+        def call(tail, method='GET', body=None, multipart=None):
+            if tail.endswith('/assets-upload-session'):
+                hashes = {v['hash'] for v in body['manifest'].values()}
+                return {'result': {'jwt': 'j', 'buckets': [[gen2]] if gen2 in hashes else []}}
+            return orig(tail, method, body, multipart)
+        cf.call = call
+        with patch('cloudflare_incremental_upload._upload_bucket', return_value='fake-completion-jwt') as upload:
+            upload_incremental(cf, self.src, self.assets, self.catalogs)
+        self.assertEqual(upload.call_args.args[2], [gen2])
+        self.assertEqual(self.catalogs['yui']['albums'][0]['images'][1]['asset_hash_generation'], 2)
+
     def test_still_unrequested_after_rekey_fails_before_deploy(self):
         cf = FakeCF([])
         with self.assertRaisesRegex(ValueError, 'NEW_ASSET_NOT_REQUESTED_AFTER_REGENERATION'):
