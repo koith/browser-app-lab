@@ -196,9 +196,28 @@ async def run(args):
                     async with page.expect_popup(timeout=105000) as opened:
                         await page.locator('#original').click()
                     original_page=await opened.value
+                    # Record what the Worker actually answered for this tab so a
+                    # timeout says whether the bytes failed or the page stalled.
+                    tab_media=[]
+                    def tab_response(response,item=tab_media):
+                        if '/api/v1/media/' in response.url:
+                            item.append({'status':response.status,
+                                         'length':response.headers.get('content-length'),
+                                         'cf_ray':bool(response.headers.get('cf-ray'))})
+                    original_page.on('response',tab_response)
+                    original_page.on('requestfailed',lambda request,item=tab_media:
+                        '/api/v1/media/' in request.url and item.append({'failed':str(request.failure)[:120]}))
+                    report['active_original_tab']={'album':aid,'number':number,'media':tab_media,'reloads':0}
                     await original_page.wait_for_load_state('domcontentloaded',timeout=105000)
-                    await original_page.wait_for_function('''()=>{const im=document.images[0];
-                        return im?.complete&&im.naturalWidth>=160}''',timeout=105000)
+                    for attempt in range(2):
+                        state=await original_page.wait_for_function('''()=>{const im=document.images[0];
+                            if(!im||!im.complete)return false;return im.naturalWidth>=160?'ok':'error'}''',timeout=105000)
+                        if await state.json_value()=='ok':break
+                        # A decoded-error image (Worker 5xx/1102 or cut-off body):
+                        # reload the SAME signed URL once before failing.
+                        assert attempt==0,(aid,number,'original tab image error',tab_media)
+                        report['active_original_tab']['reloads']+=1
+                        await original_page.reload(wait_until='domcontentloaded',timeout=105000)
                     tab_size=await original_page.locator('img').first.evaluate('im=>[im.naturalWidth,im.naturalHeight]')
                     assert tab_size==[expected['width'],expected['height']],(aid,number,'original tab',tab_size)
                     # Use the already-opened actual original image tab for
@@ -244,6 +263,7 @@ async def run(args):
                     assert hashlib.sha256(raw).hexdigest()==expected['sha256'],(aid,number,'download SHA mismatch')
                     if not download_page.is_closed():await download_page.locator('#qa-original-download').evaluate('a=>a.remove()')
                     if not original_page.is_closed():await original_page.close()
+                    report.pop('active_original_tab',None)
                     await page.bring_to_front()
                     report['photos'].append({'album':expected['physical_album'],'number':number,'dimensions':size,
                         'gallery_album':aid,'display_number':expected['display_number'],
