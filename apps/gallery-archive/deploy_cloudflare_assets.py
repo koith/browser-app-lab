@@ -1,5 +1,6 @@
 """Owner-authorized Free Workers Assets replica; no billing or public Git writes."""
 import argparse
+import copy
 from concurrent.futures import ThreadPoolExecutor
 from email.parser import BytesParser
 from email.policy import default
@@ -299,17 +300,57 @@ export default {fetch(request,env){
     (source / 'wrangler.json').write_text(json.dumps(config))
 
 
+UNSERVED_ROWS = ROOT / 'apps/gallery-archive/verification/cloudflare-unserved-rows.json'
+
+
+def forget_unserved_rows(old, path=UNSERVED_ROWS):
+    """Drop rows listed as proven-unserved (HTTP 404 in a readback report).
+
+    Cloudflare's content API returns the latest UPLOADED version even after a
+    deployment rollback, so rows added by a rolled-back upload look retained.
+    Dropping them makes this run collect and upload them again. Only rows
+    still on their first upload key (no asset_hash_generation) are dropped, so
+    once re-keyed and served the list has no further effect.
+    """
+    if old is None or not path.is_file():
+        return old, 0
+    rows = json.loads(path.read_text()).get('rows', [])
+    wanted = {(r['model'], r['album'], r['number']) for r in rows}
+    if any(m not in MODELS or type(n) is not int for m, _, n in wanted):
+        raise ValueError('UNSERVED_ROWS_INVALID')
+    filtered, dropped = copy.deepcopy(old), 0
+    for model in MODELS:
+        for album in filtered[model]['albums']:
+            keep = [p for p in album['images'] if p.get('asset_hash_generation')
+                    or (model, album['id'], p['number']) not in wanted]
+            dropped += len(album['images']) - len(keep)
+            album['images'] = keep
+        filtered[model]['albums'] = [a for a in filtered[model]['albums'] if a['images']]
+    return filtered, dropped
+
+
+def restore_previous_content(cf, work, old, account, release, retained_reader):
+    """After a rollback, make the latest uploaded content equal the old catalogs again."""
+    source, empty = work / 'restore-source', work / 'restore-empty'
+    empty.mkdir(parents=True, exist_ok=True)
+    write_deploy_sources(source, empty, old, account, release)
+    upload_incremental(cf, source, empty, copy.deepcopy(old), retained_reader, allow_no_new=True)
+
+
 def main(args):
     print('BOUND_ASSET_PHASE', 'read_existing_free_account', flush=True)
     token = os.environ.get('CLOUDFLARE_API_TOKEN', '').strip()
     account, _ = account_for(reader(token), os.environ.get('CLOUDFLARE_ACCOUNT_ID', '').strip())
     cf = CF(token, account)
-    old = free_account_and_existing(cf)
+    old_remote = old = free_account_and_existing(cf)
+    old, dropped = forget_unserved_rows(old)
+    if dropped:
+        print('BOUND_ASSET_UNSERVED_ROWS_FORGOTTEN', dropped, flush=True)
     release = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     if old is None:
         # Test the actual script write before expensive owner reads. This also
         # initializes the first Worker before its Assets upload session.
-        old = bootstrap_missing_worker(cf, release)
+        old_remote = old = bootstrap_missing_worker(cf, release)
     # Pure metadata comparison before any Worker /api/v1/sign or /media read.
     # An unchanged immutable SHA inventory needs neither a redeploy nor a
     # destructive full-asset manifest replacement.
@@ -382,7 +423,7 @@ def main(args):
         raise ValueError('BOTH_MODELS_REQUIRE_ACTUAL_FILES')
     write_deploy_sources(source, assets, catalogs, account, release)
     # Recheck the actual billing state immediately before the deployment.
-    if free_account_and_existing(cf) != old:
+    if free_account_and_existing(cf) != old_remote:
         raise ValueError('CONCURRENT_REPLICA_CHANGE_REFUSED')
     rollback_version = None
     rollback_cleanup = None
@@ -396,6 +437,14 @@ def main(args):
                 rollback_to(cf, rollback_version)
             except Exception:
                 print('CF_INCREMENTAL_ROLLBACK_ATTEMPT_FAILED', flush=True)
+                return
+            try:
+                restore_previous_content(cf, work, old, account, release,
+                    (lambda model, album, photo: media_bytes(base, model, album, photo)) if base else None)
+                print('CF_INCREMENTAL_PREVIOUS_CONTENT_RESTORED', flush=True)
+            except Exception as error:
+                print('CF_INCREMENTAL_PREVIOUS_CONTENT_RESTORE_FAILED', type(error).__name__,
+                      str(error)[:80], flush=True)
         atexit.register(rollback_cleanup)
     else:
         print('BOUND_ASSET_PHASE', 'deploy_default_free_worker_and_assets', flush=True)
@@ -535,6 +584,9 @@ def main(args):
     report['verification_scope'] = verification_scope
     print('CLOUDFLARE_ACTUAL_ASSET_READBACK', json.dumps(report, sort_keys=True), flush=True)
     if failed:
+        unserved = [f for f in failures if f.get('http_status') == 404]
+        print('CF_UNSERVED_ROWS', json.dumps({'rows': [
+            {k: f[k] for k in ('model', 'album', 'number')} for f in unserved]}), flush=True)
         raise ValueError('REMOTE_PHOTO_READBACK_FAILED')
     if rollback_cleanup is not None:
         import atexit
