@@ -88,6 +88,21 @@ jobs:
         with: {node-version: '24'}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
+      - name: Normalise the pasted Cloudflare secrets (same rule as rog-chat-cloudflare.yml)
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The shared secret may carry extra lines, spaces or upper case; an
+          # account id is exactly 32 lower-case hex characters.
+          id=$(printf '%s' "$CLOUDFLARE_ACCOUNT_ID" | grep -oiE '[0-9a-f]{32}' | head -1 | tr 'A-F' 'a-f' || true)
+          lines=$(printf '%s\n' "$CLOUDFLARE_ACCOUNT_ID" | grep -c . || true)
+          echo "account id secret: $lines non-empty line(s), 32-hex id found: $([ -n "$id" ] && echo yes || echo no)"
+          if [ -z "$id" ]; then echo "::error::CLOUDFLARE_ACCOUNT_ID holds no 32-character hex account id"; exit 1; fi
+          echo "::add-mask::$id"
+          echo "CLOUDFLARE_ACCOUNT_ID=$id" >> "$GITHUB_ENV"
+          tok=$(printf '%s' "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')
+          echo "::add-mask::$tok"
+          echo "CLOUDFLARE_API_TOKEN=$tok" >> "$GITHUB_ENV"
       - name: Audit actual token, selected account and existing resources using GET only
         run: python apps/gallery-archive/audit_cloudflare_recovery.py
       - run: python -m pip install 'Pillow==11.3.0'
