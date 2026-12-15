@@ -220,15 +220,27 @@ jobs:
           assert state['version']==1 and state['model']==os.environ['MODEL']
           (p/'frontier-state.json').write_bytes(raw)
           PY
-          elif ! grep -q 'HTTP 404' "$STAGE/frontier-read.err"; then
+          elif grep -q 'HTTP 404' "$STAGE/frontier-read.err"; then
+            rm -f "$STAGE/frontier-remote.json"
+          else
             echo "::error::SOURCE_FRONTIER_CHECKPOINT_READ_FAILED model=$MODEL"
             exit 1
+          fi
+          peer=yui
+          if [ "$MODEL" = yui ]; then peer=mimmi; fi
+          peer_key="apps/gallery-archive/verification/source-frontier-$peer.json.gz"
+          if gh api "repos/$GITHUB_REPOSITORY/contents/$peer_key?ref=gallery-reverse-progress-$peer" --jq '.content' > "$STAGE/frontier-peer.b64" 2>/dev/null; then
+            if ! base64 -d "$STAGE/frontier-peer.b64" | gzip -dc > "$STAGE/frontier-peer.json"; then
+              rm -f "$STAGE/frontier-peer.json"
+              echo "::warning::SOURCE_FRONTIER_PEER_UNAVAILABLE model=$MODEL"
+            fi
           fi
           # Save a consistent local checkpoint after each operation. A timeout
           # retains earlier completed searches and unvisited discovered links.
           if ! timeout 540s python apps/gallery-archive/source_alias_search.py --model "$MODEL" \
             --reverse "$STAGE/reverse-evidence.json" \
             --frontier-state "$STAGE/frontier-state.json" \
+            --frontier-peer "$STAGE/frontier-peer.json" \
             --frontier-out "$STAGE/frontier-next.json" \
             --frontier-ops 96 --frontier-seconds 420 \
             --out "$STAGE/source-evidence.json"; then
