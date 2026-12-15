@@ -23,6 +23,12 @@ def signature(p):
     return tuple(p.get(k) for k in ('sha256', 'bytes', 'width', 'height'))
 
 
+def fits_replica(photo):
+    """Per-file limits checked() enforces; larger originals stay in owner storage."""
+    return (photo.get('bytes', 0) <= 8_000_000
+            and photo.get('width', 0) * photo.get('height', 0) <= 40_000_000)
+
+
 def checked(photo, raw):
     if (not isinstance(raw, bytes) or not 0 < len(raw) <= 8_000_000
             or len(raw) != photo.get('bytes')
@@ -165,6 +171,11 @@ class Snapshot:
         priorities = {'mimmi': ['mimmi-indie-sana-sopmod2-2019', 'djawa-pop-kitty-party'],
                       'yui': ['yuis-present33', 'teddy-bear97', 'athletic-club104']}[model]
         pending = [(a, p) for key, (a, p) in source.items() if key not in self.rows[model]]
+        # Same per-file limits as checked(): never download a photo the
+        # replica cannot hold (e.g. 5760x8640 Pop Kitty originals, 9-17 MB).
+        # They stay served by owner storage; they must not block the rest.
+        oversize = [pair for pair in pending if not fits_replica(pair[1])]
+        pending = [pair for pair in pending if pair not in oversize]
         pending.sort(key=lambda pair: (
             priorities.index(pair[0]['id']) if pair[0]['id'] in priorities else len(priorities),
             pair[0]['id'], pair[1]['number']))
@@ -213,19 +224,25 @@ class Snapshot:
                         continue
                     try:
                         added += self.add(model, album, photo, raw, 'existing-authenticated-owner-original')
-                    except (ValueError, OSError):
+                    except (ValueError, OSError) as error:
                         failures['exact_image_verification_failed'] += 1
-                        blocked = True
-                        break
+                        code = str(error) if re.fullmatch(r'[A-Z_]{3,60}', str(error)) else type(error).__name__
+                        print('BOUND_ASSET_OWNER_READ_REJECTED', model, album['id'], photo['number'],
+                              code, flush=True)
+                        if sum(failures.values()) >= 5:
+                            blocked = True
+                            break
+                        continue
                     if added == 1 or added % 20 == 0:
                         print('BOUND_ASSET_OWNER_READ_PROGRESS', model, added, flush=True)
                 if blocked:
                     break
         print('BOUND_ASSET_OWNER_READ_TOTAL', model, 'added', added,
               'remaining', len(pending) - added, 'failure_count',
-              sum(failures.values()), flush=True)
+              sum(failures.values()), 'oversize_skipped', len(oversize), flush=True)
         return {'added': added, 'failures': dict(failures),
                 'remaining_metadata_rows': len(pending) - added,
+                'oversize_kept_in_owner_storage': len(oversize),
                 'state': ('EXISTING_OWNER_READ_STOPPED_AFTER_FAILURES' if blocked else
                           'EXISTING_OWNER_READ_FINISHED_NOT_FULL_GALLERY_PROOF')}
 
