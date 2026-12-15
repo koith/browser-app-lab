@@ -14,7 +14,7 @@ import time
 from urllib.parse import urlencode, urljoin, urlsplit, urlunsplit
 
 from bs4 import BeautifulSoup
-from source_name_ledger import queries, observe, key
+from source_name_ledger import queries, observe, key, forms
 from source_alias_search import (ENGINES, MODELS, exact_work_in_text, https_page,
                                  page_matches, source_headings, load_html, hits_from_html)
 from collector_v2_strategy import verify_identity
@@ -27,7 +27,7 @@ MAX_ATTEMPTS = 3
 def read_state(path, model):
     if path is None or not Path(path).is_file():
         return {"version": VERSION, "model": model, "run": 0,
-                "queries": {}, "pages": {}, "verified": {}, "hosts": []}
+                "queries": {}, "pages": {}, "verified": {}, "hosts": [], "native_forms": {}}
     state = json.loads(Path(path).read_text(encoding="utf-8"))
     if state.get("version") != VERSION or state.get("model") != model:
         raise ValueError("FRONTIER_MODEL_OR_VERSION_MISMATCH")
@@ -36,6 +36,9 @@ def read_state(path, model):
             raise ValueError("FRONTIER_INVALID_" + field)
     if not isinstance(state.get("hosts"), list):
         raise ValueError("FRONTIER_INVALID_HOSTS")
+    state.setdefault("native_forms", {})
+    if not isinstance(state["native_forms"], dict):
+        raise ValueError("FRONTIER_INVALID_NATIVE_FORMS")
     return state
 
 
@@ -143,6 +146,89 @@ def observed_links(html, page, model, works, catalogue):
             yield href, bool((catalogue and pagination) or (relevant and is_listing))
 
 
+def observed_search_forms(html, page):
+    """Discover explicit same-origin, read-only catalogue search forms.
+
+    Only simple public GET search controls are supported. Never submit POST,
+    credentials, hidden state, account fields, or invented endpoints.
+    """
+    soup = BeautifulSoup(html, "html.parser")
+    parent = urlsplit(page)
+    for form in soup.select("form"):
+        if form.get("method", "get").lower() != "get" or form.has_attr("onsubmit"):
+            continue
+        controls = [x for x in form.select("input,select,textarea")
+                    if x.get("name") and not x.has_attr("disabled")]
+        fields = [x for x in controls if x.name == "input" and
+                  x.get("type", "text").lower() in ("text", "search")]
+        if len(fields) != 1 or len(controls) != 1:
+            continue
+        field = fields[0]
+        name = field["name"]
+        if not name or len(name) > 40 or not all(c.isalnum() or c in "_-" for c in name):
+            continue
+        if (field.get("type", "text").lower() != "search" and
+                name.lower() not in ("q", "s", "search", "query", "keyword", "keywords")):
+            continue
+        # Submitter-specific overrides have different semantics; do not use
+        # them as if they were a simple read-only search endpoint.
+        if form.select_one("[formaction],[formmethod],[formenctype]"):
+            continue
+        action = clean_url(urljoin(page, form.get("action") or page))
+        if not action:
+            continue
+        p = urlsplit(action)
+        if p.netloc != parent.netloc or p.scheme != parent.scheme or p.query:
+            continue
+        yield action, name
+
+
+def register_search_forms(state, html, page):
+    count = 0
+    for action, field in observed_search_forms(html, page):
+        fid = sha256((action + "\0" + field).encode()).hexdigest()[:32]
+        if fid not in state["native_forms"]:
+            state["native_forms"][fid] = {"action": action, "field": field, "source": page}
+            count += 1
+    return count
+
+
+def native_jobs(db, state, works):
+    """Lazily enumerate observed search endpoints and existing name variants."""
+    model = state["model"]
+    # The input is an existing catalogue label, never hidden form data.
+    names = [x["name"] for x in db["model_names"].get(model, [])]
+    per_work = []
+    for work in works:
+        titles = []
+        for row in db["works"][work]:
+            titles.extend(forms(row["name"]))
+        per_work.append(list(dict.fromkeys(titles)))
+    def terms():
+        yield from names
+        for i in range(max([len(x) for x in per_work] or [0])):
+            for variants in per_work:
+                if i < len(variants):
+                    yield variants[i]
+    # Interleave endpoints per term so the first site cannot monopolize
+    # the native-search allowance.
+    for term in dict.fromkeys(terms()):
+        if not isinstance(term, str) or not term.strip() or len(term) > 220:
+            continue
+        for row in state["native_forms"].values():
+            action = clean_url(row.get("action"))
+            source = clean_url(row.get("source"))
+            field = row.get("field")
+            if (not action or not source or not isinstance(field, str) or
+                    urlsplit(action).netloc != urlsplit(source).netloc or
+                    urlsplit(action).query or not field or len(field) > 40 or
+                    not all(c.isalnum() or c in "_-" for c in field)):
+                continue
+            url = clean_url(action + "?" + urlencode({field: term}))
+            if url and url not in state["pages"]:
+                yield url, source
+
+
 def merge_peer_hosts(state, peer):
     """Share only verified discovery host names, never peer work identities."""
     if not isinstance(peer, dict) or peer.get("version") != VERSION:
@@ -211,6 +297,8 @@ def build_report(db, state, works, stats):
                        "source": url, "name": sources[url], "proof": PROOF}
                        for url in selected]})
     page_counts = Counter(x["status"] for x in state["pages"].values())
+    native_counts = Counter(x["status"] for x in state["pages"].values()
+                            if x.get("origin", "").startswith("native:"))
     query_counts = Counter(x["status"] for x in state["queries"].values())
     return {"schema_version": 1, "model": model,
             "targets": [{"id": r["id"], "title": r["title"], "urls": r["urls"]}
@@ -218,6 +306,8 @@ def build_report(db, state, works, stats):
             "search_results": rows, "new_site_hosts": sorted(set(state["hosts"])),
             "frontier": {"run": state["run"], "pages": dict(page_counts),
                          "queries": dict(query_counts),
+                         "native_forms": len(state.get("native_forms", {})),
+                         "native_searches": dict(native_counts),
                          "verified_sources": sum(len(v) for v in state["verified"].values()),
                          "operations_this_run": dict(stats),
                          "complete": False},
@@ -250,13 +340,23 @@ def run_frontier(db, model, state, *, registry, reverse, session,
 
     persist()
     jobs = iter(query_jobs(db, state, works, engines))
+    native = iter(native_jobs(db, state, works))
     for i in range(max_ops):
         if time.monotonic() - start >= seconds:
             break
         page = next((url for url, row in state["pages"].items()
                      if eligible(row, state["run"])), None)
+        # Alternate external search, queued catalogue pages and native search.
+        # Native jobs have ordinary page state, including retry and resume.
+        if i % 3 == 2 or page is None:
+            candidate = next(native, None)
+            if candidate is not None:
+                url, origin = candidate
+                if enqueue(state, url, "native:" + origin, catalogue=True):
+                    page = url
+                    stats["native_search_jobs"] += 1
         job = None
-        if i % 2 == 0 or page is None:
+        if i % 3 == 0 or page is None:
             job = next((j for j in jobs if eligible(state["queries"].get(j[0]),
                                                    state["run"])), None)
         if job is None and page is None:
@@ -280,6 +380,13 @@ def run_frontier(db, model, state, *, registry, reverse, session,
             outcome(row, status, state["run"])
             stats["page_requests"] += 1
             if html is not None:
+                # Forms are discovered only on registered/known catalogue
+                # origins, not arbitrary unverified search-hit pages.
+                if row.get("catalogue") or urlsplit(page).hostname in state["hosts"]:
+                    added = register_search_forms(state, html, page)
+                    if added:
+                        stats["new_native_forms"] += added
+                        native = iter(native_jobs(db, state, works))
                 heading, context = source_headings(html)
                 matched = [w for w in works if page_matches(w, heading, context)]
                 # Never promote a listing or ambiguous model/edition as a
@@ -309,6 +416,7 @@ def run_frontier(db, model, state, *, registry, reverse, session,
                         stats["verified_pages"] += 1
                         # Newly learned names/hosts become search inputs now.
                         jobs = iter(query_jobs(db, state, works, engines))
+                        native = iter(native_jobs(db, state, works))
                 for link, catalogue in observed_links(
                         html, page, model, works, row.get("catalogue", False) or
                         bool(MODELS[model].search(heading) and not matched)):
