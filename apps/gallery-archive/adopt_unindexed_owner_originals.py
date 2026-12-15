@@ -115,7 +115,17 @@ def same_frame(candidate: Image.Image, existing: list[tuple[int, Image.Image]]) 
     return any(bin(h ^ eh).count("1") <= 6 and correlation(candidate, im) >= 0.98 for eh, im in existing)
 
 
-def prepare(model, catalog, listing, stage: Path, reader, existing_previews=None, limit=400):
+def resolve_alias(folder: str, aliases: dict, albums: dict) -> str | None:
+    """Folder of an album that was later renamed/merged -> its catalog album."""
+    seen = set()
+    while folder not in albums and folder in aliases and folder not in seen:
+        seen.add(folder)
+        folder = aliases[folder]
+    return folder if folder in albums else None
+
+
+def prepare(model, catalog, listing, stage: Path, reader, existing_previews=None, limit=400,
+            aliases=None, only_uncataloged_folders=False):
     if catalog.get("model") != model or catalog.get("schema_version") != 1:
         raise ValueError("Not the current owner catalog for this model")
     albums = {a["id"]: a for a in catalog["albums"]}
@@ -125,14 +135,24 @@ def prepare(model, catalog, listing, stage: Path, reader, existing_previews=None
     next_number = {aid: max((p["number"] for p in a["images"]), default=0) + 1 for aid, a in albums.items()}
     frames: dict[str, list] = {}
     candidates = unindexed(listing, catalog)
+    aliases = aliases or {}
+    if only_uncataloged_folders:
+        candidates = [r for r in candidates if r["album"] not in albums]
     counts["unindexed_originals"] = len(candidates)
+    held_folders = Counter()
     for row in candidates:
         if sum(len(v) for v in staged.values()) >= limit:
             counts["deferred_to_next_run"] += 1
             continue
         aid = row["album"]
+        if VALID.fullmatch(aid) and aid not in albums:
+            target = resolve_alias(aid, aliases, albums)
+            if target:
+                counts["mapped_via_album_alias"] += 1
+                aid = target
         if not VALID.fullmatch(aid) or aid not in albums:
             counts["held_album_not_in_catalog"] += 1
+            held_folders[row["album"] if VALID.fullmatch(row["album"]) else "(invalid-folder-name)"] += 1
             continue
         if not 0 <= row["size"] <= SIZE_LIMIT:
             counts["held_size_unknown_or_too_large"] += 1
@@ -177,7 +197,11 @@ def prepare(model, catalog, listing, stage: Path, reader, existing_previews=None
         "albums": [{"id": aid, "title": albums[aid].get("title", aid), "images": rows}
                    for aid, rows in staged.items()]}, ensure_ascii=False) + "\n")
     counts["albums_receiving_photos"] = len(staged)
-    return dict(counts)
+    result = dict(counts)
+    # Album IDs are already public in owner-index.json; file names are not printed.
+    if held_folders:
+        result["held_folders"] = dict(held_folders.most_common())
+    return result
 
 
 def main():
@@ -189,6 +213,8 @@ def main():
     p.add_argument("--stage", type=Path, required=True)
     p.add_argument("--existing-previews", type=Path, help="local copy of previews/<album>/ for affected albums")
     p.add_argument("--limit", type=int, default=400)
+    p.add_argument("--aliases", type=Path, help="apps/<model>-gallery/album-aliases.json")
+    p.add_argument("--only-uncataloged-folders", action="store_true")
     a = p.parse_args()
     catalog = json.loads(a.catalog.read_text(encoding="utf-8"))
     keys = {p_["preview"] for al in catalog["albums"] for p_ in al["images"] if p_.get("preview")}
@@ -200,7 +226,10 @@ def main():
         return [f.read_bytes() for f in sorted((base / aid).glob("*")) if f"previews/{aid}/{f.name}" in keys]
 
     result = prepare(a.model, catalog, json.loads(a.listing.read_text(encoding="utf-8")), a.stage,
-                     lambda path, size: rclone_bytes(a.remote, path, size), previews, a.limit)
+                     lambda path, size: rclone_bytes(a.remote, path, size), previews, a.limit,
+                     json.loads(a.aliases.read_text(encoding="utf-8")).get("aliases", {})
+                     if a.aliases and a.aliases.is_file() else {},
+                     a.only_uncataloged_folders)
     print("OWNER_UNINDEXED_ADOPTION_STAGE", a.model, json.dumps(result, sort_keys=True), flush=True)
 
 
