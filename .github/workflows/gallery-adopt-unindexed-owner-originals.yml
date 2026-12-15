@@ -136,5 +136,8 @@ jobs:
           u=lambda o:len({p['sha256'] for a in o['albums'] for p in a['images']})
           print(f'::notice title=adopt-committed-{m}::{{"unique_before":{u(before)},"unique_after":{u(after)}}}')
           PY
+          # Index commits made with GITHUB_TOKEN do not trigger push workflows,
+          # so request the Cloudflare thumbnail/original replica explicitly.
+          gh workflow run gallery-cloudflare-free-assets.yml --ref main -f max_new_per_model=0
           gh workflow run static.yml --ref main
           gh workflow run gallery-newly-stored-photo-qa.yml --ref main
