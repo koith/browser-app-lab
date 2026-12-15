@@ -113,7 +113,10 @@ def _upload_bucket(account, jwt, names, files):
                                'Content-Type': content_type, 'Accept': 'application/json'})
     try:
         with build_opener(NoRedirect()).open(request, timeout=120) as response:
-            if response.status not in (200, 201):
+            # Multi-bucket sessions answer non-final buckets with another 2xx
+            # (e.g. 202 Accepted) and no completion JWT; the official Cloudflare
+            # SDK reads only result.jwt. Success is still required in the body.
+            if not 200 <= response.status < 300:
                 raise ValueError('ASSET_UPLOAD_STATUS_INVALID')
             result = json.loads(response.read(32768))
     except HTTPError as error:

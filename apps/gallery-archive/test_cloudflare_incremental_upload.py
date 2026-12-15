@@ -10,6 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from cloudflare_assets_snapshot import KIND, Snapshot
+import cloudflare_incremental_upload as _ciu
 from cloudflare_incremental_upload import (
     asset_hash, build_manifest, deployed_version, multipart, rollback_to, upload_incremental
 )
@@ -167,6 +168,39 @@ class IncrementalAssetUploadTests(unittest.TestCase):
         rollback_to(cf, VERSION)
         self.assertEqual(cf.calls, [('workers/scripts/gallery-archive-free/deployments', 'POST')])
 
+
+
+class MultiBucketUploadStatusTests(unittest.TestCase):
+    """Cloudflare answers non-final buckets with a 2xx other than 200/201."""
+    def response(self, status, body):
+        class R:
+            def __init__(self):self.status=status
+            def read(self, n):return json.dumps(body).encode()
+            def __enter__(self):return self
+            def __exit__(self, *a):return False
+        class O:
+            def open(self, request, timeout=0):return R()
+        return O()
+
+    def files(self):
+        raw=b'x'*200;h='a'*32
+        return h,{h:('.jpg',raw)}
+
+    def test_non_final_bucket_202_is_accepted_without_completion_jwt(self):
+        h,files=self.files()
+        with patch.object(_ciu,'build_opener',return_value=self.response(202,{'success':True,'result':{}})):
+            self.assertIsNone(_ciu._upload_bucket('acc','upload-jwt',[h],files))
+
+    def test_final_bucket_returns_completion_jwt(self):
+        h,files=self.files()
+        with patch.object(_ciu,'build_opener',return_value=self.response(201,{'success':True,'result':{'jwt':'done'}})):
+            self.assertEqual(_ciu._upload_bucket('acc','upload-jwt',[h],files),'done')
+
+    def test_2xx_without_success_is_still_rejected(self):
+        h,files=self.files()
+        with patch.object(_ciu,'build_opener',return_value=self.response(202,{'success':False})):
+            with self.assertRaisesRegex(ValueError,'ASSET_UPLOAD_NOT_CONFIRMED'):
+                _ciu._upload_bucket('acc','upload-jwt',[h],files)
 
 if __name__ == '__main__':
     unittest.main()
