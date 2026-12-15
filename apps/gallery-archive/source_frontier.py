@@ -79,6 +79,8 @@ def outcome(row, status, run):
     row["last_result"] = status
     if status == "ok":
         row["status"] = "done"
+    elif status == "no_hits":
+        row["status"] = "empty"
     elif status in ("unsafe", "access_boundary", "http_401", "http_403",
                     "http_404", "http_410", "not_html", "oversized"):
         row["status"] = "blocked"
@@ -130,8 +132,11 @@ def observed_links(html, page, model, works, catalogue):
                           str(node.get("title") or ""), urlsplit(href).path))
         relevant = bool(MODELS[model].search(label)) or any(
             exact_work_in_text(w, label) for w in works)
+        path_parts = set(urlsplit(href).path.lower().split("/"))
+        is_listing = bool(path_parts & {"tag", "tags", "category", "categories",
+                                      "actor", "model", "models", "portfolio-cat"})
         if relevant or (catalogue and pagination):
-            yield href, bool(catalogue and pagination)
+            yield href, bool((catalogue and pagination) or (relevant and is_listing))
 
 
 def merge_peer_hosts(state, peer):
@@ -256,10 +261,13 @@ def run_frontier(db, model, state, *, registry, reverse, session,
             qid, engine, url = job
             row = state["queries"].setdefault(qid, {"attempts": 0})
             html, status = fetch(session, url, timeout=8)
-            outcome(row, status, state["run"])
+            found = list(hits(html, engine)) if html is not None else []
+            outcome(row, "no_hits" if status == "ok" and not found else status, state["run"])
             stats["search_requests"] += 1
+            if not found:
+                stats["search_without_parsed_hits"] += 1
             if html is not None:
-                for hit in hits(html, engine):
+                for hit in found:
                     if enqueue(state, hit.get("url"), "search:" + qid):
                         stats["new_page_jobs"] += 1
         else:
@@ -298,7 +306,8 @@ def run_frontier(db, model, state, *, registry, reverse, session,
                         # Newly learned names/hosts become search inputs now.
                         jobs = iter(query_jobs(db, state, works, engines))
                 for link, catalogue in observed_links(
-                        html, page, model, works, row.get("catalogue", False)):
+                        html, page, model, works, row.get("catalogue", False) or
+                        bool(MODELS[model].search(heading) and not matched)):
                     if enqueue(state, link, page, catalogue=catalogue):
                         stats["new_page_jobs"] += 1
         persist()
