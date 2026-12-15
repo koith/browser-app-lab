@@ -9,17 +9,27 @@ on:
         options:
           - mimmi
           - yui
+  # Explicit one-shot request: pushing a changed request file to main runs the
+  # same read-only census for both models. No schedule, no issue/Pages trigger.
+  push:
+    branches: [main]
+    paths:
+      - apps/gallery-archive/verification/unindexed-inventory-request.json
 permissions:
   contents: read
-concurrency:
-  group: gallery-unindexed-owner-inventory-${{ inputs.model }}
-  cancel-in-progress: false
 jobs:
   read-only-census:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ${{ github.event_name == 'workflow_dispatch' && fromJSON(format('["{0}"]', inputs.model)) || fromJSON('["mimmi","yui"]') }}
+    concurrency:
+      group: gallery-unindexed-owner-inventory-${{ matrix.model }}
+      cancel-in-progress: false
     env:
-      MODEL: ${{ inputs.model }}
+      MODEL: ${{ matrix.model }}
       YUI_COOKIE: ${{ secrets.YUI_TERABOX_COOKIE }}
       MIMMI_COOKIE: ${{ secrets.MIMMI_TERABOX_NDUS }}
       RCLONE_CONFIG_ARCHIVE_TYPE: terabox
@@ -61,5 +71,10 @@ jobs:
           "$RUNNER_TEMP/bin/rclone" cat "$remote/metadata/catalog.json" --timeout 75s --retries 2 > "$RUNNER_TEMP/owner-catalog.json" 2> "$RUNNER_TEMP/catalog-stderr"
           # lsjson reports paths and sizes, not image bytes; restrict logs to aggregate counts.
           timeout 660 "$RUNNER_TEMP/bin/rclone" lsjson "$remote" -R --files-only --timeout 75s --retries 2 > "$RUNNER_TEMP/owner-lsjson.json" 2> "$RUNNER_TEMP/lsjson-stderr"
-          python apps/gallery-archive/inventory_unindexed_owner_files.py --model "$MODEL" --listing "$RUNNER_TEMP/owner-lsjson.json" --catalog "$RUNNER_TEMP/owner-catalog.json"
+          python apps/gallery-archive/inventory_unindexed_owner_files.py --model "$MODEL" --listing "$RUNNER_TEMP/owner-lsjson.json" --catalog "$RUNNER_TEMP/owner-catalog.json" | tee "$RUNNER_TEMP/census.txt"
+          # Same aggregate counts as an annotation, readable from the check-run API
+          # without log access. Counts only: no names, keys or hashes.
+          counts="$(sed -n 's/^OWNER_ARCHIVE_UNINDEXED_INVENTORY //p' "$RUNNER_TEMP/census.txt")"
+          test -n "$counts"
+          echo "::notice title=owner-archive-census-$MODEL::$counts"
           echo 'Read-only owner archive file census complete; no files downloaded, uploaded or deleted.' >> "$GITHUB_STEP_SUMMARY"
