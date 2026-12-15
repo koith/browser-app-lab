@@ -21,7 +21,8 @@ if(index.physical_verified_image_count!==undefined&&index.physical_verified_imag
 (async()=>{
  const browser=await chromium.launch({headless:true});
  try{
-  const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+  const page=await context.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   const publicPhotoRequests=[];
   page.on('request',r=>{
