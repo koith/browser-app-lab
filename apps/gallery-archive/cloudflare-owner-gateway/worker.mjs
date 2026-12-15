@@ -181,7 +181,12 @@ async function handle(request, env) {
     const object = await env.ARCHIVE_BUCKET.get(model + '/' + p.key);
     if (!object || object.size !== p.bytes) return response(request, env, 502, 'STORAGE_MISMATCH');
     const photo = new Uint8Array(await object.arrayBuffer());
-    if (photo.byteLength !== p.bytes || !same(await hash(photo), p.sha))
+    // Re-hashing a 10-19 MB file per request exceeds the Free CPU budget and
+    // surfaced as intermittent 503s (QA 49573397358). Content-addressed bound
+    // assets were SHA-verified at deploy; keep the per-request hash for all
+    // other storage and for every file up to 8 MB.
+    const rehash = !(object.contentAddressed === true && p.bytes > 8_000_000);
+    if (photo.byteLength !== p.bytes || (rehash && !same(await hash(photo), p.sha)))
       return response(request, env, 502, 'STORAGE_MISMATCH');
     const type = imageType(photo);
     if (!type) return response(request, env, 415, 'INVALID_IMAGE_TYPE');

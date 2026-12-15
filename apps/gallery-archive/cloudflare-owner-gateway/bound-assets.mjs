@@ -44,6 +44,8 @@ export function boundAssetBucket(env) {
     if(declared!==null&&size!==Number(declared))throw Error('BOUND_ASSET_TRUNCATED');
     const bytes=new Uint8Array(size);let offset=0;
     for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length}
-    return {size,arrayBuffer:async()=>bytes.buffer};
+    // Workers Static Assets are immutable and addressed by the upload hash the
+    // deploy computed from these exact bytes and read back with SHA-256.
+    return {size,contentAddressed:true,arrayBuffer:async()=>bytes.buffer};
   }};
 }

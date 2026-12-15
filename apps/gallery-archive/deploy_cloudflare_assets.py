@@ -106,6 +106,20 @@ class CF:
         return result
 
 
+CODE_PARTS = ('worker.mjs', 'bound-assets.mjs', 'private-s3.mjs')
+DEPLOYED_CODE = {}
+
+
+def code_changed():
+    """True when the deployed Worker modules differ from this commit's files."""
+    source = ROOT / 'apps/gallery-archive/cloudflare-owner-gateway'
+    local = {name: hashlib.sha256((source / name).read_bytes()).hexdigest() for name in CODE_PARTS}
+    differs = sorted(name for name in CODE_PARTS if DEPLOYED_CODE.get(name) != local[name])
+    print('BOUND_ASSET_WORKER_CODE', 'deployed_parts_found', sorted(DEPLOYED_CODE),
+          'differs', differs, flush=True)
+    return bool(differs)
+
+
 def existing_catalogs(mime, raw):
     # Catalog Text modules remain inside the private Worker control plane.
     message = BytesParser(policy=default).parsebytes(b'MIME-Version: 1.0\r\nContent-Type: ' + mime.encode('ascii') + b'\r\n\r\n' + raw)
@@ -114,6 +128,9 @@ def existing_catalogs(mime, raw):
         raise ValueError('EXISTING_WORKER_NOT_OUR_PRIVATE_MULTIPART')
     for part in message.iter_parts():
         data = part.get_payload(decode=True)
+        name = part.get_filename() or part.get_param('name', header='content-disposition')
+        if data and name in CODE_PARTS:
+            DEPLOYED_CODE[name] = hashlib.sha256(data).hexdigest()
         if not data or len(data) > 6_000_000:
             continue
         try:
@@ -345,6 +362,7 @@ def main(args):
     token = os.environ.get('CLOUDFLARE_API_TOKEN', '').strip()
     account, _ = account_for(reader(token), os.environ.get('CLOUDFLARE_ACCOUNT_ID', '').strip())
     cf = CF(token, account)
+    worker_code_changed = False
     old_remote = old = free_account_and_existing(cf)
     old, dropped = forget_unserved_rows(old)
     if dropped:
@@ -367,7 +385,8 @@ def main(args):
         previews_needed = {m: sum(needs_preview(p) and not p.get('preview_asset_hash')
                                   for a in old[m]['albums'] for p in a['images']) for m in MODELS}
         print('BOUND_ASSET_LARGE_PREVIEWS_NEEDED', previews_needed, flush=True)
-        if not any(missing[m] or previews_needed[m] for m in MODELS):
+        worker_code_changed = code_changed()
+        if not any(missing[m] or previews_needed[m] for m in MODELS) and not worker_code_changed:
             print('BOUND_ASSET_UNCHANGED_NOOP',
                   'original_reads=0', 'original_verifications=0',
                   'deployments=0', flush=True)
@@ -440,7 +459,8 @@ def main(args):
     if incremental:
         print('BOUND_ASSET_PHASE', 'deploy_delta_only_preserving_all_old_manifest_entries', flush=True)
         rollback_version = upload_incremental(cf, source, assets, catalogs,
-            retained_reader=(lambda model, album, photo, variant='original': media_bytes(base, model, album, photo, variant)) if base else None)
+            retained_reader=(lambda model, album, photo, variant='original': media_bytes(base, model, album, photo, variant)) if base else None,
+            allow_no_new=worker_code_changed)
         import atexit
         def rollback_cleanup():
             try:
@@ -564,6 +584,12 @@ def main(args):
                      and (m, a['id'], p['number']) not in old_previews]
     print('CF_INCREMENTAL_VERIFY_PREVIEWS', len(preview_tasks), flush=True)
     tasks = [(m, a, p, 'original') for m, a, p in tasks] + preview_tasks
+    if worker_code_changed:
+        # New Worker code: also read back the largest originals it now serves.
+        large = sorted(((m, a['id'], p, 'original') for m in MODELS for a in catalogs[m]['albums']
+                        for p in a['images'] if needs_preview(p)), key=lambda t: -t[2]['bytes'])[:3]
+        tasks += large
+        print('CF_INCREMENTAL_VERIFY_LARGE_ORIGINALS', len(large), flush=True)
     def verify(task):
         model, album, photo, variant = task
         try:
