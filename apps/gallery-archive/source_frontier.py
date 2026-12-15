@@ -49,10 +49,14 @@ def atomic_json(path, data):
 
 
 def clean_url(url):
-    if not isinstance(url, str) or not https_page(url):
+    if not isinstance(url, str):
         return None
-    p = urlsplit(url)
-    return urlunsplit((p.scheme, p.netloc.lower(), p.path or "/", p.query, ""))
+    try:
+        p = urlsplit(url)
+        canonical = urlunsplit((p.scheme, p.netloc.lower(), p.path or "/", p.query, ""))
+    except ValueError:
+        return None
+    return canonical if https_page(canonical) else None
 
 
 def enqueue(state, url, origin, *, catalogue=False):
