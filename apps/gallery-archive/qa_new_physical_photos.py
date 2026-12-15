@@ -172,8 +172,11 @@ async def run(args):
                         # the same photo (same SHA stored in both places). That is
                         # the same photograph, so verify THOSE exact bytes instead
                         # of requiring the owner storage route.
-                        assert '/stored-albums/' in original,(aid,number,'not owner storage media')
-                        response=await page.request.get(urljoin(page.url,original))
+                        # The gallery writes a relative href ('stored-albums/...'),
+                        # so test the resolved URL, not the raw attribute.
+                        resolved=urljoin(page.url,original)
+                        assert '/stored-albums/' in resolved,(aid,number,'not owner storage media')
+                        response=await page.request.get(resolved)
                         assert response.ok,(aid,number,'pages copy HTTP',response.status)
                         raw=await response.body()
                         assert len(raw)==expected['bytes'],(aid,number,'pages copy length mismatch')
