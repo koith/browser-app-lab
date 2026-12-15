@@ -1,0 +1,136 @@
+name: Gallery Adopt Unindexed Originals Already In Owner Archive
+on:
+  # Explicit one-shot request; no schedule. Change requested_at to run again
+  # (each run adopts at most 400 photos per model; the rest wait for the next).
+  push:
+    branches: [main]
+    paths:
+      - apps/gallery-archive/verification/unindexed-adoption-request.json
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/gallery-adopt-unindexed-owner-originals.yml
+      - apps/gallery-archive/adopt_unindexed_owner_originals.py
+      - apps/gallery-archive/test_adopt_unindexed_owner_originals.py
+permissions:
+  contents: read
+jobs:
+  offline-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install requests beautifulsoup4 Pillow
+      - run: |
+          python -m py_compile apps/gallery-archive/adopt_unindexed_owner_originals.py
+          python apps/gallery-archive/test_adopt_unindexed_owner_originals.py
+  adopt:
+    needs: offline-test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        model: [mimmi, yui]
+    concurrency:
+      group: gallery-terabox-private-mass-upload-${{ matrix.model }}
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MODEL: ${{ matrix.model }}
+      MIMMI_COOKIE: ${{ secrets.MIMMI_TERABOX_NDUS }}
+      YUI_COOKIE: ${{ secrets.YUI_TERABOX_COOKIE }}
+      RCLONE_CONFIG_ARCHIVE_TYPE: terabox
+      RCLONE_CONFIG_ARCHIVE_UPLOAD_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install requests beautifulsoup4 Pillow 'httpx==0.28.1'
+      - name: Install existing checksum-pinned owner client
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/gulp79/rclone-extra/releases/download/v1.75.2-extra/rclone-linux-amd64.zip -o "$RUNNER_TEMP/client.zip"
+          echo "78855325a2a8d83b3feee3a8363d32e1211babbf4cda6356fa8ca5f472075062  $RUNNER_TEMP/client.zip" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/client" "$RUNNER_TEMP/bin"
+          unzip -q "$RUNNER_TEMP/client.zip" -d "$RUNNER_TEMP/client"
+          binary="$(find "$RUNNER_TEMP/client" -type f -name rclone -print -quit)"
+          install -m 755 "$binary" "$RUNNER_TEMP/bin/rclone"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Use the same existing owner credential
+        run: |
+          python - <<'PY'
+          import os,sys
+          sys.path.insert(0,'apps/mimmi-gallery/cloud/gateway')
+          from cookie_format import cookie_header
+          model=os.environ['MODEL']
+          header=cookie_header(os.environ['MIMMI_COOKIE' if model=='mimmi' else 'YUI_COOKIE'])
+          if not header:raise ValueError('Existing owner credential unavailable')
+          print('::add-mask::'+header)
+          with open(os.environ['GITHUB_ENV'],'a') as f:
+              f.write('RCLONE_CONFIG_ARCHIVE_COOKIE='+header+'\n')
+              f.write('ARCHIVE_REMOTE=archive:'+('MimmiArchive' if model=='mimmi' else 'YuiArchive')+'\n')
+          PY
+      - run: python apps/gallery-archive/read_owner_metadata.py --remote "$ARCHIVE_REMOTE" --model "$MODEL" --out "$RUNNER_TEMP/owner-before.json" --published-index "apps/$MODEL-gallery/owner-index.json" --refresh-existing-web-session
+      - name: List names and sizes; fetch previews only for albums that receive photos
+        run: |
+          set -euo pipefail
+          timeout 900 rclone lsjson "$ARCHIVE_REMOTE/originals" -R --files-only --timeout 75s --retries 2 \
+            | python -c "import json,sys;print(json.dumps([{**r,'Path':'originals/'+r['Path']} for r in json.load(sys.stdin)]))" > "$RUNNER_TEMP/listing.json"
+          python - > "$RUNNER_TEMP/albums.txt" <<'PY'
+          import json,os,sys
+          sys.path.insert(0,'apps/gallery-archive')
+          from adopt_unindexed_owner_originals import unindexed
+          t=os.environ['RUNNER_TEMP']
+          rows=unindexed(json.load(open(t+'/listing.json')),json.load(open(t+'/owner-before.json')))
+          print('\n'.join(sorted({r['album'] for r in rows})))
+          PY
+          while read -r aid; do
+            [ -n "$aid" ] || continue
+            rclone copy "$ARCHIVE_REMOTE/previews/$aid" "$RUNNER_TEMP/existing-previews/$aid" --timeout 75s --retries 2 || true
+          done < "$RUNNER_TEMP/albums.txt"
+      - name: Stage verified, non-duplicate originals
+        id: stage
+        run: |
+          set -euo pipefail
+          python apps/gallery-archive/adopt_unindexed_owner_originals.py --model "$MODEL" \
+            --catalog "$RUNNER_TEMP/owner-before.json" --listing "$RUNNER_TEMP/listing.json" \
+            --remote "$ARCHIVE_REMOTE" --stage "$RUNNER_TEMP/stage" \
+            --existing-previews "$RUNNER_TEMP/existing-previews" | tee "$RUNNER_TEMP/adopt.txt"
+          counts="$(sed -n "s/^OWNER_UNINDEXED_ADOPTION_STAGE $MODEL //p" "$RUNNER_TEMP/adopt.txt")"
+          echo "::notice title=adopt-stage-$MODEL::$counts"
+          python apps/gallery-archive/merge_incremental.py --model "$MODEL" --previous "$RUNNER_TEMP/owner-before.json" --stage "$RUNNER_TEMP/stage"
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          j=json.loads((Path(os.environ['RUNNER_TEMP'])/'stage/metadata/incremental-merge.json').read_text())
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('changed='+str(j['new_photos']>0).lower()+'\n')
+          PY
+      - name: Store originals and previews privately, independently read exact bytes
+        if: steps.stage.outputs.changed == 'true'
+        run: |
+          python apps/gallery-archive/owner_upload_web_token.py --github-env "$GITHUB_ENV" --best-effort
+          python apps/gallery-archive/upload_verified_individual.py --stage "$RUNNER_TEMP/stage" --previous "$RUNNER_TEMP/owner-before.json" --remote "$ARCHIVE_REMOTE" --model "$MODEL"
+          python apps/gallery-archive/verify_terabox.py --stage "$RUNNER_TEMP/stage" --remote "$ARCHIVE_REMOTE" --workers 2 --only-staged
+      - name: Commit only remotely verified private catalog, then viewer metadata
+        if: steps.stage.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          python apps/gallery-archive/commit_verified_owner_catalog.py --stage "$RUNNER_TEMP/stage" --model "$MODEL" --remote "$ARCHIVE_REMOTE" --out "$RUNNER_TEMP/catalog-readback.json"
+          python apps/gallery-archive/publish_owner_index.py --model "$MODEL" --input "$RUNNER_TEMP/catalog-readback.json" --output "$RUNNER_TEMP/owner-index.json"
+          python apps/gallery-archive/commit_owner_index.py --model "$MODEL" --input "$RUNNER_TEMP/owner-index.json"
+          python - <<'PY'
+          import json,os
+          t=os.environ['RUNNER_TEMP'];m=os.environ['MODEL']
+          before=json.load(open(t+'/owner-before.json'));after=json.load(open(t+'/owner-index.json'))
+          u=lambda o:len({p['sha256'] for a in o['albums'] for p in a['images']})
+          print(f'::notice title=adopt-committed-{m}::{{"unique_before":{u(before)},"unique_after":{u(after)}}}')
+          PY
+          gh workflow run static.yml --ref main
+          gh workflow run gallery-newly-stored-photo-qa.yml --ref main
