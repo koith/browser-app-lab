@@ -300,3 +300,25 @@ test('large content-addressed bound assets skip only the per-request re-hash', a
     }
   } finally { crypto.subtle.digest = original; }
 });
+
+test('large content-addressed assets stream through without buffering', async () => {
+  resetCatalogCacheForTests();
+  const big = new Uint8Array(8_000_100); big.set(bytes);
+  const { env, store } = makeEnv();
+  for (const model of ['mimmi','yui']) {
+    const doc = JSON.parse(new TextDecoder().decode(store.get(model + '/metadata/catalog.json')));
+    Object.assign(doc.albums[0].images[0], { sha256: digest(big), bytes: big.length });
+    store.set(model + '/metadata/catalog.json', new TextEncoder().encode(JSON.stringify(doc)));
+  }
+  let buffered = false;
+  const get = env.ARCHIVE_BUCKET.get;
+  env.ARCHIVE_BUCKET.get = async key => key.includes('/originals/')
+    ? { size: big.length, contentAddressed: true, body: new Response(big).body,
+        arrayBuffer: async () => { buffered = true; return big.buffer; } }
+    : get(key);
+  const r = await worker.fetch(request(await signed(env,'mimmi')), env);
+  assert.equal(r.status, 200); assert.equal(r.headers.get('content-type'), 'image/jpeg');
+  assert.equal(r.headers.get('content-length'), String(big.length));
+  assert.deepEqual(new Uint8Array(await r.arrayBuffer()), big);
+  assert.equal(buffered, false);
+});

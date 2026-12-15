@@ -50,3 +50,13 @@ test('bound asset namespace, declared and streamed sizes are bounded',async()=>{
  env.ARCHIVE_ASSETS.fetch=async()=>new Response(new ReadableStream({start(c){c.enqueue(new Uint8Array(25_165_825));c.close()}}));
  await assert.rejects(bucket.get('yui/originals/existing-album/1.jpg'),/SIZE/);
 });
+
+test('large bound assets are returned as a stream, small ones buffered', async()=>{
+  const {env}=settings();const bucket=boundAssetBucket(env);
+  env.ARCHIVE_ASSETS.fetch=async()=>new Response(new Uint8Array(9_000_000),{headers:{'content-length':'9000000'}});
+  const big=await bucket.get('yui/originals/existing-album/1.jpg');
+  assert.equal(big.size,9_000_000);assert.equal(big.contentAddressed,true);assert.ok(big.body);
+  env.ARCHIVE_ASSETS.fetch=async()=>new Response(new Uint8Array(1000),{headers:{'content-length':'1000'}});
+  const small=await bucket.get('yui/originals/existing-album/1.jpg');
+  assert.equal((await small.arrayBuffer()).byteLength,1000);
+});
