@@ -6,7 +6,7 @@ import tempfile
 from urllib.parse import urlsplit
 
 from source_alias_search import IDENTITIES
-from source_frontier import read_state, run_frontier, query_jobs, clean_url
+from source_frontier import read_state, run_frontier, query_jobs, clean_url, outcome, eligible, merge_peer_hosts
 from verified_source_bridge import eligible_source_pages
 
 MODEL = "mimmi"
@@ -29,6 +29,13 @@ def run():
     assert clean_url(ROOT + "#section") == ROOT
     assert clean_url("http://catalogue.example.org/") is None
     assert clean_url("https://127.0.0.1/") is None
+    row = {"attempts": 0}
+    outcome(row, "http_503", 1)
+    assert row["status"] == "retry" and not eligible(row, 2) and eligible(row, 3)
+    outcome(row, "http_403", 3)
+    assert row["status"] == "blocked" and not eligible(row, 100)
+    outcome(row, "no_hits", 4)
+    assert row["status"] == "empty"
     calls = Counter()
     def fetch(_session, url, timeout=8):
         calls[url] += 1
@@ -93,6 +100,11 @@ def run():
         assert accepted["fixture-winter-portrait"] == {DETAIL, REVERSE}
         assert report["physical_originals_stored"] == 0
         assert report["frontier"]["complete"] is False
+        peer = {"version": 1, "model": "yui", "verified": {"yui:fixture": {
+            "https://peer.example.org/portrait": "Public catalogue"}}}
+        merge_peer_hosts(state, peer)
+        assert "peer.example.org" in state["hosts"]
+        assert not any(w.startswith("yui:") for w in state["verified"])
         # Corrupt/cross-model checkpoint must fail rather than reset silently.
         try:
             read_state(checkpoint, "yui")
