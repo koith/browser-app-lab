@@ -52,9 +52,31 @@ if(index.physical_verified_image_count!==undefined&&index.physical_verified_imag
   if(!meta.includes(runtime.photos+'장 · 실제 저장본'))throw Error('Saved local+owner unique image count wrong '+meta);
   if(await page.locator('#device-health').count())throw Error('Yui-style header must not show technical image health');
   if(await page.locator('#browse-mode').innerText()!=='화보')throw Error('Yui-style gallery must default to album view');
-  const viewport=await page.evaluate(()=>({columns:getComputedStyle(document.querySelector('#albumgrid')).gridTemplateColumns.split(' ').length,
-    logo:document.querySelector('.logo span')?.getClientRects().length||0}));
-  if(viewport.columns!==2||!viewport.logo)throw Error('Yui beta.19 iPhone layout mismatch '+JSON.stringify(viewport));
+  // The PHOTO/MOVIE header replaced the legacy static span with two
+  // actual links. Keep the two-column layout gate and require visible,
+  // independently actionable home and mode controls on both model pages.
+  async function verifyMobileHeader(target,brand){
+   const viewport=await target.evaluate(()=>{
+    const visible=e=>!!e&&e.getClientRects().length>0&&
+      getComputedStyle(e).visibility==='visible'&&getComputedStyle(e).display!=='none';
+    const home=document.querySelector('.logo .logo-name');
+    const mode=document.querySelector('.logo .mode-toggle');
+    return {columns:getComputedStyle(document.querySelector('#albumgrid')).gridTemplateColumns.split(' ').length,
+      home:visible(home)&&home.tagName==='A'&&home.getAttribute('href')==='./',
+      brand:home?.textContent.trim(),mode:visible(mode)&&mode.tagName==='A'&&
+        mode.getAttribute('href')==='videos.html'&&mode.textContent.trim()==='GALLERY'};
+   });
+   if(viewport.columns!==2||!viewport.home||viewport.brand!==brand||!viewport.mode)
+    throw Error('Mobile gallery header/layout mismatch '+JSON.stringify({brand,...viewport}));
+  }
+  await verifyMobileHeader(page,'MIMMI');
+  const yuiPage=await page.context().newPage();
+  try{
+   await yuiPage.goto('http://127.0.0.1:8765/yui-gallery/',{waitUntil:'domcontentloaded',timeout:25000});
+   await yuiPage.waitForFunction(()=>document.querySelector('#total')?.textContent?.includes('albums'),{timeout:20000});
+   await verifyMobileHeader(yuiPage,'YUI');
+  }finally{await yuiPage.close()}
+  console.log('MOBILE_TWO_COLUMN_HOME_AND_MODE_LINKS_PASS');
   if(!images.length && !runtime.photos){
    if(await page.locator('#photogrid .photo').count())throw Error('Unstored photos displayed');
    if(errors.length)throw Error('JS errors '+errors);
