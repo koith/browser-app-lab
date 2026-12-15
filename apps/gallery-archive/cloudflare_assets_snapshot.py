@@ -28,6 +28,32 @@ MAX_MEDIA_BYTES = 24 * 1024 * 1024
 MAX_MEDIA_PIXELS = 60_000_000
 
 
+LARGE_BYTES = 8_000_000
+LARGE_PIXELS = 40_000_000
+PREVIEW_KEY = re.compile(r'previews/([a-z0-9-]+)/[A-Za-z0-9._ -]+\.(jpg|jpeg|png|webp)')
+
+
+def needs_preview(photo):
+    """Originals this large get their owner preview replicated for thumbnails."""
+    return (photo.get('bytes', 0) > LARGE_BYTES
+            or photo.get('width', 0) * photo.get('height', 0) > LARGE_PIXELS)
+
+
+def checked_preview(photo, raw):
+    key = photo.get('preview')
+    match = PREVIEW_KEY.fullmatch(key or '')
+    if (not match or not isinstance(raw, bytes) or not 0 < len(raw) <= MAX_MEDIA_BYTES
+            or len(raw) != photo.get('preview_bytes')
+            or hashlib.sha256(raw).hexdigest() != photo.get('preview_sha256')):
+        raise ValueError('PREVIEW_EXACT_INTEGRITY_FAILED')
+    with Image.open(io.BytesIO(raw)) as image:
+        wanted = {'jpg': 'JPEG', 'jpeg': 'JPEG', 'png': 'PNG', 'webp': 'WEBP'}[match.group(2)]
+        if image.format != wanted or min(image.size) < 160 or image.width * image.height > MAX_MEDIA_PIXELS:
+            raise ValueError('PREVIEW_FORMAT_OR_SIZE_FAILED')
+        image.load()
+    return match.group(2)
+
+
 def fits_replica(photo):
     """Per-file limits checked() enforces; larger originals stay in owner storage."""
     return (photo.get('bytes', 0) <= MAX_MEDIA_BYTES
@@ -125,7 +151,9 @@ class Snapshot:
 
     def check_budget(self):
         rows = [p for model in MODELS for p in self.rows[model].values()]
-        if len(rows) + 4 > MAX_FILES or sum(p['bytes'] for p in rows) > MAX_BYTES:
+        previews = [p for p in rows if p.get('preview_asset_hash')]
+        if (len(rows) + len(previews) + 4 > MAX_FILES or
+                sum(p['bytes'] for p in rows) + sum(p['preview_bytes'] for p in previews) > MAX_BYTES):
             raise ValueError('FREE_ASSET_PROJECT_BUDGET_EXCEEDED')
 
     def public_originals(self):
@@ -250,6 +278,60 @@ class Snapshot:
                 'oversize_kept_in_owner_storage': len(oversize),
                 'state': ('EXISTING_OWNER_READ_STOPPED_AFTER_FAILURES' if blocked else
                           'EXISTING_OWNER_READ_FINISHED_NOT_FULL_GALLERY_PROOF')}
+
+    def large_previews(self, model):
+        """Add the owner's SHA-pinned preview for every large original lacking one."""
+        wanted = {key: row for key, row in self.rows[model].items()
+                  if needs_preview(row) and not row.get('preview')}
+        if not wanted:
+            return {'added': 0, 'state': 'NONE_NEEDED'}
+        from restore_known_owner_cache import COOKIE, REMOTE, verified_owner_catalog, cookie_header
+        from qa_existing_owner_exact_file import read_existing
+        env = os.environ.copy()
+        cookie = env.get(COOKIE[model], '')
+        if not cookie:
+            return {'added': 0, 'state': 'OWNER_SESSION_MISSING', 'needed': len(wanted)}
+        env.update(RCLONE_CONFIG_ARCHIVE_TYPE='terabox', RCLONE_CONFIG_ARCHIVE_COOKIE=cookie_header(cookie))
+        env.pop('RCLONE_CONFIG_ARCHIVE_DOMAIN', None)
+        try:
+            _, catalog = verified_owner_catalog(model, env, attempts=1)
+        except Exception:
+            return {'added': 0, 'state': 'EXISTING_OWNER_CATALOG_UNAVAILABLE', 'needed': len(wanted)}
+        source = {(a['id'], p['number']): p for a in catalog['albums'] for p in a['images']}
+        added, failures = 0, Counter()
+        for (aid, number), row in sorted(wanted.items()):
+            owner = source.get((aid, number)) or {}
+            expected = self.expected[model].get((aid, number)) or {}
+            candidate = {'preview': owner.get('preview'), 'preview_sha256': owner.get('preview_sha256'),
+                         'preview_bytes': owner.get('preview_bytes')}
+            match = PREVIEW_KEY.fullmatch(candidate['preview'] or '')
+            if (signature(owner) != signature(row) or not match or match.group(1) != aid
+                    or candidate['preview_sha256'] != expected.get('preview_sha256')):
+                failures['preview_metadata_mismatch'] += 1
+                continue
+            with tempfile.TemporaryDirectory(prefix='exact-owner-preview-') as temporary:
+                target = Path(temporary) / 'preview'
+                ok, reason = read_existing(REMOTE[model], candidate['preview'], target, env)
+                if not ok:
+                    failures[reason if re.fullmatch(r'[a-z_]{1,55}', str(reason)) else 'remote_read_failed'] += 1
+                    continue
+                raw = target.read_bytes()
+            try:
+                extension = checked_preview(candidate, raw)
+            except (ValueError, OSError) as error:
+                failures[str(error) if re.fullmatch(r'[A-Z_]{3,60}', str(error)) else 'preview_decode_failed'] += 1
+                continue
+            path = self.directory / model / candidate['preview']
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(raw)
+            row.update(candidate, preview_asset_hash=hashlib.sha256(
+                base64.b64encode(raw) + extension.encode('ascii')).hexdigest()[:32])
+            row.pop('preview_asset_hash_generation', None)
+            added += 1
+        self.check_budget()
+        print('BOUND_ASSET_LARGE_PREVIEWS', model, 'added', added, 'needed', len(wanted),
+              'failures', dict(failures), flush=True)
+        return {'added': added, 'needed': len(wanted), 'failures': dict(failures)}
 
     def finish(self):
         self.check_budget()

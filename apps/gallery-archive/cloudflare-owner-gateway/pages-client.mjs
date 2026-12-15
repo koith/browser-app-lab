@@ -2,6 +2,10 @@
 // Worker using the existing SHA-pinned gallery read policy. No storage tokens.
 const SHA=/^[a-f0-9]{64}$/;
 const ID=/^[a-z0-9][a-z0-9-]{1,99}$/;
+const MAX_MEDIA=25_165_824;
+// Originals over the old 8 MB / 40 MP cap have an SHA-pinned preview in the
+// replica; the owner index lists preview_sha256 but not preview_bytes.
+const LARGE=p=>p?.bytes>8_000_000||(p?.width||0)*(p?.height||0)>40_000_000;
 export function pagesGateway({endpoint,model,fetcher=fetch,now=()=>Date.now()}) {
   const api=new URL(endpoint);
   if(api.protocol!=='https:'||api.username||api.password||api.port||api.pathname!=='/'||
@@ -38,9 +42,9 @@ export function pagesGateway({endpoint,model,fetcher=fetch,now=()=>Date.now()}) 
   async function sign(photo,variant) {
     const album=photo.ownerAlbum,number=photo.storageNumber??photo.number;
     const digest=variant==='original'?photo.sha256:photo.preview_sha256;
-    const size=variant==='original'?photo.bytes:photo.preview_bytes;
+    const size=variant==='original'?photo.bytes:(photo.preview_bytes??null);
     if(!ID.test(album)||!Number.isSafeInteger(number)||number<1||number>=10000||
-       !SHA.test(digest)||!Number.isSafeInteger(size)||size<1||size>25_165_824)
+       !SHA.test(digest)||(size!==null&&(!Number.isSafeInteger(size)||size<1||size>MAX_MEDIA)))
       throw Error('INVALID_STORED_PHOTO');
     const key=[album,number,variant,digest,size].join('|');
     const previous=cache.get(key);
@@ -63,9 +67,9 @@ export function pagesGateway({endpoint,model,fetcher=fetch,now=()=>Date.now()}) 
       let url;try{url=new URL(data.url)}catch{throw Error('INVALID_SIGNED_PHOTO')}
       const expires=Number(data.expires_at),expectedPath='/api/v1/media/'+[model,album,number,variant].join('/');
       if(url.origin!==api.origin||url.username||url.password||url.hash||url.pathname!==expectedPath||
-         data.sha256!==digest||data.bytes!==size||!Number.isSafeInteger(expires)||
+         data.sha256!==digest||(size===null?(!Number.isSafeInteger(data.bytes)||data.bytes<1||data.bytes>MAX_MEDIA):data.bytes!==size)||!Number.isSafeInteger(expires)||
          expires*1000<=now()+30_000||expires*1000>now()+305_000||
-         url.searchParams.get('h')!==digest||url.searchParams.get('b')!==String(size)||
+         url.searchParams.get('h')!==digest||url.searchParams.get('b')!==String(size??data.bytes)||
          url.searchParams.get('e')!==String(expires)||!SHA.test(url.searchParams.get('s')||'')||
          [...url.searchParams.keys()].length!==4)
         throw Error('INVALID_SIGNED_PHOTO');
@@ -78,7 +82,7 @@ export function pagesGateway({endpoint,model,fetcher=fetch,now=()=>Date.now()}) 
 
     if(!['cover','preview','original'].includes(kind))return Promise.reject(Error('INVALID_PHOTO_VARIANT'));
     const preview=kind!=='original'&&photo.preview&&SHA.test(photo.preview_sha256||'')&&
-      Number.isSafeInteger(photo.preview_bytes)&&photo.preview_bytes>0;
+      ((Number.isSafeInteger(photo.preview_bytes)&&photo.preview_bytes>0)||LARGE(photo));
     return sign(photo,preview?'preview':'original');
   };
   // A fetched <img> can fail with a transient upstream 503 even after its
