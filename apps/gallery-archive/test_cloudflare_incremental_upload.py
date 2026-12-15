@@ -135,7 +135,7 @@ class IncrementalAssetUploadTests(unittest.TestCase):
         self.assertIn(('workers/scripts/gallery-archive-free', 'PUT'), cf.calls)
 
     def test_corrupted_retained_bytes_prevent_upload_and_deployment(self):
-        cf = FakeCF([asset_hash(OLD, 'jpg')])
+        cf = FakeCF([asset_hash(OLD, 'jpg'), asset_hash(SRC, 'jpg')])
         with patch('cloudflare_incremental_upload._upload_bucket') as upload:
             with self.assertRaisesRegex(ValueError, 'PHOTO_EXACT_INTEGRITY_FAILED'):
                 upload_incremental(cf, self.src, self.assets, self.catalogs, lambda *args: SRC)
@@ -169,6 +169,52 @@ class IncrementalAssetUploadTests(unittest.TestCase):
         self.assertEqual(cf.calls, [('workers/scripts/gallery-archive-free/deployments', 'POST')])
 
 
+
+
+class StaleNewHashTests(unittest.TestCase):
+    setUp = IncrementalAssetUploadTests.setUp
+    tearDown = IncrementalAssetUploadTests.tearDown
+    """Provider claims a NEW file is stored but would 404: re-key and upload it."""
+    def test_unrequested_new_file_gets_fresh_key_and_is_uploaded(self):
+        first = asset_hash(SRC, 'jpg')
+        fresh = asset_hash(SRC, 'jpg', 1)
+        self.assertNotEqual(first, fresh)
+        sessions = []
+        cf = FakeCF()
+        def call(tail, method='GET', body=None, multipart=None, orig=cf.call):
+            if tail.endswith('/assets-upload-session'):
+                hashes = {v['hash'] for v in body['manifest'].values()}
+                sessions.append(hashes)
+                return {'result': {'jwt': 'j', 'buckets': [[fresh]] if fresh in hashes else []}}
+            return orig(tail, method, body, multipart)
+        cf.call = call
+        with patch('cloudflare_incremental_upload._upload_bucket', return_value='fake-completion-jwt') as upload:
+            upload_incremental(cf, self.src, self.assets, self.catalogs)
+        self.assertEqual(len(sessions), 2)
+        self.assertIn(first, sessions[0]); self.assertIn(fresh, sessions[1])
+        self.assertEqual(upload.call_args.args[2], [fresh])
+        self.assertEqual(upload.call_args.args[3][fresh][1], SRC)
+        row = self.catalogs['yui']['albums'][0]['images'][1]
+        self.assertEqual((row['asset_hash'], row['asset_hash_generation']), (fresh, 1))
+        saved = json.loads((self.src / 'private-yui-catalog.txt').read_text())
+        self.assertEqual(saved['albums'][0]['images'][1]['asset_hash'], fresh)
+        old = self.catalogs['mimmi']['albums'][0]['images'][0]
+        self.assertNotIn('asset_hash_generation', old)
+
+    def test_still_unrequested_after_rekey_fails_before_deploy(self):
+        cf = FakeCF([])
+        with self.assertRaisesRegex(ValueError, 'NEW_ASSET_NOT_REQUESTED_AFTER_REGENERATION'):
+            upload_incremental(cf, self.src, self.assets, self.catalogs)
+        self.assertNotIn(('workers/scripts/gallery-archive-free', 'PUT'), cf.calls)
+
+    def test_retained_reupload_verifies_generation_key(self):
+        row = self.catalogs['mimmi']['albums'][0]['images'][0]
+        row['asset_hash_generation'] = 2
+        row['asset_hash'] = asset_hash(OLD, 'jpg', 2)
+        cf = FakeCF([row['asset_hash'], asset_hash(SRC, 'jpg')])
+        with patch('cloudflare_incremental_upload._upload_bucket', return_value='fake-completion-jwt') as upload:
+            upload_incremental(cf, self.src, self.assets, self.catalogs, lambda m, a, p: OLD)
+        self.assertEqual(upload.call_args.args[3][row['asset_hash']][1], OLD)
 
 class MultiBucketUploadStatusTests(unittest.TestCase):
     """Cloudflare answers non-final buckets with a 2xx other than 200/201."""
