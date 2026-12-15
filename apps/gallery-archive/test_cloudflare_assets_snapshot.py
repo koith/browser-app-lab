@@ -221,4 +221,12 @@ class SnapshotChecks(unittest.TestCase):
             self.assertNotIn('PRIVATE_ACCOUNT_AND_TOKEN', output.getvalue())
 
 
+
+class FitsReplicaTests(unittest.TestCase):
+    def test_limits_match_checked(self):
+        from cloudflare_assets_snapshot import fits_replica
+        self.assertTrue(fits_replica({'bytes': 8_000_000, 'width': 5000, 'height': 8000}))
+        self.assertFalse(fits_replica({'bytes': 9_910_454, 'width': 5760, 'height': 8640}))
+        self.assertFalse(fits_replica({'bytes': 7_000_000, 'width': 5760, 'height': 8640}))
+
 if __name__ == '__main__': unittest.main()

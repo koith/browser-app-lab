@@ -19,7 +19,7 @@ from urllib.parse import quote, urlsplit
 from urllib.request import Request, build_opener
 
 from check_cloudflare_connection import reader, account_for, NoRedirect, ProbeError
-from cloudflare_assets_snapshot import Snapshot, MODELS, KIND, checked
+from cloudflare_assets_snapshot import Snapshot, MODELS, KIND, checked, fits_replica
 from replica_incremental import local_owner_inventory, inventory_delta
 from cloudflare_incremental_upload import upload_incremental, rollback_to
 
@@ -356,6 +356,9 @@ def main(args):
     # destructive full-asset manifest replacement.
     if old is not None:
         missing, retained = inventory_delta(old, local_owner_inventory(ROOT))
+        oversize = {m: sum(not fits_replica(row) for row in missing[m].values()) for m in MODELS}
+        missing = {m: {k: row for k, row in missing[m].items() if fits_replica(row)} for m in MODELS}
+        print('BOUND_ASSET_OVERSIZE_KEPT_IN_OWNER_STORAGE', oversize, flush=True)
         print('BOUND_ASSET_INVENTORY_DIFF', 'retained', retained,
               'missing', {m: len(missing[m]) for m in MODELS}, flush=True)
         if not any(missing[m] for m in MODELS):
