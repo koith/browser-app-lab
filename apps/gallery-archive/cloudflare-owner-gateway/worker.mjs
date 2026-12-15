@@ -180,6 +180,15 @@ async function handle(request, env) {
       return response(request, env, 404, 'PHOTO_NOT_MIRRORED');
     const object = await env.ARCHIVE_BUCKET.get(model + '/' + p.key);
     if (!object || object.size !== p.bytes) return response(request, env, 502, 'STORAGE_MISMATCH');
+    if (object.body && object.contentAddressed === true && p.bytes > 8_000_000) {
+      const type = {jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp'}[
+        (p.key.split('.').pop() || '').toLowerCase()];
+      if (!type) return response(request, env, 415, 'INVALID_IMAGE_TYPE');
+      return new Response(object.body, { status: 200, headers: {
+        ...cors(request, env), 'Content-Type': type, 'Content-Length': String(p.bytes),
+        'Cache-Control': 'private, max-age=60'
+      }});
+    }
     const photo = new Uint8Array(await object.arrayBuffer());
     // Re-hashing a 10-19 MB file per request exceeds the Free CPU budget and
     // surfaced as intermittent 503s (QA 49573397358). Content-addressed bound

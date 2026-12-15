@@ -36,6 +36,11 @@ export function boundAssetBucket(env) {
       await r.body?.cancel();throw Error('BOUND_ASSET_SIZE');
     }
     if(!r.body)throw Error('BOUND_ASSET_EMPTY');
+    // Large immutable files are passed through as a stream: buffering 10-19 MB
+    // (plus copies) per request, with several requests for the same photo in
+    // flight, left responses hanging under the Worker memory limit.
+    if(declared!==null&&Number(declared)>8_000_000)
+      return {size:Number(declared),contentAddressed:true,body:r.body};
     let size=0;const chunks=[],reader=r.body.getReader();
     try{while(true){const {value,done}=await reader.read();if(done)break;
       size+=value.length;if(size>25_165_824){await reader.cancel();throw Error('BOUND_ASSET_SIZE')}
