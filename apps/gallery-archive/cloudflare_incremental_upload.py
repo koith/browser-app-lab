@@ -227,7 +227,7 @@ def rollback_to(cf, version):
     print('CF_INCREMENTAL_ROLLBACK_SUBMITTED', flush=True)
 
 
-def upload_incremental(cf, source, directory, catalogs, retained_reader=None):
+def upload_incremental(cf, source, directory, catalogs, retained_reader=None, allow_no_new=False):
     """One new full-path manifest; only truly missing new file bytes are uploaded.
 
     Returns prior active version ID for automatic rollback if postdeploy tests fail.
@@ -236,7 +236,7 @@ def upload_incremental(cf, source, directory, catalogs, retained_reader=None):
     old_version = deployed_version(cf)
     print('CF_INCREMENTAL_PREPARED', 'catalog_photos', len(manifest),
           'new_local_files', len(local), flush=True)
-    if not local:
+    if not local and not allow_no_new:
         raise ValueError('INCREMENTAL_NO_NEW_LOCAL_BYTES')
     start, groups, requested = _start_session(cf, manifest)
     _check_requested(catalogs, local, requested, retained_reader)
