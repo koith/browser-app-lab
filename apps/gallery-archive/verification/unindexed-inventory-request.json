@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "purpose": "One-shot read-only census of existing TeraBox owner archives (names and sizes only, counts reported). Change requested_at to run again.",
+  "models": ["mimmi", "yui"],
+  "requested_at": "2026-12-15T05:55:00Z"
+}
