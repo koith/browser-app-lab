@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import json
 import time
+from archive_replacement_routes import verified_replacement
 from playwright.sync_api import sync_playwright, Error as PlaywrightError, TimeoutError as PlaywrightTimeoutError
 
 ROOT = "https://koith.github.io/browser-app-lab"
@@ -146,16 +147,36 @@ def verify_saved_routes(context, page, model):
         if(exact.has(JSON.stringify([a.id,p.number,p.sha256,p.width,p.height,p.bytes]))) checked++;
         else if(byWork.has(JSON.stringify([canonicalId(a.id),p.sha256,p.width,p.height,p.bytes]))) {
           checked++;shared++;
-        } else missing.push([a.id,p.number]);
+        } else missing.push({work:a.id,original:p, candidates:validImages(stored.find(w=>w.id===a.id)||{images:[]}).filter(x=>x.quality==='verified_same_frame_optical_upgrade')});
       }
       return {checked,byte_identical_routes_in_same_work:shared,
-        missing_count:missing.length,first_missing:missing.slice(0,5)};
+        missing_count:missing.length,missing};
     }""", current["albums"])
-    assert routes["missing_count"] == 0 and routes["checked"] == expected, (model, routes)
+    def read_bytes(path):
+        response = context.request.get(
+            f"{ROOT}/apps/{model}-gallery/{path}", timeout=60000,
+            headers={"Cache-Control": "no-cache"})
+        return response.body() if response.status == 200 else None
+
+    preserved = []
+    unresolved = []
+    for row in routes["missing"]:
+        proof = verified_replacement(row["work"], row["original"],
+                                     row["candidates"], read_bytes)
+        if proof:
+            preserved.append({"work": row["work"], "number": row["original"]["number"], **proof})
+        else:
+            unresolved.append([row["work"], row["original"]["number"]])
+    assert not unresolved and routes["checked"] + len(preserved) == expected, (
+        model, {"visible": routes["checked"], "verified_preserved": len(preserved),
+                "missing_count": len(unresolved), "first_missing": unresolved[:5]})
     return {"baseline_commit": TASK_BASELINE, "saved_rows_checked": expected,
             "task_changed_rows_present": changed,
             "byte_identical_routes_in_same_work": routes["byte_identical_routes_in_same_work"],
-            "all_saved_rows_routed_in_correct_work": True,
+            "visible_original_rows": routes["checked"],
+            "sha_verified_preserved_previous_versions": preserved,
+            "all_saved_rows_routed_in_correct_work": not preserved,
+            "all_saved_rows_visible_or_exact_archived_replacement": True,
             "this_is_visibility_not_image_decode_coverage": True}
 
 
