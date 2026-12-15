@@ -13,6 +13,8 @@ on:
     paths:
       - '.github/workflows/gallery-deployed-pages-photo-qa.yml'
       - 'apps/gallery-archive/qa_deployed_pages_gallery.py'
+      - 'apps/gallery-archive/archive_replacement_routes.py'
+      - 'apps/gallery-archive/test_archive_replacement_routes.py'
       - 'apps/gallery-archive/pages_single_publisher.py'
       - 'apps/gallery-archive/test_pages_deployment_identity.py'
       # A native Pages publish does not reliably deliver workflow_run.
@@ -23,6 +25,8 @@ on:
     paths:
       - '.github/workflows/gallery-deployed-pages-photo-qa.yml'
       - 'apps/gallery-archive/qa_deployed_pages_gallery.py'
+      - 'apps/gallery-archive/archive_replacement_routes.py'
+      - 'apps/gallery-archive/test_archive_replacement_routes.py'
       - 'apps/gallery-archive/pages_single_publisher.py'
       - 'apps/gallery-archive/test_pages_deployment_identity.py'
 permissions:
@@ -41,6 +45,7 @@ jobs:
       - run: |
           python -m py_compile apps/gallery-archive/qa_deployed_pages_gallery.py apps/gallery-archive/pages_single_publisher.py
           python apps/gallery-archive/test_pages_deployment_identity.py
+          if [ -f apps/gallery-archive/test_archive_replacement_routes.py ]; then python apps/gallery-archive/test_archive_replacement_routes.py; fi
       - name: Verify actual cancelled gallery SHA is included unchanged in later native Pages source
         # workflow_run checks out the historically published SHA, which may
         # predate the new equivalence helper even though this workflow is newer.

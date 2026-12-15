@@ -24,5 +24,9 @@ assert 'timeout 540s python apps/gallery-archive/source_alias_search.py' in work
 assert 'source_alias_status' in workflow
 assert '--frontier-out' in workflow
 assert 'cmp "$STAGE/frontier-next.json" "$STAGE/frontier-readback.json"' in workflow
+assert 'FULL_COLLECTION_NEW_PHOTO_COMMIT' not in workflow
+assert 'FULL_COLLECTION_METADATA_OR_CHECKPOINT_COMMIT' in workflow
+assert 'git diff --cached --quiet -- "apps/$MODEL-gallery/stored-albums/"' in workflow
+assert 'FULL_COLLECTION_PHYSICAL_FILE_COMMIT' in workflow
 assert 'continue_until_exhausted:' in workflow
 print('GALLERY_REVERSE_PROGRESS_DURABLE_BEFORE_OPTIONAL_ALIAS_AND_COLLECTION_PASS',stages)

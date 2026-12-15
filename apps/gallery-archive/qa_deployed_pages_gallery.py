@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import json
 import time
+from archive_replacement_routes import verified_replacement
 from playwright.sync_api import sync_playwright, Error as PlaywrightError, TimeoutError as PlaywrightTimeoutError
 
 ROOT = "https://koith.github.io/browser-app-lab"
@@ -29,8 +30,8 @@ def verify_deployed_mimmi_new_20(context, page):
     """Prove *each* newly saved photo is public, byte-exact and browser-decoded.
 
     A green Pages deployment alone cannot demonstrate that visitor images load.
-    This gate ties the 20 unique JPGs added at commit 927b59f (slots 171-190)
-    to the live public manifest, first-party bytes and actual image pixels.
+    This gate rejects the retired 20 exact SHA identities from commit 927b59f
+    and verifies current local files, including reused slots, through the browser.
     """
     aid = "djawa-christmas-special-2021-mimmi"
     origin = "https://djawaphoto.com/portfolio/christmas-special-2021-mimmi/"
@@ -42,31 +43,48 @@ def verify_deployed_mimmi_new_20(context, page):
     document = response.json()
     album = next((a for a in document.get("albums", []) if a.get("id") == aid), None)
     assert album is not None, ("mimmi", "published Christmas 2021 album absent")
-    records = [
-        photo for photo in album.get("images", [])
-        if isinstance(photo.get("number"), int)
-        and 171 <= photo["number"] <= 190
-        and photo.get("origin_page") == origin
-    ]
-    if not records:
-        # After the corrective commit, the 20 hashes were proved to be
-        # lower/comparable quality copies of already archived cuts. Their
-        # removal is a SUCCESS, not a regression.
-        assert not any(isinstance(p.get("number"), int) and
-                       171 <= p["number"] <= 190 for p in album["images"]), (
-                       "mimmi", "partial false-new cut removal")
-        assert len(album["images"]) >= 99, ("mimmi", "previous originals missing")
-        records = [p for p in album["images"]
-                   if isinstance(p.get("url"), str)
-                   and p["url"].startswith(f"stored-albums/{aid}/")][:3]
-        assert len(records) == 3, ("mimmi", "no retained physical photos")
-        state = "CORRECTED_20_FALSE_NEW_CUTS_RETAINED_ORIGINALS"
-    else:
-        assert len(records) == 20, ("mimmi", "partially corrected release",
-                                   len(records))
-        assert {p["number"] for p in records} == set(range(171, 191))
-        assert len({p["sha256"] for p in records}) == 20
-        state = "HISTORICAL_20_SAME_FRAME_FILES_PRESENT"
+    # Exact historical SHA identities from commit 927b59f, not reusable
+    # photo numbers. Later verified originals may legitimately reuse slots.
+    historical = frozenset((
+        "abc5532527b4915af7b7374173ec742554539029266b6e45271f5fffcfd4ffb8",
+        "5f591a19796504e1e88848b3e93bb2f657973eb3a5ae57a777b5b32f93cb5638",
+        "ee9064c1bfb0750e64076e16015e169cdf96f2152a4a3bbc505edec51c9343d8",
+        "8d4de0197f2675b57a13a97bd650f803f075aaa01e7d70bb4785042de9a4da2f",
+        "b560a0e9a776018d4ccda7431e1ffd03fbc8e89a32ab10c397862928470620cb",
+        "4a1322bc86fb8aa0c4990457b45991a2d24a501f2342d90b1fd96e0b01bc6510",
+        "1685873820debe38634797fe43ee093e397e7dc374af5b309085957af102d1d8",
+        "a7964b7317f4da5cd5e255ca8939f1137cf5b9f13ebf1b517f917b38d3976b72",
+        "ca2a111155bf9eeffcb4ea8ec4b0b0510e352dbcd05389bfd0bcc57cdf0e484a",
+        "83409fb5bb11f09eba2e79dd639bc6f51f6a56fc7e4169c7c32dd676be667a1d",
+        "5235fce97656b266d946a3199334b3d88a201cc730e0801afa427b7dd04d157b",
+        "e9c3d480aa04efab76c2350fd933cba1a94ecb4c56d0741c6f794d74ac81edd4",
+        "d2a1be18714940a37d7600c10d864bf2c9abef3ebf2d57423880683d520997c2",
+        "6d8fdac16c478293bfa681ab2a3d4648742e9e637b92d441999ba841c5697e2a",
+        "f3a1a33b67f7c2f692cae7bac56c0fdfb39b22184290f6313b0229de915fd56b",
+        "9af2c5d9fcd4e12ef1a0f0930c2fa40b3ce04d368d28ddb77b528b5bedd7d6ec",
+        "6288b164280d8f385587d67fe53c63e47a9893b2948009f5b713428ec09842c9",
+        "401fe0161b4921ad28bd679929426d1a83bbe015d7be7180e0c8dd56e23c3e7d",
+        "edd6b187586c01c77c01f2e8e9b0036dca0ca920651ac5423107c18a167fd56c",
+        "da774756c7d32153cc0d450c5cc1d29767a5736f73a48b1be32a3285b7e41e93",
+    ))
+    images = album.get("images", [])
+    resurrected = [p for p in images if p.get("sha256") in historical]
+    assert not resurrected, ("mimmi", "retired duplicate SHA reintroduced",
+                             [p.get("number") for p in resurrected])
+    assert len(images) >= 99, ("mimmi", "previous originals missing")
+    records = [p for p in images
+               if isinstance(p.get("number"), int)
+               and 171 <= p["number"] <= 190
+               and p.get("origin_page") == origin]
+    # Verify every newly reused slot, then add retained local originals
+    # to preserve meaningful browser coverage when all 20 slots are empty.
+    retained = [p for p in images
+                if isinstance(p.get("url"), str)
+                and p["url"].startswith(f"stored-albums/{aid}/")
+                and not 171 <= p.get("number", -1) <= 190][:3]
+    assert len(retained) == 3, ("mimmi", "no retained physical photos")
+    records += retained
+    state = "CORRECTED_HISTORICAL_SHA_ABSENT_CURRENT_FILES_VERIFIED"
     assert len({p["sha256"] for p in records}) == len(records)
     browser_inputs = []
     total_bytes = 0
@@ -146,16 +164,36 @@ def verify_saved_routes(context, page, model):
         if(exact.has(JSON.stringify([a.id,p.number,p.sha256,p.width,p.height,p.bytes]))) checked++;
         else if(byWork.has(JSON.stringify([canonicalId(a.id),p.sha256,p.width,p.height,p.bytes]))) {
           checked++;shared++;
-        } else missing.push([a.id,p.number]);
+        } else missing.push({work:a.id,original:p, candidates:validImages(stored.find(w=>w.id===a.id)||{images:[]}).filter(x=>x.quality==='verified_same_frame_optical_upgrade')});
       }
       return {checked,byte_identical_routes_in_same_work:shared,
-        missing_count:missing.length,first_missing:missing.slice(0,5)};
+        missing_count:missing.length,missing};
     }""", current["albums"])
-    assert routes["missing_count"] == 0 and routes["checked"] == expected, (model, routes)
+    def read_bytes(path):
+        response = context.request.get(
+            f"{ROOT}/apps/{model}-gallery/{path}", timeout=60000,
+            headers={"Cache-Control": "no-cache"})
+        return response.body() if response.status == 200 else None
+
+    preserved = []
+    unresolved = []
+    for row in routes["missing"]:
+        proof = verified_replacement(row["work"], row["original"],
+                                     row["candidates"], read_bytes)
+        if proof:
+            preserved.append({"work": row["work"], "number": row["original"]["number"], **proof})
+        else:
+            unresolved.append([row["work"], row["original"]["number"]])
+    assert not unresolved and routes["checked"] + len(preserved) == expected, (
+        model, {"visible": routes["checked"], "verified_preserved": len(preserved),
+                "missing_count": len(unresolved), "first_missing": unresolved[:5]})
     return {"baseline_commit": TASK_BASELINE, "saved_rows_checked": expected,
             "task_changed_rows_present": changed,
             "byte_identical_routes_in_same_work": routes["byte_identical_routes_in_same_work"],
-            "all_saved_rows_routed_in_correct_work": True,
+            "visible_original_rows": routes["checked"],
+            "sha_verified_preserved_previous_versions": preserved,
+            "all_saved_rows_routed_in_correct_work": not preserved,
+            "all_saved_rows_visible_or_exact_archived_replacement": True,
             "this_is_visibility_not_image_decode_coverage": True}
 
 
