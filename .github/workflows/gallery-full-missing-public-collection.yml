@@ -34,6 +34,8 @@ on:
       - 'apps/gallery-archive/exhaustive_campaign_controller.py'
       - 'apps/gallery-archive/test_exhaustive_campaign_controller.py'
       - 'apps/gallery-archive/source_alias_search.py'
+      - 'apps/gallery-archive/source_frontier.py'
+      - 'apps/gallery-archive/test_source_frontier.py'
       - 'apps/gallery-archive/direct_photo_pipeline.py'
       - 'apps/gallery-archive/publish_new_public_photos_to_pages.py'
       - 'apps/gallery-archive/photo_quality_evidence.py'
@@ -74,6 +76,7 @@ jobs:
           python apps/gallery-archive/test_publisher_completion_undeclared.py
           python apps/gallery-archive/test_inventory_unindexed_owner_files.py
           python apps/gallery-archive/test_source_alias_search.py
+          python apps/gallery-archive/test_source_frontier.py
           python apps/gallery-archive/test_reverse_image_sweep.py
           python apps/gallery-archive/test_bing_visual_knowledge.py
           python apps/gallery-archive/test_exhaustive_reverse_search.py
@@ -199,20 +202,67 @@ jobs:
           assert observed==expected, 'REVERSE_CHECKPOINT_READBACK_MISMATCH'
           PY
           echo "ALL_OWNER_PHOTO_REVERSE_CURSOR_PERSISTED_AND_READBACK model=$MODEL SHA=$(cat "$STAGE/checkpoint-commit-sha.txt")"
-      - name: Discover edition-specific public source pages using saved reverse evidence
+      - name: Discover edition-specific public source pages using durable adaptive frontier
         shell: bash
         run: |
           set -euo pipefail
-          # This may be slow or inaccessible. The full per-SHA reverse cursor
-          # has already been durably committed and read back above.
+          branch="gallery-reverse-progress-$MODEL"
+          key="apps/gallery-archive/verification/source-frontier-$MODEL.json.gz"
+          # Use the already existing per-model progress branch. Never overwrite
+          # a checkpoint that could not be read, decoded or verified.
+          if gh api "repos/$GITHUB_REPOSITORY/contents/$key?ref=$branch" > "$STAGE/frontier-remote.json" 2>"$STAGE/frontier-read.err"; then
+            python - <<'PY'
+          import base64,gzip,json,os,pathlib
+          p=pathlib.Path(os.environ['STAGE'])
+          remote=json.loads((p/'frontier-remote.json').read_text())
+          raw=gzip.decompress(base64.b64decode(remote['content'],validate=False))
+          state=json.loads(raw)
+          assert state['version']==1 and state['model']==os.environ['MODEL']
+          (p/'frontier-state.json').write_bytes(raw)
+          PY
+          elif ! grep -q 'HTTP 404' "$STAGE/frontier-read.err"; then
+            echo "::error::SOURCE_FRONTIER_CHECKPOINT_READ_FAILED model=$MODEL"
+            exit 1
+          fi
+          # Save a consistent local checkpoint after each operation. A timeout
+          # retains earlier completed searches and unvisited discovered links.
           if ! timeout 540s python apps/gallery-archive/source_alias_search.py --model "$MODEL" \
-            --offset "$((RUN_NUMBER * 3))" --per-work 3 --max-pages 96 \
-            --work-budget 16 --reverse-limit 128 --reverse "$STAGE/reverse-evidence.json" \
+            --reverse "$STAGE/reverse-evidence.json" \
+            --frontier-state "$STAGE/frontier-state.json" \
+            --frontier-out "$STAGE/frontier-next.json" \
+            --frontier-ops 96 --frontier-seconds 420 \
             --out "$STAGE/source-evidence.json"; then
-            # Optional source-name enrichment must NOT prevent the independent
-            # registered public work collector or block the next SHA batch.
-            echo "::warning::SOURCE_ALIAS_SEARCH_UNAVAILABLE model=$MODEL; registered sources still scanned"
+            echo "::warning::SOURCE_ALIAS_SEARCH_UNAVAILABLE model=$MODEL; preserving completed frontier operations"
+          fi
+          if [ ! -s "$STAGE/source-evidence.json" ]; then
             printf '{"schema_version":1,"model":"%s","targets":[],"search_results":[],"research_only_not_yet_saved":true,"source_alias_status":"unavailable"}\n' "$MODEL" > "$STAGE/source-evidence.json"
+          fi
+          if [ -s "$STAGE/frontier-next.json" ]; then
+            python - <<'PY'
+          import base64,gzip,json,os,pathlib
+          p=pathlib.Path(os.environ['STAGE'])
+          model=os.environ['MODEL']
+          raw=(p/'frontier-next.json').read_bytes()
+          state=json.loads(raw)
+          assert state['version']==1 and state['model']==model
+          packed=gzip.compress(raw,mtime=0)
+          # Contents API has a bounded content response; fail explicitly rather
+          # than silently pruning unexplored jobs or losing verified evidence.
+          assert len(packed)<900000,'FRONTIER_CHECKPOINT_REQUIRES_SHARDING'
+          data={'branch':'gallery-reverse-progress-'+model,
+                'message':'checkpoint(gallery): adaptive source frontier '+model,
+                'content':base64.b64encode(packed).decode()}
+          remote=p/'frontier-remote.json'
+          if remote.is_file() and remote.stat().st_size:
+              data['sha']=json.loads(remote.read_text())['sha']
+          (p/'frontier-upload.json').write_text(json.dumps(data))
+          PY
+            gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/$key" \
+              --input "$STAGE/frontier-upload.json" --jq '.commit.sha' > "$STAGE/frontier-commit.txt"
+            gh api "repos/$GITHUB_REPOSITORY/contents/$key?ref=$branch" \
+              --jq '.content' | base64 -d | gzip -dc > "$STAGE/frontier-readback.json"
+            cmp "$STAGE/frontier-next.json" "$STAGE/frontier-readback.json"
+            echo "ADAPTIVE_SOURCE_FRONTIER_PERSISTED_AND_READBACK model=$MODEL SHA=$(cat "$STAGE/frontier-commit.txt")"
           fi
       - name: Acquire every registered work, prioritizing actual missing cuts
         shell: bash
