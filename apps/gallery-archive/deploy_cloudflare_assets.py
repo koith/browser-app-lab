@@ -564,6 +564,10 @@ if __name__ == '__main__':
             'ASSET_UPLOAD_NETWORK_FAILED', 'ASSET_UPLOAD_NOT_CONFIRMED',
             'PHOTO_EXACT_INTEGRITY_FAILED', 'PHOTO_DIMENSIONS_FAILED',
             'REMOTE_PHOTO_READBACK_FAILED', 'ACTUAL_WORKER_RELEASE_NOT_OBSERVED'}
-        code = str(error) if type(error) is ValueError and str(error) in safe_codes else 'UNCLASSIFIED'
+        # Our own failure codes are UPPER_SNAKE constants; such a string cannot
+        # carry a token, URL, path or response body, so it is safe to print.
+        text = str(error)
+        code = (text if type(error) is ValueError and (text in safe_codes or re.fullmatch(r'[A-Z][A-Z0-9_]{2,79}', text))
+                else 'UNCLASSIFIED')
         print('CLOUDFLARE_ASSET_OPERATION_FAILED', type(error).__name__, code, flush=True)
         raise SystemExit(2) from None
