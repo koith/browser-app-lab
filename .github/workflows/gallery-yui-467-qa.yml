@@ -1,0 +1,48 @@
+name: Yui 467 Exact Original Incident QA
+on:
+  pull_request:
+    paths:
+      - 'apps/gallery-archive/qa_yui_467.py'
+      - '.github/workflows/gallery-yui-467-qa.yml'
+      - 'apps/yui-gallery/index.html'
+      - 'apps/yui-gallery/owner-media.js'
+  push:
+    branches: [main]
+    paths:
+      - 'apps/gallery-archive/qa_yui_467.py'
+      - '.github/workflows/gallery-yui-467-qa.yml'
+      - 'apps/yui-gallery/index.html'
+      - 'apps/yui-gallery/owner-media.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-yui-467:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install 'playwright==1.58.0' requests 'Pillow==11.3.0'
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Diagnose exact object and run existing four-stage deployed verification
+        run: |
+          python apps/gallery-archive/qa_yui_467.py --browser '${{ matrix.browser }}' --out "$RUNNER_TEMP/yui-467.json"
+      - name: Report actual incident result (no image artifacts)
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])/'yui-467.json'
+          if p.is_file():
+              d=json.loads(p.read_text())
+              print('YUI_467_RESULT',json.dumps({k:d.get(k) for k in ('browser','photos','success','active_photo','recent_media_failures','page_errors')}))
+          PY
