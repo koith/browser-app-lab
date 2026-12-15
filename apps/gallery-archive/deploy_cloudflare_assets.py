@@ -19,7 +19,7 @@ from urllib.parse import quote, urlsplit
 from urllib.request import Request, build_opener
 
 from check_cloudflare_connection import reader, account_for, NoRedirect, ProbeError
-from cloudflare_assets_snapshot import Snapshot, MODELS, KIND, checked, fits_replica
+from cloudflare_assets_snapshot import Snapshot, MODELS, KIND, checked, fits_replica, MAX_MEDIA_BYTES
 from replica_incremental import local_owner_inventory, inventory_delta
 from cloudflare_incremental_upload import upload_incremental, rollback_to
 
@@ -180,7 +180,7 @@ def media_bytes(base, model, album, photo):
         raise ValueError('REMOTE_SIGNED_PHOTO_MISMATCH')
     try:
         with opener.open(Request(data['url'], headers={'User-Agent': WORKER_VERIFY_UA}), timeout=45) as response:
-            raw = response.read(8_000_001)
+            raw = response.read(MAX_MEDIA_BYTES + 1)
     except HTTPError as error:
         classify_worker_http_error(error, 'media')
         raise

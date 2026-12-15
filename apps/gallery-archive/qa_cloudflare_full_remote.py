@@ -34,7 +34,7 @@ def read(method, url, body=None):
     req=Request(url, method=method, data=body, headers=headers)
     try:
         with build_opener(NoRedirect()).open(req,timeout=40) as r:
-            return r.status, r.geturl(), r.read(8_000_001), r.headers.get('content-type','')
+            return r.status, r.geturl(), r.read(25_165_825), r.headers.get('content-type','')
     except HTTPError as e:
         return e.code, e.url, e.read(2048), e.headers.get('content-type','')
 
