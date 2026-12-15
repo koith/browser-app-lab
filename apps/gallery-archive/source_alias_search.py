@@ -422,6 +422,7 @@ def main():
     p.add_argument("--work-budget",type=int,default=16)
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--frontier-state",type=Path)
+    p.add_argument("--frontier-peer",type=Path)
     p.add_argument("--frontier-out",type=Path)
     p.add_argument("--frontier-ops",type=int,default=96)
     p.add_argument("--frontier-seconds",type=int,default=420)
@@ -440,10 +441,11 @@ def main():
         shared.IDENTITIES.update(IDENTITIES)
         registry=json.loads(Path(__file__).with_name("global_source_registry.json").read_text(encoding="utf-8"))
         reverse=json.loads(a.reverse.read_text(encoding="utf-8")) if a.reverse and a.reverse.is_file() else {}
+        peer=json.loads(a.frontier_peer.read_text(encoding="utf-8")) if a.frontier_peer and a.frontier_peer.is_file() else None
         report=run_frontier(db,a.model,read_state(a.frontier_state,a.model),
                             registry=registry,reverse=reverse,session=requests.Session(),
                             checkpoint=a.frontier_out,report_path=a.out,
-                            max_ops=a.frontier_ops,seconds=a.frontier_seconds)
+                            max_ops=a.frontier_ops,seconds=a.frontier_seconds,peer=peer)
         print("ADAPTIVE_SOURCE_FRONTIER",json.dumps(report["frontier"],ensure_ascii=False))
         return
     report=crawl_names(db,a.model,a.offset,a.per_work,a.max_pages,
