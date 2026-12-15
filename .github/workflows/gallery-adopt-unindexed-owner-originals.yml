@@ -102,7 +102,10 @@ jobs:
           python apps/gallery-archive/adopt_unindexed_owner_originals.py --model "$MODEL" \
             --catalog "$RUNNER_TEMP/owner-before.json" --listing "$RUNNER_TEMP/listing.json" \
             --remote "$ARCHIVE_REMOTE" --stage "$RUNNER_TEMP/stage" \
-            --existing-previews "$RUNNER_TEMP/existing-previews" | tee "$RUNNER_TEMP/adopt.txt"
+            --existing-previews "$RUNNER_TEMP/existing-previews" \
+            --aliases "apps/$MODEL-gallery/album-aliases.json" \
+            $(python -c "import json;print('--only-uncataloged-folders' if json.load(open('apps/gallery-archive/verification/unindexed-adoption-request.json')).get('only_uncataloged_folders') else '')") \
+            | tee "$RUNNER_TEMP/adopt.txt"
           counts="$(sed -n "s/^OWNER_UNINDEXED_ADOPTION_STAGE $MODEL //p" "$RUNNER_TEMP/adopt.txt")"
           echo "::notice title=adopt-stage-$MODEL::$counts"
           python apps/gallery-archive/merge_incremental.py --model "$MODEL" --previous "$RUNNER_TEMP/owner-before.json" --stage "$RUNNER_TEMP/stage"

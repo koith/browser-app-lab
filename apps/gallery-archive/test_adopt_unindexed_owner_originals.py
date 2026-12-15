@@ -85,5 +85,16 @@ class AdoptTests(unittest.TestCase):
             self.assertFalse(adopt.same_frame(g, others))
 
 
+    def test_renamed_folder_maps_through_alias_and_unknown_folder_is_named(self):
+        c = adopt.prepare("mimmi", self.catalog, self.listing, self.stage,
+                          lambda path, size: self.files[path], None,
+                          aliases={"ghost-album": "work"}, only_uncataloged_folders=True)
+        self.assertEqual((c["unindexed_originals"], c["mapped_via_album_alias"], c["staged_new_unique_photos"]), (1, 1, 1))
+        rows = json.loads((self.stage / "metadata/catalog.json").read_text())["albums"][0]["images"]
+        self.assertTrue(rows[0]["key"].startswith("originals/work/"))
+        c2 = adopt.prepare("mimmi", self.catalog, self.listing, Path(tempfile.mkdtemp()),
+                           lambda path, size: self.files[path], None, only_uncataloged_folders=True)
+        self.assertEqual(c2["held_folders"], {"ghost-album": 1})
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
