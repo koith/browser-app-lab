@@ -423,7 +423,7 @@ class DirectTests(unittest.TestCase):
         self.assertIn('www.junmeitu.com',RESEARCH_WORK_HOSTS)
         known='https://i.wujituku.com/Yui-Cream-38.jpg'
         finder=lambda raw,url,model:([known],'independent_scrapy_selector')
-        correct='<h1>Yui Sim Cream</h1><article>Yui Sim Cream</article>'
+        correct=f'<h1>Yui Sim Cream</h1><article>Yui Sim Cream <img src="{known}"></article>'
         different='<h1>Yui Nagase Cream</h1><article>Yui Nagase Cream</article>'
         self.assertTrue(_work_token_matched_in_heading(
             correct,'Yui Cream','cream228','yui'))
@@ -441,7 +441,7 @@ class DirectTests(unittest.TestCase):
         page='https://www.junmeitu.com/yui-cream/'
         image='https://www.junmeitu.com/photo/yui-cream-38.jpg'
         offsite='https://unexpected-media.example.com/yui-cream-38.jpg'
-        html='<html><h1>Yui Sim Cream</h1><article>Yui Sim Cream</article></html>'
+        html=f'<html><h1>Yui Sim Cream</h1><article>Yui Sim Cream <img src="{image}"></article></html>'
         urls,_=verified_alternative_candidates(html,page,'yui',[],[],
                     scrapy_extractor=lambda raw,url,model:([image,offsite],'real_scoped_selector'))
         self.assertEqual(urls,[image])
