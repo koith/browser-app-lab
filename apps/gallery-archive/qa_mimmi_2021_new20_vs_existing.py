@@ -23,8 +23,11 @@ def run(root=ROOT):
     album=next((a for a in record["albums"] if a.get("id")==WORK),None)
     if not album:
         raise AssertionError("Original work unavailable; cannot claim new cuts")
-    new=[p for p in album["images"] if p.get("number") in NEW_NUMBERS]
-    old=[p for p in album["images"] if p.get("number") not in NEW_NUMBERS]
+    exclusions=json.loads((base/"identity-exclusions.json").read_text(encoding="utf-8"))
+    excluded=set(exclusions["excluded_image_sha256"])
+    visible=[p for p in album["images"] if p.get("sha256") not in excluded]
+    new=[p for p in visible if p.get("number") in NEW_NUMBERS]
+    old=[p for p in visible if p.get("number") not in NEW_NUMBERS]
     if not new:
         # The one-time corrective workflow already removed the 20 false-new
         # rows. Future Pages QA must remain green without bringing them back.
