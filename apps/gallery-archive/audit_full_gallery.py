@@ -42,6 +42,16 @@ def exclusions(model):
     return excluded
 
 
+def superseded(model):
+    """SHAs the gallery hides on purpose: replaced by a verified same-frame upgrade."""
+    out = set()
+    for album in load(model, 'stored-albums.json')['albums']:
+        for p in album.get('images', []):
+            if p.get('quality') == 'verified_same_frame_optical_upgrade':
+                out |= {o.get('sha256') for o in p.get('previous_versions') or [] if o.get('sha256') != p.get('sha256')}
+    return out
+
+
 def large(photo):
     return photo.get('bytes', 0) > 8_000_000 or photo.get('width', 0) * photo.get('height', 0) > 40_000_000
 
@@ -77,6 +87,7 @@ async def page_audit(model):
         version = await page.locator('#app-version').inner_text()
         await browser.close()
     excluded = exclusions(model)
+    upgraded = superseded(model)
     keys, shas = set(scan['keys']), set(scan['shas'])
     owner = load(model, 'owner-index.json')
     pages = load(model, 'stored-albums.json')
@@ -87,7 +98,7 @@ async def page_audit(model):
             ('owner_archive', owner['albums'],
              lambda a, p: f"{a['id']}|{p['number']}|{p['sha256']}" in keys or p['sha256'] in shas),
             ('pages_stored', pages['albums'], lambda a, p: p.get('sha256') in shas)):
-        total = shown = skipped = 0
+        total = shown = skipped = replaced = 0
         missing = []
         for a in albums:
             for p in a.get('images', []):
@@ -96,9 +107,12 @@ async def page_audit(model):
                     shown += 1
                 elif excluded(a, p):
                     skipped += 1
+                elif p.get('sha256') in upgraded:
+                    replaced += 1
                 else:
                     missing.append({'album': a['id'], 'number': p.get('number'), 'sha256': (p.get('sha256') or '')[:16]})
         result[label] = {'total': total, 'displayed': shown, 'excluded_by_rule': skipped,
+                         'replaced_by_verified_upgrade': replaced,
                          'missing': len(missing), 'missing_first_40': missing[:40]}
     return result
 
@@ -172,7 +186,8 @@ def main():
         o, s = result['owner_archive'], result['pages_stored']
         line = (f"displayed {result['photos_displayed']} (distinct {result['distinct_sha_displayed']}, "
                 f"in-album duplicates {result['duplicates_within_an_album']}); owner archive {o['total']}: "
-                f"shown {o['displayed']} excluded {o['excluded_by_rule']} missing {o['missing']}; "
+                f"shown {o['displayed']} excluded {o['excluded_by_rule']} "
+                f"upgraded {o['replaced_by_verified_upgrade']} missing {o['missing']}; "
                 f"pages-stored {s['total']}: shown {s['displayed']} excluded {s['excluded_by_rule']} "
                 f"missing {s['missing']}")
         bad = o['missing'] or s['missing'] or result['duplicates_within_an_album']
