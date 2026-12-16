@@ -1,0 +1,81 @@
+name: One-time read-only archive account identification
+on:
+  push:
+    branches: [diagnostic/terabox-account-20261216]
+    paths: [.github/workflows/terabox-account-identification.yml]
+permissions:
+  contents: read
+jobs:
+  identify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Read authenticated account identity only
+        env:
+          YUI_SESSION: ${{ secrets.YUI_TERABOX_COOKIE }}
+          MIMMI_SESSION: ${{ secrets.MIMMI_TERABOX_NDUS }}
+        run: |
+          python - <<'PY'
+          import os, re, json, urllib.request, urllib.parse, urllib.error, subprocess, tempfile, base64
+          from pathlib import Path
+          from concurrent.futures import ThreadPoolExecutor
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs):
+                  return None
+          opener=urllib.request.build_opener(NoRedirect())
+          pub=base64.b64decode("LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUEzMXVxanVtR3BMeWVEOGRjVVRlMworM0pGNnY2UDBvcU9KMEpITGdoTHZlekRzdTF1Skgrd2l3SWJCdmQ0ekdsRmxXQTV3L2hxUHhSd1gyVkpkWHZYCit6aU1vSW9oRUVqS0dGY25kUGZuNEZPRG43YVkyK2pReWY1SjQxL2J3V0xGRVE2NUhicU9RKzJZb2NqL0JHM2oKYXQxK2xNdG85dXNMaGhmbm9SMWdXMmpDSlhWZzl0REJTMzRXWjhnNDhZYlA0bkZrUzFLZTA2T2pYY0FsSW02SgpDTkFobEZ0RG5sVVA3TE9rdDlNQStnTENlVjNoR0ZGajE0TUQ1N1dnV2txTkVFMDVhamZNOHlsMTVlUCtmallhClcwb1o2bTFlUllmTXVrdzBFTHpPTDhWcE5GUXVkaE11dWNoVG9MaFB5U2hTT0ZFOFQvMGFwZHd1T2NDOWN6Y1gKSlFJREFRQUIKLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tCg==")
+          def lookup(model):
+              raw=os.environ.get(model.upper()+"_SESSION","").strip()
+              if not raw: return model, None, [], ["missing"]
+              raw=re.sub(r"^Cookie:\s*", "", raw, flags=re.I)
+              cookie=raw if re.search(r"(?:^|;\s*)ndus=",raw) else "ndus="+raw
+              host="www.terabox.com"
+              states=[]
+              def get(path, params=None):
+                  nonlocal host
+                  for attempt in range(2):
+                      url="https://"+host+path+("?" + urllib.parse.urlencode(params) if params else "")
+                      try:
+                          req=urllib.request.Request(url,headers={"Cookie":cookie,"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36","Accept":"application/json","Referer":"https://"+host+"/"})
+                          with opener.open(req,timeout=12) as resp:
+                              prefix=resp.headers.get("region-domain-prefix","")
+                              if prefix and re.fullmatch(r"[a-z0-9-]{1,30}",prefix) and host!=prefix+".terabox.com" and attempt==0:
+                                  host=prefix+".terabox.com"
+                                  continue
+                              body=json.load(resp)
+                              code=body.get("errno",body.get("code"))
+                              states.append(path+":"+str(code) if isinstance(code,int) else path+":response")
+                              return body
+                      except urllib.error.HTTPError as e:
+                          states.append(path+":HTTP"+str(e.code))
+                      except Exception:
+                          states.append(path+":unavailable")
+                      break
+                  return {}
+              login=get("/api/check/login")
+              passport=get("/passport/get_info")
+              uid=login.get("uk") if login.get("errno")==0 else None
+              info=get("/api/user/getinfo",{"user_list":json.dumps([uid]),"need_relation":0,"need_secret_info":1}) if uid is not None else {}
+              emails=set()
+              def collect(obj):
+                  if isinstance(obj,dict):
+                      for k,v in obj.items():
+                          if k.lower() in {"email","mail","email_address","emailaddress","login_email","loginemail","bind_email","bindemail","username","user_name","uname","display_name","account"} and isinstance(v,str) and re.fullmatch(r"[A-Za-z0-9._%+-]{1,100}@[A-Za-z0-9.-]{1,70}\.[A-Za-z]{2,15}",v):
+                              emails.add(v)
+                          elif isinstance(v,(dict,list)): collect(v)
+                  elif isinstance(obj,list):
+                      for v in obj: collect(v)
+              for result in (login,passport,info): collect(result)
+              return model,uid,sorted(emails),states
+          with ThreadPoolExecutor(max_workers=2) as pool:
+              results=list(pool.map(lookup,["yui","mimmi"]))
+          with tempfile.TemporaryDirectory() as d:
+              key=Path(d)/"public.pem";key.write_bytes(pub)
+              for model,uid,emails,states in results:
+                  print("ACCOUNT_STATUS",model,";".join(states),"email_count",len(emails))
+                  for email in emails:
+                      out=subprocess.run(["openssl","pkeyutl","-encrypt","-pubin","-inkey",str(key),"-pkeyopt","rsa_padding_mode:oaep","-pkeyopt","rsa_oaep_md:sha256"],input=email.encode(),stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,check=True)
+                      print("ACCOUNT_EMAIL_ENCRYPTED",model,base64.b64encode(out.stdout).decode())
+              a,b=results
+              print("ACCOUNT_SAME_USER",str(a[1]==b[1]).lower() if a[1] is not None and b[1] is not None else "unknown")
+          PY
