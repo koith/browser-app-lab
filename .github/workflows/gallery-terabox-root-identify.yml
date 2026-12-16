@@ -31,27 +31,6 @@ jobs:
           client="$(find "$RUNNER_TEMP/unpack" -type f -name rclone -print -quit)"
           install -m 0755 "$client" "$RUNNER_TEMP/bin/rclone"
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
-      - name: Masked account identity of each archive secret
+      - name: Deep account identity (diagnostic)
         shell: bash {0}
-        run: python3 apps/gallery-archive/terabox_whoami.py 2>/dev/null
-      - name: List top-level folder names of each archive account
-        shell: bash {0}
-        run: |
-          set -uo pipefail
-          for model in yui mimmi; do
-            var="${model^^}_COOKIE"
-            header="$(python3 -c "import os,sys;sys.path.insert(0,'apps/mimmi-gallery/cloud/gateway');from cookie_format import cookie_header;print(cookie_header(os.environ['$var']))" 2>/dev/null || true)"
-            if [[ -z "$header" ]]; then echo "ROOT_LISTING $model secret_missing_or_invalid"; continue; fi
-            export RCLONE_CONFIG_ARCHIVE_TYPE=terabox RCLONE_CONFIG_ARCHIVE_COOKIE="$header"
-            if rclone lsf archive: --timeout=35s --retries=1 --low-level-retries=1 > "$RUNNER_TEMP/root.txt" 2>/dev/null; then
-              python3 - "$model" "$RUNNER_TEMP/root.txt" <<'PY'
-          import sys,json
-          names=[l.rstrip('\n') for l in open(sys.argv[2],encoding='utf-8') if l.strip()]
-          print('ROOT_LISTING',sys.argv[1],json.dumps({'count':len(names),'names':names[:60]},ensure_ascii=False))
-          PY
-              rclone lsf "archive:공유에서" --max-depth 1 --timeout=35s --retries=1 2>/dev/null | head -40 | python3 -c "import sys,json;n=[l.strip() for l in sys.stdin if l.strip()];print('SHARED_FOLDER','$model',json.dumps({'count':len(n),'names':n},ensure_ascii=False))"
-            else
-              echo "ROOT_LISTING $model auth_or_list_failed"
-            fi
-            unset RCLONE_CONFIG_ARCHIVE_COOKIE
-          done
+        run: python3 apps/gallery-archive/terabox_whoami_deep.py 2>/dev/null
