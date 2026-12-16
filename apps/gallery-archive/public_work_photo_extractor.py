@@ -64,16 +64,72 @@ def ordinary_public_https_image(raw, page):
         return None
 
 
-def _unrelated(node, article):
+# A product tile is not a photograph of the enclosing work. Test the node
+# itself and its ancestors (IDs, classes and accessible section labels).
+PRODUCT_SECTION = re.compile(r'(?:^|[\s_-])(?:related|recommend(?:ed|ations?)?|upsells?|cross[-_ ]?sells?|other[-_ ]?(?:products?|works?)|more[-_ ]?(?:products?|works?|posts?)|product[-_ ]?(?:card|tile|grid|thumbnail)|woocommerce[-_ ]?loop|type[-_ ]?product)(?:$|[\s_-])', re.I)
+SQUARE_SUFFIX = re.compile(r'[-_](\d{2,4})x\1(?=\.(?:jpe?g|png|webp|avif)$)', re.I)
+
+
+def small_square(width, height):
+    # Small square catalogue tiles are unsuitable as album-body photographs.
+    # Large square photographs are NOT rejected simply for their aspect ratio.
+    return (type(width) is int and type(height) is int
+            and width == height and 0 < width <= 512)
+
+
+def cover_derivative(url):
+    match = SQUARE_SUFFIX.search(urlsplit(url).path)
+    return bool(match and small_square(int(match[1]), int(match[1])))
+
+
+def excluded_hashes(base):
+    from pathlib import Path
+    file = Path(base) / 'identity-exclusions.json'
+    if not file.exists():
+        return set()
+    hashes = json.loads(file.read_text(encoding='utf-8')).get('excluded_image_sha256', [])
+    if not isinstance(hashes, list) or any(not isinstance(h, str) or
+            not re.fullmatch(r'[a-f0-9]{64}', h) for h in hashes):
+        raise ValueError('INVALID_IDENTITY_EXCLUSIONS')
+    return set(hashes)
+
+
+def excluded_article_node(node, article, page=None):
     for parent in (node, *node.parents):
-        if parent is article:
-            break
-        tokens=' '.join(str(x) for x in parent.get('class', []))
+        tokens = ' '.join(str(x) for x in parent.get('class', []))
         tokens += ' ' + str(parent.get('id') or '')
-        if UNRELATED.search(tokens):
+        tokens += ' ' + str(parent.get('aria-label') or '')
+        if parent.name in ('body', 'html', '[document]'):
+            break
+        if (parent.name in ('aside', 'nav', 'footer', 'header')
+                or UNRELATED.search(tokens) or PRODUCT_SECTION.search(tokens)):
             return True
+        if parent.name in ('img', 'source', 'a'):
+            candidates = [parent] if parent.name != 'a' else parent.select('img,source')
+            for candidate in candidates:
+                try:
+                    if small_square(int(candidate.get('width', 0)), int(candidate.get('height', 0))):
+                        return True
+                except (ValueError, TypeError):
+                    pass
+        if page and parent.name == 'a' and parent.get('href'):
+            try:
+                target = urlsplit(urljoin(page, parent['href']))
+                current = urlsplit(page)
+            except ValueError:
+                return True
+            if (not PHOTO_EXT.search(target.path) and
+                    re.search(r'/(?:products?|shop|portfolio|albums?|works?)/', target.path, re.I)):
+                if (target.hostname != current.hostname or
+                        target.path.rstrip('/') != current.path.rstrip('/')):
+                    return True
+        # Check enclosing related/product wrappers even when the selected
+        # article is nested in such a wrapper; never inspect BODY classes.
     return False
 
+
+def _unrelated(node, article, page=None):
+    return excluded_article_node(node, article, page)
 
 def _sections(soup):
     selected=[]
@@ -112,7 +168,7 @@ def _observed(node, page):
         values.insert(0, parent['href'])
     for a in values:
         url=ordinary_public_https_image(a,page)
-        if url:
+        if url and not cover_derivative(url):
             # An <a href> can target a post page rather than the full picture.
             # Enforce a photo-like path for anchor URLs.
             if a == (parent.get('href') if parent else None) and not PHOTO_EXT.search(urlsplit(url).path):
@@ -142,17 +198,17 @@ def recover_public_work_photo_urls(raw, page, model, trusted_work=False):
     urls=[]
     for section in sections:
         for node in section.select('img,source'):
-            if _unrelated(node,section):
+            if _unrelated(node,section,page):
                 continue
             for url in _observed(node,page):
                 if url not in urls:
                     urls.append(url)
         # Direct public lightbox links can lack a nested img (gallery tiles).
         for node in section.select('a[href]'):
-            if _unrelated(node,section):
+            if _unrelated(node,section,page):
                 continue
             link=node.get('href','')
             url=ordinary_public_https_image(link,page)
-            if url and PHOTO_EXT.search(urlsplit(url).path) and url not in urls:
+            if url and not cover_derivative(url) and PHOTO_EXT.search(urlsplit(url).path) and url not in urls:
                 urls.append(url)
     return urls[:1800], 'article_image_attributes'

@@ -46,7 +46,10 @@ async def run(engine):
             await page.route('**/stored-albums/**', fixtures)
             await page.goto(f'http://127.0.0.1:{server.server_port}/')
             await page.wait_for_function("document.querySelector('#total').textContent.includes('albums')")
-            assert await page.locator('#inventory').inner_text() == str(sum(len(a['images']) for a in data['albums']))+'장 · 실제 저장본'
+            # identity-exclusions.json hides wrong-person rows from the gallery count.
+            hidden=set(json.loads((root/'identity-exclusions.json').read_text()).get('excluded_image_sha256',[]))
+            shown=sum(p.get('sha256') not in hidden for a in data['albums'] for p in a['images'])
+            assert await page.locator('#inventory').inner_text() == str(shown)+'장 · 실제 저장본'
             await page.locator(f'.album[data-id="{album["id"]}"]').click()
             await page.wait_for_function("document.querySelectorAll('#detailphotos .photo[data-image-state=failed]').length>=1")
             cards = page.locator('#detailphotos .photo')

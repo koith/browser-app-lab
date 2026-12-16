@@ -504,7 +504,7 @@ def verified_alternative_candidates(raw,page,model,baseline,known_urls,
     discovered,status=scrapy_extractor(raw,page,model)
     from collector_full_compare import alternative_safe_photo
     from public_work_photo_extractor import (
-        recover_public_work_photo_urls, ordinary_public_https_image)
+        recover_public_work_photo_urls, ordinary_public_https_image, cover_derivative)
     # The old selector missed unfamiliar article templates, original lightbox
     # URLs and image CDN endpoints without .jpg suffixes. Only image attributes
     # actually present in this registered page can extend the CDN set.
@@ -514,7 +514,7 @@ def verified_alternative_candidates(raw,page,model,baseline,known_urls,
     prior={_photo_asset_group(u) for u in list(baseline)+list(known_urls)}
     groups={}
     for u in list(discovered)+list(rendered)+recovered:
-        if not ordinary_public_https_image(u,page):
+        if u not in observed or cover_derivative(u) or not ordinary_public_https_image(u,page):
             continue
         approved,_=allowed_url(u)
         p=urlsplit(u)
@@ -547,21 +547,13 @@ def same_variant(old_raw,new_raw):
         return max(ImageStat.Stat(ImageChops.difference(a,b)).mean)<=5
 
 
-def in_excluded_article_section(tag,article):
-    """Only reject related/advert/sidebar parents *inside* this work article.
-
-    Many WordPress pages have <body class="sidebar-right"> globally. Looking
-    at every ancestor mistakenly rejects every real photo in the main article.
-    """
-    for parent in tag.parents:
-        if parent is article:break
-        if any(re.search(r'related|recommend|comment|advert|sidebar',str(c),re.I)
-               for c in parent.get('class',[])):
-            return True
-    return False
+def in_excluded_article_section(tag,article,page=None):
+    from public_work_photo_extractor import excluded_article_node
+    return excluded_article_node(tag,article,page)
 
 
 def page_images(raw,url,model):
+    from public_work_photo_extractor import cover_derivative
     if model=='yui' and url in (YUI_PHOTOGRAPHER_ORIGINAL_X,YUI_PHOTOGRAPHER_PUBLIC_VIEW):
         # A fixed, first-party photographer post; not the model's repost,
         # generic social search or recommendations from nearby post cards.
@@ -646,16 +638,16 @@ def page_images(raw,url,model):
             if (p.scheme!='https' or p.hostname!='cdn.v2ph.com' or p.query
                     or p.fragment or not re.fullmatch(r'/photos/[A-Za-z0-9_-]{8,80}\.(?:jpg|jpeg|png|webp)',p.path,re.I)):
                 return
-            if full not in seen:
+            if full not in seen and not cover_derivative(full):
                 seen.add(full);selected.append(full)
         for a in soup.select('a[href]'):
-            if a.find_parent(class_=re.compile(r'related|recommend|sidebar',re.I)):
+            if in_excluded_article_section(a,a.find_parent('article') or a.find_parent('main') or soup.body or soup,url):
                 continue
             if a.find('img') is not None:
                 candidate(a.get('href'))
         # Covers sites that expose native photo src on the image node itself.
         for img in soup.select('img'):
-            if img.find_parent(class_=re.compile(r'related|recommend|sidebar',re.I)):
+            if in_excluded_article_section(img,img.find_parent('article') or img.find_parent('main') or soup.body or soup,url):
                 continue
             for key in ('data-original','data-src','src'):
                 candidate(img.get(key))
@@ -698,7 +690,7 @@ def page_images(raw,url,model):
         }
         found=[]
         for img in article.select('img'):
-            if in_excluded_article_section(img,article):
+            if in_excluded_article_section(img,article,url):
                 continue
             for key in ('data-original','data-src','src'):
                 value=img.get(key)
@@ -745,7 +737,7 @@ def page_images(raw,url,model):
         if article is None:return [],[],'unscoped_page_rejected'
         chosen={}
         for img in article.select('img'):
-            if in_excluded_article_section(img,article):
+            if in_excluded_article_section(img,article,url):
                 continue
             links=[img.get('data-original'),img.get('data-src'),img.get('src')]
             anchor=img.find_parent('a')
@@ -781,15 +773,15 @@ def page_images(raw,url,model):
             folders.add(p.path.rsplit('/',1)[0]);accepted.append(image)
         if len(folders)!=1:return [],[],'mixed_public_editions_rejected'
         return list(dict.fromkeys(accepted)),[],'scoped_public_page'
-    article=(soup.select_one('#powerbbsContent') or soup.select_one('.portfolio-content') or soup.select_one('article')
-             or soup.select_one('.entry-content') or soup.select_one('main'))
+    article=(soup.select_one('#powerbbsContent') or soup.select_one('.portfolio-content') or soup.select_one('.entry-content')
+             or soup.select_one('article') or soup.select_one('main'))
     if article is None:return [],[], 'unscoped_page_rejected'
     headings=soup.select('h1,title');identity=' '.join(t.get_text(' ',strip=True) for t in headings)+' '+article.get_text(' ',strip=True)
     if not MODEL_PATTERNS[model].search(identity):return [],[],'missing_model_context'
     candidates={};order=[]
     for tag in article.select('a[href],img,source'):
         # Related posts, recommended models and comments do not belong to work.
-        if in_excluded_article_section(tag,article):continue
+        if in_excluded_article_section(tag,article,url):continue
         attrs=('href',) if tag.name=='a' else ('data-original','data-full','data-large-file','data-src','data-lazy-src','srcset','data-srcset','src')
         for attr in attrs:
             for item in (tag.get(attr,'').split(',') if 'srcset' in attr else [tag.get(attr,'')]):
@@ -802,7 +794,7 @@ def page_images(raw,url,model):
                     image=public_full_variant(image)
                     p=urlsplit(image)
                 allowed,_=allowed_url(image)
-                if not allowed or not re.search(r'\.(jpe?g|png|webp)$',p.path,re.I):continue
+                if not allowed or cover_derivative(image) or not re.search(r'\.(jpe?g|png|webp)$',p.path,re.I):continue
                 if re.search(r'logo|avatar|emoji|banner|favicon|placeholder|spacer|tracking',p.path,re.I):continue
                 derivative=re.search(r'-(\d{2,5})x(\d{2,5})(?=\.)',p.path)
                 identity=re.sub(r'-\d{2,5}x\d{2,5}(?=\.)','',p.path)
@@ -878,6 +870,8 @@ def collect(root,model,owner,out,max_new=180,max_pages=24,client=None,focused_on
     if owner.get('model')!=model or owner.get('schema_version')!=1 or not owner.get('albums'):
         raise ValueError('Current owner catalog required; do not assume empty archive')
     base=root/'apps'/(model+'-gallery')
+    from public_work_photo_extractor import excluded_hashes, small_square
+    blocked_sha=excluded_hashes(base)
     inputs=(['official-previews.json','v2ph-actor-previews.json'] if model=='mimmi' else ['additional-source-albums.json'])+['public-work-pages.json']
     old_albums={a['id']:a for a in owner['albums']};saved_sha={p['sha256'] for a in owner['albums'] for p in a['images']}
     # A locally visible GitHub Pages copy is not proof of a remote TeraBox
@@ -1025,14 +1019,14 @@ def collect(root,model,owner,out,max_new=180,max_pages=24,client=None,focused_on
         from collector_full_compare import LiveBrowser
         browser=LiveBrowser(enabled=True)
     rendered_pages=0
-    results=[];new_albums=[];new_total=0;downloaded_now=0;seen_urls=set();seen_sha=set(saved_sha)
+    results=[];new_albums=[];new_total=0;downloaded_now=0;seen_urls=set();seen_sha=set(saved_sha)|blocked_sha
     official_staged_sha=set()
     resumed=defaultdict(list)
     journal=out/'journal.jsonl'
     if journal.exists():
         for line in journal.read_text().splitlines():
             entry=json.loads(line);row=entry.get('photo')
-            if not row or row['sha256'] in seen_sha:continue
+            if not row or row['sha256'] in seen_sha or small_square(row.get('width'),row.get('height')):continue
             for field,digest,size in [('key','sha256','bytes'),('preview','preview_sha256','preview_bytes')]:
                 name=row[field]
                 if '..' in Path(name).parts or Path(name).is_absolute():raise ValueError('Unsafe resume path')
@@ -1097,6 +1091,8 @@ def collect(root,model,owner,out,max_new=180,max_pages=24,client=None,focused_on
             try:
                 raw=client.get(url).content
                 p,preview,fmt=inspect(raw)
+                if p['sha256'] in blocked_sha or small_square(p['width'],p['height']):
+                    continue
                 if not matching_recorded_variant(
                         raw,p,gap['recorded_variants']):
                     errors.append({'url':url,'reason':'official_publisher_bytes_not_same_sha_as_verified_history'})
@@ -1160,6 +1156,8 @@ def collect(root,model,owner,out,max_new=180,max_pages=24,client=None,focused_on
                 try:
                     raw=client.get(url).content
                     p,preview,fmt=inspect(raw)
+                    if p['sha256'] in blocked_sha or small_square(p['width'],p['height']):
+                        continue
                     if p['sha256'] in seen_sha:continue
                     quality=measured_photo_quality(raw,p)
                     number=next_number;next_number+=1
@@ -1370,6 +1368,8 @@ def collect(root,model,owner,out,max_new=180,max_pages=24,client=None,focused_on
                     errors.append({'number':number,'reason':'variant_slot_identity_not_proven'});continue
                 try:
                     r=client.get(url);raw=r.content;p,preview,fmt=inspect(raw)
+                    if p['sha256'] in blocked_sha or small_square(p['width'],p['height']):
+                        continue
                     quality=measured_photo_quality(raw,p)
                     if variant:
                         if p['sha256'] in seen_sha:continue

@@ -423,7 +423,7 @@ class DirectTests(unittest.TestCase):
         self.assertIn('www.junmeitu.com',RESEARCH_WORK_HOSTS)
         known='https://i.wujituku.com/Yui-Cream-38.jpg'
         finder=lambda raw,url,model:([known],'independent_scrapy_selector')
-        correct='<h1>Yui Sim Cream</h1><article>Yui Sim Cream</article>'
+        correct=f'<h1>Yui Sim Cream</h1><article>Yui Sim Cream <img src="{known}"></article>'
         different='<h1>Yui Nagase Cream</h1><article>Yui Nagase Cream</article>'
         self.assertTrue(_work_token_matched_in_heading(
             correct,'Yui Cream','cream228','yui'))
@@ -441,7 +441,7 @@ class DirectTests(unittest.TestCase):
         page='https://www.junmeitu.com/yui-cream/'
         image='https://www.junmeitu.com/photo/yui-cream-38.jpg'
         offsite='https://unexpected-media.example.com/yui-cream-38.jpg'
-        html='<html><h1>Yui Sim Cream</h1><article>Yui Sim Cream</article></html>'
+        html=f'<html><h1>Yui Sim Cream</h1><article>Yui Sim Cream <img src="{image}"></article></html>'
         urls,_=verified_alternative_candidates(html,page,'yui',[],[],
                     scrapy_extractor=lambda raw,url,model:([image,offsite],'real_scoped_selector'))
         self.assertEqual(urls,[image])
@@ -735,6 +735,92 @@ class DirectTests(unittest.TestCase):
             self.assertEqual(client.calls,[source,alternate,image])
             self.assertEqual(len(list((root/'stage/originals').rglob('*.jpg'))),1)
             self.assertEqual(result['remote_verified_files'],0)
+
+    def test_related_product_contamination_replay_two_independent_runs(self):
+        # Sanitized replay of the reported publisher layout. All bytes here
+        # are generated test patterns; never request real photographs.
+        from collector_v2 import page_candidates
+        from public_work_photo_extractor import recover_public_work_photo_urls
+        from publish_new_public_photos_to_pages import publish
+        page = 'https://djawaphoto.com/portfolio/christmas-special-2021-mimmi/'
+        aid = 'djawa-christmas-special-2021-mimmi'
+        media = 'https://djawaphoto.com/wp-content/uploads/2021/12/'
+        good = media+'body-01.jpg'
+        old_wrong = media+'unlabelled-original.jpg'
+        related = media+'related-full.jpg'
+        square = media+'tile.jpg'
+        derivative = media+'tile-320x320.jpg'
+        linked = media+'different-work.jpg'
+        html = (f'<body class="sidebar-right"><h1>Mimmi Christmas Special 2021</h1>'
+                f'<article><div class="portfolio-content"><img src="{good}">'
+                f'<img src="{old_wrong}"><section id="related-products">'
+                f'<img src="{related}"></section>'
+                f'<img src="{derivative}">'
+                f'<a href="/portfolio/different-work/"><img src="{linked}"></a>'
+                f'<img src="{square}"></div></article>'
+                f'<div class="recommended"><article class="entry-content">'
+                f'<img src="{related}"></article></div></body>').encode()
+        allowed = {good, old_wrong, square}
+        self.assertEqual(set(page_images(html,page,'mimmi')[0]),allowed)
+        self.assertEqual(set(page_candidates(html,page)),allowed)
+        self.assertEqual(set(recover_public_work_photo_urls(
+            html,page,'mimmi',trusted_work=True)[0]),allowed)
+        self.assertEqual(set(verified_alternative_candidates(
+            html,page,'mimmi',[],[],rendered=[related,linked,derivative],
+            scrapy_extractor=lambda *args:([related,linked,derivative,good,old_wrong,square],'fixture'))[0]),allowed)
+        # Even an unlabelled tile that passes DOM scope is rejected on decode;
+        # a previously excluded full-sized image is rejected by exact SHA.
+        square_image=Image.new('RGB',(320,320))
+        square_image.putdata([((x*13)%256,(y*7)%256,((x+y)*11)%256)
+                              for y in range(320) for x in range(320)])
+        buffer=BytesIO();square_image.save(buffer,format='JPEG',quality=93)
+        assets={good:photo(17),old_wrong:photo(29),square:buffer.getvalue()}
+        blocked=hashlib.sha256(assets[old_wrong]).hexdigest()
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);base=root/'apps/mimmi-gallery';base.mkdir(parents=True)
+            owner={'model':'mimmi','schema_version':1,'albums':[{
+                'id':aid,'title':'Mimmi Christmas Special 2021',
+                'images':[{'number':1,'sha256':'a'*64}]}]}
+            (base/'owner-index.json').write_text(json.dumps(owner))
+            (base/'stored-albums.json').write_text(json.dumps({'albums':[]}))
+            (base/'public-work-pages.json').write_text(json.dumps({'albums':[
+                {'id':aid,'title':'Mimmi Christmas Special 2021','source':page}]}))
+            (base/'identity-exclusions.json').write_text(json.dumps({
+                'excluded_image_sha256':[blocked],
+                'excluded_image_notes':{blocked:aid+' #171: synthetic wrong cover'}}))
+            class Client:
+                def __init__(self): self.calls=[]
+                def get(self,url):
+                    self.calls.append(url)
+                    if url not in assets and url!=page:
+                        raise AssertionError('Non-body request: '+url)
+                    return type('R',(),{'content':html if url==page else assets[url]})()
+            for n in (1,2):
+                stage=root/f'stage-{n}';client=Client()
+                report=collect(root,'mimmi',owner,stage,max_new=10,max_pages=2,client=client)
+                self.assertEqual(report['new_local_individual_files'],1,report)
+                doc=json.loads((stage/'metadata/catalog.json').read_text())
+                saved=doc['albums'][0]['images']
+                self.assertEqual([r['sha256'] for r in saved],
+                                 [hashlib.sha256(assets[good]).hexdigest()])
+                self.assertFalse(set(client.calls)&{related,linked,derivative})
+            # Independent publication must reject contaminated pre-existing
+            # stage files even if created by an older collector version.
+            stage=root/'stage-2'
+            for name in (old_wrong,square):
+                data=assets[name];digest=hashlib.sha256(data).hexdigest()
+                key='originals/'+aid+'/'+digest+'.jpg'
+                (stage/key).write_bytes(data)
+                with Image.open(BytesIO(data)) as image:
+                    w,h=image.size
+                saved.append({'number':len(saved)+3,'sha256':digest,
+                              'key':key,'bytes':len(data),'width':w,'height':h})
+            (stage/'metadata/catalog.json').write_text(json.dumps(doc))
+            result=publish('mimmi',stage,root=root)
+            self.assertEqual(result['new_sha_verified_originals'],1)
+            self.assertEqual(len(json.loads((base/'stored-albums.json').read_text())['albums'][0]['images']),1)
+            self.assertTrue((stage/('originals/'+aid+'/'+blocked+'.jpg')).is_file())
+        print('IDENTITY_CONTAMINATION_TWO_REPLAYS_AND_PUBLICATION_PASS')
 
     def test_publisher_article_keeps_photos_when_global_body_has_sidebar_class(self):
         page='https://djawaphoto.com/portfolio/mimmi-sample/'

@@ -339,11 +339,11 @@ def is_specific_edition(work, page):
 
 
 def page_candidates(raw, origin, max_candidates=160):
+    from public_work_photo_extractor import excluded_article_node, cover_derivative
     soup = BeautifulSoup(raw, "html.parser")
     for node in soup.select("script,style,nav,footer,aside,header,.related,.sidebar"):
         node.decompose()
-    container = soup.select_one("article .entry-content, article .post-content, "
-                                "article, main .entry-content, main, #powerbbsContent")
+    container = next((node for css in ("#powerbbsContent", ".portfolio-content", ".entry-content", ".post-content", "article", "main") if (node := soup.select_one(css)) is not None), None)
     if container is None:
         return []
     result = []
@@ -358,11 +358,13 @@ def page_candidates(raw, origin, max_candidates=160):
         # Keep the source bytes discoverable; exclude them from photo counts.
         if re.search(r"(?:^|[_-])(bn|banner|flyer|logo|cover|poster|pixibb)(?:[_.-]|$)", filename):
             return
-        if usable_image_url(url) and url not in seen:
+        if usable_image_url(url) and not cover_derivative(url) and url not in seen:
             seen.add(url)
             result.append(url)
 
     for tag in container.select("img, source"):
+        if excluded_article_node(tag, container, origin):
+            continue
         parent = tag.parent
         if parent and parent.name == "a":
             add(parent.get("href"))
@@ -374,6 +376,8 @@ def page_candidates(raw, origin, max_candidates=160):
                      "data-src", "src"):
             add(tag.get(attr))
     for tag in container.select("a[href]"):
+        if excluded_article_node(tag, container, origin):
+            continue
         if tag.find("img") is None:
             add(tag.get("href"))
     return best_observed_variants(result, max_candidates)
@@ -425,6 +429,8 @@ def collect(root, model, stage, state_file, *, max_works=12, max_photos=48,
         work["urls"].extend(added)
         extra_found += len(added)
     base = Path(root) / "apps" / (model + "-gallery")
+    from public_work_photo_extractor import excluded_hashes
+    known.update(excluded_hashes(base))
     saved = json.loads((base / "stored-albums.json").read_text(encoding="utf-8"))
     by_id = {a["id"]: a for a in saved.get("albums", [])}
     visual_indexes = {}

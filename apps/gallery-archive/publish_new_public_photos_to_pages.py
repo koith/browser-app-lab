@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 from PIL import Image
 from photo_visual_dedupe import WorkVisualIndex
-from public_work_photo_extractor import ordinary_public_https_image
+from public_work_photo_extractor import ordinary_public_https_image, excluded_hashes, small_square
 
 ROOT = Path(__file__).resolve().parents[2]
 ALLOWED_EXT = {'.jpg': 'JPEG','.jpeg': 'JPEG','.png': 'PNG','.webp': 'WEBP'}
@@ -23,6 +23,7 @@ def publish(model, stage, root=ROOT, budget=14_000_000, limit=18):
     assert model in ('mimmi','yui')
     base=Path(root)/'apps'/f'{model}-gallery'
     stage=Path(stage)
+    blocked_sha=excluded_hashes(base)
     owner=json.loads((base/'owner-index.json').read_text())
     old_path=base/'stored-albums.json'
     old=json.loads(old_path.read_text())
@@ -87,7 +88,7 @@ def publish(model, stage, root=ROOT, budget=14_000_000, limit=18):
                  'images':[]}
         for photo in album.get('images',[]):
             digest=photo.get('sha256')
-            if not isinstance(digest,str) or len(digest)!=64 or digest in existing_sha:
+            if not isinstance(digest,str) or len(digest)!=64 or digest in existing_sha or digest in blocked_sha:
                 continue
             key=photo.get('key','')
             stage_file=(stage/key).resolve()
@@ -106,7 +107,7 @@ def publish(model, stage, root=ROOT, budget=14_000_000, limit=18):
                 im.load()
                 if im.format!=ALLOWED_EXT[ext] or im.size!=(photo['width'],photo['height']):
                     raise ValueError('staged source decoded image mismatch')
-                if min(im.size)<300:continue
+                if min(im.size)<300 or small_square(*im.size):continue
             # An unrelated SHA can still be the exact same photo cut in a
             # different compression or size. This is the missing safety gate
             # that once falsely counted 20 re-encodes as 20 new Mimmi photos.
@@ -125,7 +126,7 @@ def publish(model, stage, root=ROOT, budget=14_000_000, limit=18):
                     former=next((p for p in rec['images']
                         if p.get('sha256')==match['existing_sha256']
                         and p.get('number')==match['existing_number']),None)
-                    if former is None:
+                    if former is None or former.get('sha256') in blocked_sha:
                         quality_replacement_deferred.append({
                             **row,'reason':'old_photo_not_in_current_public_index'})
                         continue
