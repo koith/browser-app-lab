@@ -99,9 +99,9 @@ def excluded_article_node(node, article, page=None):
         tokens = ' '.join(str(x) for x in parent.get('class', []))
         tokens += ' ' + str(parent.get('id') or '')
         tokens += ' ' + str(parent.get('aria-label') or '')
-        if parent is article and parent.name in ('body', 'html', '[document]'):
+        if parent.name in ('body', 'html', '[document]'):
             break
-        if (parent.name in ('aside', 'nav', 'footer')
+        if (parent.name in ('aside', 'nav', 'footer', 'header')
                 or UNRELATED.search(tokens) or PRODUCT_SECTION.search(tokens)):
             return True
         if parent.name in ('img', 'source', 'a'):
@@ -113,14 +113,18 @@ def excluded_article_node(node, article, page=None):
                 except (ValueError, TypeError):
                     pass
         if page and parent.name == 'a' and parent.get('href'):
-            target = urlsplit(urljoin(page, parent['href']))
-            current = urlsplit(page)
-            if re.search(r'/(?:product|products|shop|portfolio)/', target.path, re.I):
+            try:
+                target = urlsplit(urljoin(page, parent['href']))
+                current = urlsplit(page)
+            except ValueError:
+                return True
+            if (not PHOTO_EXT.search(target.path) and
+                    re.search(r'/(?:products?|shop|portfolio|albums?|works?)/', target.path, re.I)):
                 if (target.hostname != current.hostname or
                         target.path.rstrip('/') != current.path.rstrip('/')):
                     return True
-        if parent is article:
-            break
+        # Check enclosing related/product wrappers even when the selected
+        # article is nested in such a wrapper; never inspect BODY classes.
     return False
 
 
