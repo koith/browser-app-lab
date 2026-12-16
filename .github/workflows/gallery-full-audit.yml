@@ -1,0 +1,32 @@
+name: Gallery full audit (read-only)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - apps/gallery-archive/verification/full-audit-request.json
+      - apps/gallery-archive/audit_full_gallery.py
+      - .github/workflows/gallery-full-audit.yml
+permissions:
+  contents: read
+concurrency:
+  group: gallery-full-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [mimmi, yui]
+        mode: [page, replica]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - if: matrix.mode == 'page'
+        run: |
+          python -m pip install 'playwright==1.58.0'
+          python -m playwright install --with-deps chromium
+      - run: python apps/gallery-archive/audit_full_gallery.py --model '${{ matrix.model }}' --mode '${{ matrix.mode }}' --out "$RUNNER_TEMP/audit.json"
