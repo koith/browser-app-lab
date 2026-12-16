@@ -197,6 +197,9 @@ def publish(model, stage, root=ROOT, budget=14_000_000, limit=18):
                     used+=len(raw)
                 else:
                     same_frame_skipped.append(row)
+                    if match.get('replacement_review_candidate'):
+                        quality_replacement_deferred.append({
+                            **row,'reason':'larger_same_frame_copy_needs_review'})
                 continue
             rel=f'stored-albums/{aid}/{digest[:20]}{ext}'
             dest=base/rel

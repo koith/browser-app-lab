@@ -778,13 +778,14 @@ def page_images(raw,url,model):
     if article is None:return [],[], 'unscoped_page_rejected'
     headings=soup.select('h1,title');identity=' '.join(t.get_text(' ',strip=True) for t in headings)+' '+article.get_text(' ',strip=True)
     if not MODEL_PATTERNS[model].search(identity):return [],[],'missing_model_context'
+    from public_work_photo_extractor import largest_srcset
     candidates={};order=[]
     for tag in article.select('a[href],img,source'):
         # Related posts, recommended models and comments do not belong to work.
         if in_excluded_article_section(tag,article,url):continue
         attrs=('href',) if tag.name=='a' else ('data-original','data-full','data-large-file','data-src','data-lazy-src','srcset','data-srcset','src')
         for attr in attrs:
-            for item in (tag.get(attr,'').split(',') if 'srcset' in attr else [tag.get(attr,'')]):
+            for item in (largest_srcset(tag.get(attr,'')) if 'srcset' in attr else [tag.get(attr,'')]):
                 if not item.strip():continue
                 bits=item.strip().split();image=urljoin(url,bits[0]);p=urlsplit(image)
                 # Inven's documented public image-width parameter changes only
