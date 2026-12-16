@@ -82,6 +82,7 @@ jobs:
           python apps/gallery-archive/test_direct_photo_pipeline.py
           python apps/gallery-archive/test_official_sample_recovery.py
           python apps/gallery-archive/test_public_work_photo_extractor.py
+          python apps/gallery-archive/test_same_frame_guard.py
           python apps/gallery-archive/test_reverse_source_bridge.py
       - name: Measure every registered owner work and excluded public source host
         run: |

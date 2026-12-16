@@ -339,7 +339,7 @@ def is_specific_edition(work, page):
 
 
 def page_candidates(raw, origin, max_candidates=160):
-    from public_work_photo_extractor import excluded_article_node, cover_derivative
+    from public_work_photo_extractor import excluded_article_node, cover_derivative, largest_srcset
     soup = BeautifulSoup(raw, "html.parser")
     for node in soup.select("script,style,nav,footer,aside,header,.related,.sidebar"):
         node.decompose()
@@ -369,8 +369,8 @@ def page_candidates(raw, origin, max_candidates=160):
         if parent and parent.name == "a":
             add(parent.get("href"))
         srcset = tag.get("srcset") or tag.get("data-srcset") or ""
-        for part in reversed(srcset.split(",")):
-            add(part.strip().split(" ")[0])
+        for part in largest_srcset(srcset):
+            add(part)
         for attr in ("data-full", "data-original", "data-large-file",
                      "data-hires", "data-lazy-src", "data-fancybox-src",
                      "data-src", "src"):

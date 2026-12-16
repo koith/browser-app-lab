@@ -145,6 +145,21 @@ def _sections(soup):
     return []
 
 
+
+def largest_srcset(value):
+    """Only the largest candidate of a srcset: the others are the same picture
+    resized (2026-12-16: Christmas 2024 held 133 rows for 10 frames)."""
+    best,best_score=None,None
+    for i,part in enumerate((value or '').split(',')):
+        bits=part.strip().split()
+        if not bits:
+            continue
+        m=re.fullmatch(r'(\d+(?:\.\d+)?)([wx])',bits[1]) if len(bits)>1 else None
+        score=(1,float(m.group(1)),i) if m else (0,0.0,i)
+        if best_score is None or score>best_score:
+            best,best_score=bits[0],score
+    return [best] if best else []
+
 def _observed(node, page):
     values=[]
     for attr in IMAGE_KEYS:
@@ -152,8 +167,7 @@ def _observed(node, page):
         if not isinstance(value, str):
             continue
         if attr.endswith('srcset'):
-            values.extend(part.strip().split()[0] for part in value.split(',')
-                          if part.strip())
+            values.extend(largest_srcset(value))
         elif attr == 'data-image' and value.lstrip().startswith('['):
             try:
                 decoded=json.loads(value)
