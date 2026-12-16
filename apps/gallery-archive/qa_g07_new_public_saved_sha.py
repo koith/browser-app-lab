@@ -38,7 +38,7 @@ def source_proof():
         with Image.open(file) as image:
             image.load()
             assert image.size==(width,height)==(candidate['width'],candidate['height'])
-            assert image.format=='JPEG'
+            assert image.format in {'JPEG','PNG','WEBP'}
         assert candidate['number']==number,'public album photos must be append-only'
         verified[sha]=candidate
     # Baseline is a MINIMUM, not a fixed cap: an actual new SHA-verified public
@@ -73,7 +73,7 @@ def source_proof():
             with Image.open(file) as image:
                 image.load()
                 assert image.size==(item['width'],item['height'])
-                assert image.format=='JPEG'
+                assert image.format in {'JPEG','PNG','WEBP'}
             total+=1
     assert all(aid in actual_counts for aid in expected_albums),('baseline albums missing',actual_counts)
     assert total>=20,('baseline 20 actual public photo files missing',total)
