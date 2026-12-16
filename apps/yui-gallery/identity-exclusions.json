@@ -33,12 +33,18 @@
     "7d95e832660f42dafa9c7c025fcdf5d985bfe99eefd2a6496c46e3ca780d9810",
     "9b6f59162e4381225785560873dcff2b3f10566c46a2203cc53b77da9cf6dfd1",
     "05cfe30b76c9d1d5e0540675e2c7583f1e181caee9227afd2a5c46b0f0603bc5",
-    "6e31bca3f1827b61e2972f8a227249e0f5867f2f6029f3261ab71049073dab41"
+    "6e31bca3f1827b61e2972f8a227249e0f5867f2f6029f3261ab71049073dab41",
+    "66b48132abfb7c8e3d72dd44bdb0a0eb3be5ebfac20e254a589d3d5c1e461197",
+    "7daa44bea0c4ab97d45762fcfd2dc470aa82701159612b9bb8ba025b184210d9"
   ],
   "reason": "User identified the third-from-last red-costume album as a different model; source alias Yui alone did not establish the requested model.",
   "decision": "Remove gallery/catalog registration and prevent reimport; preserve private audit copy.",
   "reasons": {
     "cn-miaohuaying": "User identified red costume set as a different model.",
     "sexiest18": "User identified The Sexiest Woman 18-photo set as a different model; a shared Yui index is not identity evidence."
+  },
+  "excluded_image_notes": {
+    "66b48132abfb7c8e3d72dd44bdb0a0eb3be5ebfac20e254a589d3d5c1e461197": "yui-chinokun-illustar-2026-public #10: photo of a man at the event, not Yui",
+    "7daa44bea0c4ab97d45762fcfd2dc470aa82701159612b9bb8ba025b184210d9": "yui-chinokun-illustar-2026-public #11: photo of a man at the event, not Yui"
   }
 }
