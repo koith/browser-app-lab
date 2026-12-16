@@ -42,6 +42,14 @@ def verify_deployed_mimmi_new_20(context, page):
     document = response.json()
     album = next((a for a in document.get("albums", []) if a.get("id") == aid), None)
     assert album is not None, ("mimmi", "published Christmas 2021 album absent")
+    # Photos hidden by identity-exclusions.json (e.g. 2026-12 slots 171-172,
+    # other models' product covers) are not part of the 927b59f question.
+    excluded_response = context.request.get(
+        f"{endpoint}/identity-exclusions.json", timeout=65000,
+        headers={"Cache-Control": "no-cache"})
+    assert excluded_response.status == 200, ("mimmi", "identity exclusions unavailable")
+    excluded = set(excluded_response.json().get("excluded_image_sha256", []))
+    album = {**album, "images": [p for p in album.get("images", []) if p.get("sha256") not in excluded]}
     records = [
         photo for photo in album.get("images", [])
         if isinstance(photo.get("number"), int)
