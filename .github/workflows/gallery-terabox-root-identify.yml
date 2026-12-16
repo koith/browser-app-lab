@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/gallery-terabox-root-identify.yml
+      - apps/gallery-archive/terabox_whoami.py
 permissions:
   contents: read
 jobs:
@@ -30,6 +31,9 @@ jobs:
           client="$(find "$RUNNER_TEMP/unpack" -type f -name rclone -print -quit)"
           install -m 0755 "$client" "$RUNNER_TEMP/bin/rclone"
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Masked account identity of each archive secret
+        shell: bash {0}
+        run: python3 apps/gallery-archive/terabox_whoami.py 2>/dev/null
       - name: List top-level folder names of each archive account
         shell: bash {0}
         run: |
