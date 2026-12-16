@@ -3,5 +3,12 @@
   "excluded_album_ids": [],
   "excluded_source_ids": [],
   "excluded_source_urls": [],
-  "excluded_image_sha256": []
+  "excluded_image_sha256": [
+    "ee2e83929dd3535d7d2148a881f60ad0f16e4d1c7888a1eac02131ff2f5ef375",
+    "24c3d32e2b22f18d781dddd62fcba04763eac66de6f5bad2c6966ea605cb5ae5"
+  ],
+  "excluded_image_notes": {
+    "ee2e83929dd3535d7d2148a881f60ad0f16e4d1c7888a1eac02131ff2f5ef375": "djawa-christmas-special-2021-mimmi #171: MiCat MCT20170517 cover of another model, not Mimmi (collector picked a related-product image)",
+    "24c3d32e2b22f18d781dddd62fcba04763eac66de6f5bad2c6966ea605cb5ae5": "djawa-christmas-special-2021-mimmi #172: 320x320 DoHee vol.05 product cover, not Mimmi (collector picked a related-product image)"
+  }
 }
