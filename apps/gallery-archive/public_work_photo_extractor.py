@@ -66,7 +66,7 @@ def ordinary_public_https_image(raw, page):
 
 # A product tile is not a photograph of the enclosing work. Test the node
 # itself and its ancestors (IDs, classes and accessible section labels).
-PRODUCT_SECTION = re.compile(r'(?:^|[\s_-])(?:related|recommend(?:ed|ations?)?|upsells?|cross[-_ ]?sells?|other[-_ ]?(?:products?|works?)|more[-_ ]?(?:products?|works?|posts?)|products?|product[-_ ]?(?:card|tile|grid|thumbnail)|woocommerce[-_ ]?loop)(?:$|[\s_-])', re.I)
+PRODUCT_SECTION = re.compile(r'(?:^|[\s_-])(?:related|recommend(?:ed|ations?)?|upsells?|cross[-_ ]?sells?|other[-_ ]?(?:products?|works?)|more[-_ ]?(?:products?|works?|posts?)|product[-_ ]?(?:card|tile|grid|thumbnail)|woocommerce[-_ ]?loop|type[-_ ]?product)(?:$|[\s_-])', re.I)
 SQUARE_SUFFIX = re.compile(r'[-_](\d{2,4})x\1(?=\.(?:jpe?g|png|webp|avif)$)', re.I)
 
 
@@ -99,15 +99,19 @@ def excluded_article_node(node, article, page=None):
         tokens = ' '.join(str(x) for x in parent.get('class', []))
         tokens += ' ' + str(parent.get('id') or '')
         tokens += ' ' + str(parent.get('aria-label') or '')
+        if parent is article and parent.name in ('body', 'html', '[document]'):
+            break
         if (parent.name in ('aside', 'nav', 'footer')
                 or UNRELATED.search(tokens) or PRODUCT_SECTION.search(tokens)):
             return True
-        if parent.name in ('img', 'source'):
-            try:
-                if small_square(int(parent.get('width', 0)), int(parent.get('height', 0))):
-                    return True
-            except (ValueError, TypeError):
-                pass
+        if parent.name in ('img', 'source', 'a'):
+            candidates = [parent] if parent.name != 'a' else parent.select('img,source')
+            for candidate in candidates:
+                try:
+                    if small_square(int(candidate.get('width', 0)), int(candidate.get('height', 0))):
+                        return True
+                except (ValueError, TypeError):
+                    pass
         if page and parent.name == 'a' and parent.get('href'):
             target = urlsplit(urljoin(page, parent['href']))
             current = urlsplit(page)
