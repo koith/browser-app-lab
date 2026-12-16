@@ -746,7 +746,7 @@ class DirectTests(unittest.TestCase):
         aid = 'djawa-christmas-special-2021-mimmi'
         media = 'https://djawaphoto.com/wp-content/uploads/2021/12/'
         good = media+'body-01.jpg'
-        old_wrong = media+'wrong-cover-full.jpg'
+        old_wrong = media+'unlabelled-original.jpg'
         related = media+'related-full.jpg'
         square = media+'tile.jpg'
         derivative = media+'tile-320x320.jpg'
