@@ -146,15 +146,30 @@ def verify_saved_routes(context, page, model):
         if(exact.has(JSON.stringify([a.id,p.number,p.sha256,p.width,p.height,p.bytes]))) checked++;
         else if(byWork.has(JSON.stringify([canonicalId(a.id),p.sha256,p.width,p.height,p.bytes]))) {
           checked++;shared++;
-        } else missing.push([a.id,p.number]);
+        } else missing.push([a.id,p.number,p.sha256]);
       }
-      return {checked,byte_identical_routes_in_same_work:shared,
-        missing_count:missing.length,first_missing:missing.slice(0,5)};
+      return {checked,byte_identical_routes_in_same_work:shared,missing};
     }""", current["albums"])
-    assert routes["missing_count"] == 0 and routes["checked"] == expected, (model, routes)
+    # The gallery hides, on purpose, an owner row whose SHA a Pages photo lists
+    # in previous_versions as a verified same-frame optical upgrade
+    # (saved-photo-union.js hideVerifiedSupersededPhotos), e.g. mimmi Rudy #5.
+    stored_response = context.request.get(
+        f"{ROOT}/apps/{model}-gallery/stored-albums.json", timeout=60000,
+        headers={"Cache-Control": "no-cache"})
+    assert stored_response.status == 200, (model, "stored-albums unavailable")
+    upgraded = {old.get("sha256") for a in stored_response.json().get("albums", [])
+                for q in a.get("images", []) if q.get("quality") == "verified_same_frame_optical_upgrade"
+                for old in q.get("previous_versions") or [] if old.get("sha256") != q.get("sha256")}
+    unrouted = routes.pop("missing")
+    replaced = [m for m in unrouted if m[2] in upgraded]
+    missing = [m[:2] for m in unrouted if m[2] not in upgraded]
+    routes.update(replaced_by_verified_upgrade=len(replaced), missing_count=len(missing),
+                  first_missing=missing[:5])
+    assert not missing and routes["checked"] + len(replaced) == expected, (model, routes)
     return {"baseline_commit": TASK_BASELINE, "saved_rows_checked": expected,
             "task_changed_rows_present": changed,
             "byte_identical_routes_in_same_work": routes["byte_identical_routes_in_same_work"],
+            "replaced_by_verified_upgrade": routes["replaced_by_verified_upgrade"],
             "all_saved_rows_routed_in_correct_work": True,
             "this_is_visibility_not_image_decode_coverage": True}
 
