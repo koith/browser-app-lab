@@ -2,16 +2,13 @@
   "schema_version": 1,
   "model": "yui",
   "unresolved_work_ids": [
-    "artgravia-663-yui-public-samples",
-    "artgravia-707-yui-public-samples",
     "cn-chaotuji",
     "cn-huantuji",
     "cn-wantuzhi-everyday",
     "cn-yingyuge",
     "cn-yuntu8",
-    "yui-date-yui-public-samples",
-    "yui-fun-public-samples",
-    "yui-halloween-nun-public-samples",
-    "yui-time-to-eat-strawberries-public-samples"
+    "seethrough80",
+    "yui-night-training-public-samples",
+    "yui-pure-public-samples"
   ]
 }
