@@ -8867,6 +8867,78 @@
           "source_url": "https://showartx.net/wp-content/uploads/2025/12/DJaV127_89.webp",
           "quality": "direct_public_original_bytes_not_publisher_master_verified",
           "numbering_provenance": "archive_append_order_not_publisher_number"
+        },
+        {
+          "number": 34,
+          "url": "stored-albums/djawa-christmas-special-2025-mimmi-the-christmas-witch/26c7b2225cfaa02a0365.webp",
+          "sha256": "26c7b2225cfaa02a03656c5f822c3107dc2c2d95ab37c2a60a78349c5555f1c4",
+          "bytes": 44630,
+          "width": 533,
+          "height": 800,
+          "origin_page": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
+          "source_url": "",
+          "quality": "direct_public_original_bytes_not_publisher_master_verified",
+          "numbering_provenance": "archive_append_order_not_publisher_number"
+        },
+        {
+          "number": 35,
+          "url": "stored-albums/djawa-christmas-special-2025-mimmi-the-christmas-witch/25002d917884fb9d575e.webp",
+          "sha256": "25002d917884fb9d575e6047213c296af597fa1c97ba3da53848c5a1c27d9ca7",
+          "bytes": 40854,
+          "width": 533,
+          "height": 800,
+          "origin_page": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
+          "source_url": "",
+          "quality": "direct_public_original_bytes_not_publisher_master_verified",
+          "numbering_provenance": "archive_append_order_not_publisher_number"
+        },
+        {
+          "number": 36,
+          "url": "stored-albums/djawa-christmas-special-2025-mimmi-the-christmas-witch/a3062b70a36090dc2dc4.webp",
+          "sha256": "a3062b70a36090dc2dc44c3dfc83d56c2ecf509887a7fa18e2521d66a097de8c",
+          "bytes": 40706,
+          "width": 533,
+          "height": 800,
+          "origin_page": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
+          "source_url": "",
+          "quality": "direct_public_original_bytes_not_publisher_master_verified",
+          "numbering_provenance": "archive_append_order_not_publisher_number"
+        },
+        {
+          "number": 37,
+          "url": "stored-albums/djawa-christmas-special-2025-mimmi-the-christmas-witch/27d52662d1b82444f73b.webp",
+          "sha256": "27d52662d1b82444f73b53c802192af20d00d55adc3185175b02099c447bd86a",
+          "bytes": 48788,
+          "width": 533,
+          "height": 800,
+          "origin_page": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
+          "source_url": "",
+          "quality": "direct_public_original_bytes_not_publisher_master_verified",
+          "numbering_provenance": "archive_append_order_not_publisher_number"
+        },
+        {
+          "number": 38,
+          "url": "stored-albums/djawa-christmas-special-2025-mimmi-the-christmas-witch/e658a9b17675207f49d0.webp",
+          "sha256": "e658a9b17675207f49d03b43fb84ed5c40aa430da501e9b082aa8369b1866c94",
+          "bytes": 40630,
+          "width": 533,
+          "height": 800,
+          "origin_page": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
+          "source_url": "",
+          "quality": "direct_public_original_bytes_not_publisher_master_verified",
+          "numbering_provenance": "archive_append_order_not_publisher_number"
+        },
+        {
+          "number": 39,
+          "url": "stored-albums/djawa-christmas-special-2025-mimmi-the-christmas-witch/73799927836e20e5af47.webp",
+          "sha256": "73799927836e20e5af470154f35c691e2c287bc58591f44cdbbac3226432bdd6",
+          "bytes": 52000,
+          "width": 533,
+          "height": 800,
+          "origin_page": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
+          "source_url": "",
+          "quality": "direct_public_original_bytes_not_publisher_master_verified",
+          "numbering_provenance": "archive_append_order_not_publisher_number"
         }
       ],
       "status": "public_previews_only_not_complete"
@@ -39141,5 +39213,5 @@
       ]
     }
   ],
-  "physical_verified_image_count": 3742
+  "physical_verified_image_count": 3748
 }
