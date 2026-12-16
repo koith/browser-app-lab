@@ -31,12 +31,12 @@ jobs:
           install -m 0755 "$client" "$RUNNER_TEMP/bin/rclone"
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       - name: List top-level folder names of each archive account
-        shell: bash
+        shell: bash {0}
         run: |
           set -uo pipefail
           for model in yui mimmi; do
             var="${model^^}_COOKIE"
-            header="$(python3 -c "import os,sys;sys.path.insert(0,'apps/gallery-archive');from restore_known_owner_cache import cookie_header;print(cookie_header(os.environ['$var']))" 2>/dev/null)"
+            header="$(python3 -c "import os,sys;sys.path.insert(0,'apps/mimmi-gallery/cloud/gateway');from cookie_format import cookie_header;print(cookie_header(os.environ['$var']))" 2>/dev/null || true)"
             if [[ -z "$header" ]]; then echo "ROOT_LISTING $model secret_missing_or_invalid"; continue; fi
             export RCLONE_CONFIG_ARCHIVE_TYPE=terabox RCLONE_CONFIG_ARCHIVE_COOKIE="$header"
             if rclone lsf archive: --timeout=35s --retries=1 --low-level-retries=1 > "$RUNNER_TEMP/root.txt" 2>/dev/null; then
