@@ -14,6 +14,7 @@ on:
       - .github/workflows/gallery-owner-zip-ingest.yml
       - apps/gallery-archive/extract_owner_zip.py
       - apps/gallery-archive/test_extract_owner_zip.py
+      - apps/gallery-archive/ranged_remote_download.py
 permissions:
   contents: read
 env:
@@ -91,14 +92,9 @@ jobs:
       - run: python3 -m pip install --break-system-packages -q Pillow pillow-heif
       - *install
       - *cred
-      - name: Download zip (slow on free accounts)
-        env: {ZPATH: '${{ matrix.zip.path }}'}
-        run: |
-          set -euo pipefail
-          start=$(date +%s)
-          rclone copyto "archive:YuiArchive/originals/$ZPATH" "$RUNNER_TEMP/in.zip" --timeout 600s --retries 5 --low-level-retries 20 \
-            --multi-thread-streams 8 --multi-thread-cutoff 64M 2>/dev/null
-          echo "ZIP_DOWNLOADED bytes=$(stat -c %s "$RUNNER_TEMP/in.zip") seconds=$(( $(date +%s)-start ))"
+      - name: Download zip with parallel byte ranges (free accounts throttle each connection)
+        env: {ZPATH: '${{ matrix.zip.path }}', ZSIZE: '${{ matrix.zip.size }}'}
+        run: python3 apps/gallery-archive/ranged_remote_download.py "archive:YuiArchive/originals/$ZPATH" "$RUNNER_TEMP/in.zip" --size "$ZSIZE"
       - name: Extract images
         run: python3 apps/gallery-archive/extract_owner_zip.py "$RUNNER_TEMP/in.zip" "$RUNNER_TEMP/out" --prefix "z${{ matrix.zip.tag }}"
       - name: Upload extracted images next to the zip, then mark done
