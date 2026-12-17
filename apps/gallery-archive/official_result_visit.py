@@ -16,6 +16,7 @@ def visit_results(model, urls, session, budget=30):
     if model not in ("yui","mimmi") or type(budget) is not int or not 1 <= budget <= 30:
         raise ValueError("INVALID_VISIT_BUDGET_OR_MODEL")
     seen, photos, statuses = set(), set(), Counter()
+    confirmed_urls = []
     visited = verified = rejected = 0
     for url in urls:
         if not _publisher_page(url):
@@ -51,6 +52,7 @@ def visit_results(model, urls, session, budget=30):
                 statuses[status] += 1
                 if status == "ok":
                     verified += 1
+                    confirmed_urls.append(url)
                     photos.update(found)
                 elif status == "access_boundary":
                     break
@@ -58,7 +60,7 @@ def visit_results(model, urls, session, budget=30):
             statuses["network_error"] += 1
     return {"visited_pages":visited,"work_pages_confirmed":verified,
             "photo_url_candidates":len(photos),"rejected_nonofficial":rejected,
-            "statuses":dict(statuses),"new_sha":0,"gallery_displayed":0}
+            "statuses":dict(statuses),"confirmed_urls":confirmed_urls,"new_sha":0,"gallery_displayed":0}
 
 
 def test_s19_visit_permitted_results():
