@@ -71,3 +71,9 @@
 - 실제 문제: 기존 기록 수만으로는 원본이나 완성을 증명할 수 없음. 실제 공식 3판본 점검: 숨김 제외 기록 144, 체크아웃에서 디코딩·SHA 확인 116, 완성 0.
 - 처리: 독립 엄격 판정기를 승인 경로에 적용. 숨김/변조/증빙 불일치 시 실패. 체크아웃에 없는 원격 원본은 미검증이지 유실 단정 아님.
 - 테스트: `test_s28_completion_requires_every_evidence` 로컬 모든 증빙 충족 1, 누락·잘못된 증빙 8 거부; run [50017453156](https://github.com/koith/browser-app-lab/actions/runs/50017453156), PR #1505 병합. 실제 작품 페이지 1 일치, 신규 SHA·표시 0.
+
+## S29 — 배포 갤러리 모바일 표시 (2026-12-17)
+- 기능: 실제 iPhone형 터치로 앨범·사진을 열어 디코딩 픽셀 및 원본 SHA 확인. 로컬 HTTP fixture와 운영 Pages의 기존 공식 샘플을 분리 검증.
+- 실제 문제: 배포 성공/썸네일 노출만으로 원본 표시나 신규 반영을 증명할 수 없음. 이번 실측에서 두 브라우저 모두 기존 공식 SHA를 열고 읽는 데 성공.
+- 처리: 기존 native touch·exact_bytes QA 재사용. 숨김 SHA 제외, 운영 프론트 파일 3개 일치 및 배포 표식 HTTP 200. 신규 업로드 및 배포의 신규 사진 표시는 미검증.
+- 테스트: `test_s29_native_local_display` Chromium/WebKit 각각 썸네일·전체 이미지·SHA 1/1; 실제 기존 표시·SHA 각 1/1, 신규 SHA·표시 0. run [50018321370](https://github.com/koith/browser-app-lab/actions/runs/50018321370), PR #1506 병합.
