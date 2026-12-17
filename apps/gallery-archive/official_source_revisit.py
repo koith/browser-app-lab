@@ -90,7 +90,7 @@ def revisit(records, known_hosts, session, blocked_hosts=(), budget=4):
                 if len(buf)>2_000_000:
                     results["html_limit"]+=1
                     continue
-                soup=BeautifulSoup(buf,"html.parser")
+                soup=BeautifulSoup(bytes(buf),"html.parser")
                 if BOUNDARY.search(soup.get_text(" ",strip=True)):
                     results["access_boundary"]+=1
                     continue
