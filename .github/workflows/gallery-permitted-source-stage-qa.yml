@@ -9,6 +9,7 @@ on:
       - 'apps/gallery-archive/official_resume.py'
       - 'apps/gallery-archive/official_work_compare.py'
       - 'apps/gallery-archive/official_missing_samples.py'
+      - 'apps/gallery-archive/official_quality_probe.py'
       - '.github/workflows/gallery-permitted-source-stage-qa.yml'
 permissions:
   contents: read
@@ -28,6 +29,9 @@ jobs:
             apps/gallery-archive/official_resume.py
             apps/gallery-archive/official_work_compare.py
             apps/gallery-archive/official_missing_samples.py
+            apps/gallery-archive/official_quality_probe.py
+            apps/yui-gallery/merge_higher_resolution.py
+            apps/yui-gallery/photo_quality_policy.py
             apps/gallery-archive/collector_v2_strategy.py
             apps/gallery-archive/source_alias_search.py
             apps/gallery-archive/source_name_ledger.py
@@ -50,7 +54,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install requests beautifulsoup4
+      - run: python -m pip install requests beautifulsoup4 pillow
       - name: S18 local regression only
         run: python apps/gallery-archive/official_reverse_queue.py
       - name: S19 local regression only
@@ -63,5 +67,7 @@ jobs:
         run: python apps/gallery-archive/official_resume.py
       - name: S23 local regression only
         run: python apps/gallery-archive/official_work_compare.py
-      - name: S24 local missing-sample test and official source audit
-        run: python apps/gallery-archive/official_missing_samples.py --live
+      - name: S24 local regression only
+        run: python apps/gallery-archive/official_missing_samples.py
+      - name: S25 decoded quality test and one known official sample verification
+        run: python apps/gallery-archive/official_quality_probe.py --live
