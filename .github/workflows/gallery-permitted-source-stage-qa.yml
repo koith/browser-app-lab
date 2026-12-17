@@ -5,6 +5,7 @@ on:
       - 'apps/gallery-archive/official_reverse_queue.py'
       - 'apps/gallery-archive/official_result_visit.py'
       - 'apps/gallery-archive/official_source_revisit.py'
+      - 'apps/gallery-archive/official_lead_ledger.py'
       - '.github/workflows/gallery-permitted-source-stage-qa.yml'
 permissions:
   contents: read
@@ -20,6 +21,8 @@ jobs:
             apps/gallery-archive/official_reverse_queue.py
             apps/gallery-archive/official_result_visit.py
             apps/gallery-archive/official_source_revisit.py
+            apps/gallery-archive/official_lead_ledger.py
+            docs/gallery-archive/official-source-leads.json
             apps/yui-gallery/publisher-catalogue.json
             apps/gallery-archive/official_dynamic_discovery.py
             apps/gallery-archive/official_sample_recovery.py
@@ -41,5 +44,13 @@ jobs:
         run: python apps/gallery-archive/official_reverse_queue.py
       - name: S19 local regression only
         run: python apps/gallery-archive/official_result_visit.py
-      - name: S20 local HTTP test and one bounded registered-source run
-        run: python apps/gallery-archive/official_source_revisit.py --live
+      - name: S20 local regression only
+        run: python apps/gallery-archive/official_source_revisit.py
+      - name: S21 local HTTP persistence test and one official-source run
+        run: python apps/gallery-archive/official_lead_ledger.py --live
+      - uses: actions/upload-artifact@v4
+        with:
+          name: official-source-leads-s21
+          path: /tmp/gallery-official-leads.json
+          if-no-files-found: error
+          retention-days: 30
