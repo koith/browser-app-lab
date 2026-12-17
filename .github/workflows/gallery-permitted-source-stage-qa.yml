@@ -11,6 +11,7 @@ on:
       - 'apps/gallery-archive/official_missing_samples.py'
       - 'apps/gallery-archive/official_quality_probe.py'
       - 'apps/gallery-archive/official_watermark_probe.py'
+      - 'apps/gallery-archive/official_storage_link_probe.py'
       - '.github/workflows/gallery-permitted-source-stage-qa.yml'
 permissions:
   contents: read
@@ -32,6 +33,14 @@ jobs:
             apps/gallery-archive/official_missing_samples.py
             apps/gallery-archive/official_quality_probe.py
             apps/gallery-archive/official_watermark_probe.py
+            apps/gallery-archive/official_storage_link_probe.py
+            apps/gallery-archive/test_upload_verified_individual.py
+            apps/gallery-archive/upload_verified_individual.py
+            apps/gallery-archive/defer_verified_batch.py
+            apps/gallery-archive/merge_incremental.py
+            apps/gallery-archive/safe_rclone.py
+            apps/gallery-archive/verify_terabox.py
+            apps/gallery-archive/publish_owner_index.py
             apps/yui-gallery/merge_higher_resolution.py
             apps/yui-gallery/photo_quality_policy.py
             apps/gallery-archive/collector_v2_strategy.py
@@ -73,5 +82,7 @@ jobs:
         run: python apps/gallery-archive/official_missing_samples.py
       - name: S25 local regression only
         run: python apps/gallery-archive/official_quality_probe.py
-      - name: S26 verified watermark fixture and one official sample evidence check
-        run: python apps/gallery-archive/official_watermark_probe.py --live
+      - name: S26 local regression only
+        run: python apps/gallery-archive/official_watermark_probe.py
+      - name: S27 local HTTP storage and public gallery index check
+        run: python apps/gallery-archive/official_storage_link_probe.py --live
