@@ -164,12 +164,17 @@ def esa_candidates(html):
     """Count actual image links, not multiple srcset widths or video links."""
     soup = BeautifulSoup(html, "html.parser")
     out = set()
-    for a in soup.select("a[href]"):
-        p = urlsplit(urljoin(ESA_CONTROL, a["href"]))
-        if (p.scheme == "https" and p.hostname == "media.esa.int"
-                and (a.select_one("img") or re.search(r"\.(?:jpe?g|png|webp)$", p.path, re.I))
-                and not re.search(r"\.(?:mp4|webm|mov)$", p.path, re.I)):
-            out.add(p.path)
+    for img in soup.select("img"):
+        # The image collection renders its title as alt text; video posters
+        # and generic decoration do not count.
+        alt = img.get("alt", "").strip()
+        if not alt or alt.casefold() in {"image", "alternative text", "logo"}:
+            continue
+        for attr in ("src", "data-src", "data-original"):
+            p = urlsplit(urljoin(ESA_CONTROL, img.get(attr, "")))
+            if p.scheme == "https" and p.hostname == "media.esa.int":
+                out.add(alt)
+                break
     return out
 
 
@@ -259,6 +264,9 @@ def public_feed_probe(context, source, url, extract, allowed_hosts, rounds=4):
         initial = extract(page.content())
         row["initial_render"] = len(initial)
         seen = set(initial)
+        if source == "esa-control":
+            doc = BeautifulSoup(page.content(), "html.parser")
+            row["diagnostic"] = {"title": (doc.title.get_text(strip=True)[:100] if doc.title else ""), "img_count": len(doc.select("img")), "media_img_count": sum("media.esa.int" in str(img) for img in doc.select("img")), "load_more_elements": page.get_by_text(FEED_MORE, exact=True).count(), "image_alt_count": sum(bool(img.get("alt", "").strip()) for img in doc.select("img"))}
         for _ in range(rounds):
             if access_boundary():
                 row["status"] = "access_boundary"
@@ -271,7 +279,7 @@ def public_feed_probe(context, source, url, extract, allowed_hosts, rounds=4):
                 break
             if source == "esa-control":
                 # Explicit visible load-more UI; no navigation to other pages.
-                controls = page.locator("button, a, [role=button]").filter(has_text=FEED_MORE)
+                controls = page.get_by_text(FEED_MORE, exact=True)
                 visible = [controls.nth(i) for i in range(controls.count()) if controls.nth(i).is_visible()]
                 if len(visible) == 1 and visible[0].is_enabled():
                     visible[0].click(timeout=4000)
@@ -298,7 +306,8 @@ def run():
                   for r in registry[model] if r["kind"] in ("twitter", "instagram")}
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=True)
-        for source, (model, account, url) in SOCIAL.items():
+        # Prior run 50008191876 returned HTTP 403/429. Do not repeat blocked requests.
+        for source, (model, account, url) in ():
             assert (model, url) in registered
             context = browser.new_context(accept_downloads=False, service_workers="block")
             if source.endswith("-x"):
