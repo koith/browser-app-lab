@@ -29,3 +29,9 @@
 - 실제 문제: 앞선 역검색 결과에 공식 후보가 없었고 URL 후보 수는 저장 사진 수와 다름. 반복 조회 시 동일 URL 중복 위험.
 - 처리: 검증된 작업 URL만 누적하고 동일 키는 건너뜀. 실제 공식 작품 한 페이지에서 단서 1개 저장(`official-source-leads.json`); 사진 후보 217개는 메타데이터, 신규 SHA 아님.
 - 테스트: `test_s21_accumulate_idempotent_leads` 최초 +1, 후속 +1, 반복 +0, 재로드 2; run [50014746384](https://github.com/koith/browser-app-lab/actions/runs/50014746384), PR #1498 병합. 실제 방문 1, 단서 1, 신규 SHA·표시 0.
+
+## S22 — 진행 재개 (2026-12-17)
+- 기능: 공식 역검색 큐의 시도 SHA와 차단 상태를 원자적 체크포인트로 저장하고 다음 실행에서 처리한 SHA를 건너뜀.
+- 실제 문제: 앞선 진단은 실행마다 초기 큐로 돌아왔고 접근 실패를 다음 실행에서 재시도할 위험이 있었음.
+- 처리: 모델별 시도 집합 재로드, 401/403/429/captcha 후 엔진 차단 상태 유지. 실제 체크포인트 `official-reverse-checkpoint.json`에 밈미 1개 시도, 잔여 292; 심유이 적격 0. 검색 응답은 성과가 아님.
+- 테스트: `test_s22_resume_and_stop_on_block` 최초 2, 재개 1, 차단 뒤 0, 중복 0, 미시도 1; run [50015112640](https://github.com/koith/browser-app-lab/actions/runs/50015112640), PR #1499 병합. 실제 후보/신규 SHA/표시 0.
