@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "purpose": "Private-archive folders under originals/ that are not catalog album IDs. aliases: folder -> existing album. new_albums: folder -> title of a work stored whole but never catalogued. Used only by adopt_unindexed_owner_originals.py.",
+  "aliases": {},
+  "new_albums": {
+    "upload-cheer": "심유이 소장 사진 — 치어리더 시절",
+    "upload-gravure": "심유이 소장 사진 — 그라비아",
+    "upload-misc": "심유이 소장 사진 — 기타"
+  }
+}

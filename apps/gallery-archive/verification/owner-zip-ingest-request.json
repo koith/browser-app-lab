@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "purpose": "Change requested_at to unpack owner-uploaded zips under YuiArchive/originals/upload-*/ (each zip once).",
+  "requested_at": "2026-12-17T03:30:00Z"
+}
