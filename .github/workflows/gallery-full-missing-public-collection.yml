@@ -7,8 +7,7 @@ on:
         required: false
         default: '0'
         type: string
-  schedule:
-    - cron: '27 0,8,16 * * *'
+  # Paused 2026-12-17: mixed-source acquisition is not authorized.
   # Collector code maintenance does not implicitly start another archive writer.
   pull_request:
     paths:
@@ -92,7 +91,8 @@ jobs:
           python apps/gallery-archive/run_full_public_acquisition.py --model yui --stage "$RUNNER_TEMP/empty" --plan-only
   collect:
     needs: offline
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # Hold the mixed-source collection route, including manual dispatch.
+    if: ${{ false }}
     runs-on: ubuntu-24.04
     timeout-minutes: 100
     strategy:
