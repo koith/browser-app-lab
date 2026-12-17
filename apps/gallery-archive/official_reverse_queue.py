@@ -85,10 +85,10 @@ def test_s18_exhaustive_official_reverse():
     origin = base + "/portfolio/fixture/"
     photos = [{"sha256":f"{i:064x}", "bytes":2048, "hosting":"official_publisher",
                "url":base + f"/wp-content/uploads/2026/11/fixture-{i}.jpg"} for i in range(14)]
-    owner = {"model":"mimmi","albums":[{"id":"fixture","images":photos}]}
+    mirror_only = {**photos[1], "sha256":f"{100:064x}", "url":"https://mirror.example.com/photo.jpg"}
+    owner = {"model":"mimmi","albums":[{"id":"fixture","images":photos+[mirror_only]}]}
     official = {"model":{"id":"mimmi"},"albums":[{"id":"fixture","model":"mimmi",
-                  "publisher":"DJAWA","source":origin,"samples":photos+[photos[0],{
-                  **photos[1],"url":"https://mirror.invalid/photo.jpg"}]}]}
+                  "publisher":"DJAWA","source":origin,"samples":photos+[photos[0],mirror_only]}]}
     excluded = {"model":"mimmi","excluded_image_sha256":[photos[13]["sha256"]]}
     queue = official_queue("mimmi",owner,official,{},excluded)
     assert len(queue) == 13
@@ -97,7 +97,7 @@ def test_s18_exhaustive_official_reverse():
         def do_GET(self):
             received.append(parse_qs(urlsplit(self.path).query)["url"][0])
             body = (f'<a href="{origin}">Official fixture</a>'
-                    '<a href="https://mirror.invalid/paid">Mirror</a>').encode()
+                    '<a href="https://mirror.example.com/paid">Mirror</a>').encode()
             self.send_response(200)
             self.send_header("Content-Type","text/html")
             self.send_header("Content-Length",str(len(body)))
