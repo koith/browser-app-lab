@@ -14,7 +14,7 @@ permissions:
 jobs:
   list-root:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 15
     env:
       YUI_COOKIE: ${{ secrets.YUI_TERABOX_COOKIE }}
       MIMMI_COOKIE: ${{ secrets.MIMMI_TERABOX_NDUS }}
@@ -34,15 +34,18 @@ jobs:
       - name: Masked account identity of each archive secret
         shell: bash {0}
         run: python3 apps/gallery-archive/terabox_whoami.py 2>/dev/null
-      - name: Measure download speed (read-only)
+      - name: Measure download speed, single stream, small (read-only)
         shell: bash {0}
         run: |
           header="$(python3 -c "import os,sys;sys.path.insert(0,'apps/mimmi-gallery/cloud/gateway');from cookie_format import cookie_header;print(cookie_header(os.environ['YUI_COOKIE']))" 2>/dev/null)"
           export RCLONE_CONFIG_ARCHIVE_TYPE=terabox RCLONE_CONFIG_ARCHIVE_COOKIE="$header"
           f="archive:YuiArchive/originals/upload-cheer/ㅇ.zip"
-          s=$(date +%s.%N); rclone cat "$f" --offset 0 --count 16777216 2>/dev/null | wc -c > $RUNNER_TEMP/a; e=$(date +%s.%N)
-          echo "SPEED single16MB bytes=$(cat $RUNNER_TEMP/a) sec=$(python3 -c "print(round($e-$s,1))")"
-          s=$(date +%s.%N)
-          for k in 0 1 2 3; do (rclone cat "$f" --offset $((100000000+k*16777216)) --count 16777216 2>/dev/null | wc -c > $RUNNER_TEMP/p$k) & done; wait; e=$(date +%s.%N)
-          echo "SPEED parallel4x16MB bytes=$(cat $RUNNER_TEMP/p* | paste -sd+ | bc) sec=$(python3 -c "print(round($e-$s,1))")"
-          s=$(date +%s.%N); rclone cat "$f" --offset 300000000 --count 16777216 --multi-thread-streams 0 -vv 2>&1 >/dev/null | grep -iE "dlink|url|range|http" | sed -E 's/(https?:\/\/[^/ ]+)[^ ]*/\1/g' | head -5; e=$(date +%s.%N); echo "SPEED probe sec=$(python3 -c "print(round($e-$s,1))")"
+          for n in 1 2; do
+            s=$(date +%s.%N); timeout 150 rclone cat "$f" --count 4194304 2>/dev/null | wc -c > $RUNNER_TEMP/a; e=$(date +%s.%N)
+            echo "SPEED try$n 4MB bytes=$(cat $RUNNER_TEMP/a) sec=$(python3 -c "print(round($e-$s,1))")"
+          done
+          g=$(rclone lsf archive:YuiArchive/originals/v04 --files-only --timeout 60s 2>/dev/null | head -1)
+          [ -z "$g" ] && g=$(rclone lsf archive:YuiArchive/originals --dirs-only --timeout 60s 2>/dev/null | head -1)
+          s=$(date +%s.%N); timeout 150 rclone lsf archive:YuiArchive/originals/upload-cheer --timeout 60s 2>/dev/null | wc -l > $RUNNER_TEMP/b; e=$(date +%s.%N)
+          echo "SPEED list files=$(cat $RUNNER_TEMP/b) sec=$(python3 -c "print(round($e-$s,1))")"
+          timeout 120 rclone cat "$f" --count 1048576 -vv 2>&1 >/dev/null | grep -iE "error|limit|denied|403|429|errno|status|slow|retry" | sed -E 's/(https?:\/\/[^/ ]+)[^ ]*/\1/g; s/(ndus|cookie|token|sign|jstoken)[^ ]*/\1=***/Ig' | head -10 | sed 's/^/SPEED vv: /'
