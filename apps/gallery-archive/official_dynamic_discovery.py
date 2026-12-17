@@ -214,29 +214,36 @@ def instagram_candidates(html, account):
     return out
 
 
-def public_feed_probe(context, source, url, extract, allowed_hosts, rounds=4):
+def public_feed_probe(context, source, url, extract, allowed_hosts, rounds=4, *, _loopback_fixture=False):
     """Compare actual navigation response HTML to rendered/scroll DOM.
 
     Only a declared source, GET/HEAD and declared first-party asset hosts.
     No login, cookie reuse, media download, API calls or guessed pagination.
     """
+    start = urlsplit(url)
+    if _loopback_fixture:
+        if start.scheme != "http" or start.hostname != "127.0.0.1" or start.port is None:
+            raise ValueError("fixture must be a dedicated loopback HTTP server")
+    elif start.scheme != "https" or start.hostname not in allowed_hosts:
+        raise ValueError("not an approved HTTPS source")
+    blocked, failed = set(), set()
     page = context.new_page()
     row = {"source": source, "visited_pages": 1, "http": None, "status": "unknown",
            "static": 0, "initial_render": 0, "after_dynamic": 0,
            "added_after_interaction": 0, "scrolls": 0, "more_clicks": 0,
            "new_sha": 0, "gallery_displayed": 0,
-           "functional_control_only": source == "esa-control"}
+           "functional_control_only": _loopback_fixture or source == "esa-control"}
     try:
-        start = urlsplit(url)
-        blocked = set()
-        failed = set()
         page.on("response", lambda res: failed.add((res.status, urlsplit(res.url).hostname, urlsplit(res.url).path[:160])) if res.status >= 400 and res.request.resource_type in ("xhr", "fetch", "script") else None)
         def guard(route):
             req = route.request
             p = urlsplit(req.url)
             exact = (p.hostname == start.hostname and p.path.rstrip("/") == start.path.rstrip("/"))
-            if (p.scheme != "https" or p.hostname not in allowed_hosts or p.username or p.password
-                    or p.port not in (None, 443) or req.method not in ("GET", "HEAD")
+            allowed_origin = ((p.scheme, p.hostname, p.port) == (start.scheme, start.hostname, start.port)
+                              if _loopback_fixture else
+                              p.scheme == "https" and p.hostname in allowed_hosts and p.port in (None, 443))
+            if (not allowed_origin or p.username or p.password
+                    or req.method not in ("GET", "HEAD")
                     or req.resource_type in ("image", "media", "font")
                     or (req.is_navigation_request() and not exact)):
                 if req.resource_type in ("xhr", "fetch", "script"):
@@ -282,17 +289,19 @@ def public_feed_probe(context, source, url, extract, allowed_hosts, rounds=4):
             if access_boundary():
                 row["status"] = "access_boundary"
                 break
-            if source == "esa-control":
-                # Explicit visible load-more UI; no navigation to other pages.
-                controls = page.get_by_text(FEED_MORE, exact=True)
-                visible = [controls.nth(i) for i in range(controls.count()) if controls.nth(i).is_visible()]
-                if len(visible) == 1 and visible[0].is_enabled():
-                    visible[0].click(timeout=4000)
-                    row["more_clicks"] += 1
-            page.wait_for_timeout(3000)
             seen.update(extract(page.content()))
-            if len(seen) > len(initial):
+            # Semantic button, within content, not a submit/payment/link control.
+            controls = page.locator("main, article, .portfolio-content, .entry-content").get_by_role("button", name=FEED_MORE)
+            visible = [controls.nth(i) for i in range(controls.count()) if controls.nth(i).is_visible()]
+            if len(visible) == 1 and visible[0].is_enabled() and visible[0].evaluate(
+                    "(el) => !el.closest('form') && !el.closest('a')"):
+                visible[0].click(timeout=4000)
+                row["more_clicks"] += 1
+            page.wait_for_timeout(1000 if _loopback_fixture else 3000)
+            if access_boundary():
+                row["status"] = "access_boundary"
                 break
+            seen.update(extract(page.content()))
         row["after_dynamic"] = len(seen)
         row["added_after_interaction"] = len(seen - initial)
         if row["status"] != "access_boundary":
@@ -306,32 +315,114 @@ def public_feed_probe(context, source, url, extract, allowed_hosts, rounds=4):
     return row
 
 
+def test_s17_local_dynamic(browser):
+    """Actual HTTP + Chromium DOM, not static HTML simulation or mocked browser."""
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    from threading import Thread
+
+    script = """
+let batch = 0, busy = false;
+async function load() {
+  if (busy || batch >= (mode === 'more' ? 1 : 2)) return;
+  busy = true;
+  const response = await fetch('/batch/' + (batch + 1));
+  if (!response.ok) throw Error('fixture fetch failed');
+  const ids = await response.json();
+  for (const id of ids) {
+    const img = document.createElement('img');
+    img.src = '/wp-content/uploads/2026/11/fixture-' + id + '.jpg';
+    img.alt = 'Fixture ' + id;
+    document.querySelector('#photos').append(img);
+  }
+  batch++;
+  busy = false;
+  if (mode === 'more') document.querySelector('button').disabled = true;
+}
+if (mode === 'more') document.querySelector('button').addEventListener('click', load);
+else window.addEventListener('scroll', () => {
+  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) load();
+});
+"""
+    requests = []
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            requests.append(self.path)
+            if self.path in ("/more", "/scroll"):
+                mode = self.path[1:]
+                button = '<button type="button">Load more</button>' if mode == "more" else ""
+                body = ('<!doctype html><title>Yui</title><style>img{display:block;width:200px;height:680px}</style>'
+                        '<main><h1>Yui</h1><div id="photos">'
+                        '<img src="/wp-content/uploads/2026/11/fixture-1.jpg">'
+                        '<img src="/wp-content/uploads/2026/11/fixture-2.jpg">'
+                        '</div>' + button + '</main><script>const mode=' + json.dumps(mode) + ';' + script + '</script>')
+                content_type = "text/html"
+            elif self.path in ("/batch/1", "/batch/2"):
+                n = int(self.path[-1])
+                body = json.dumps(list(range(3 + (n-1)*5, 8 + (n-1)*5)))
+                content_type = "application/json"
+            else:
+                self.send_error(404)
+                return
+            data = body.encode()
+            self.send_response(200)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+        def log_message(self, *_):
+            pass
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    worker = Thread(target=server.serve_forever, daemon=True)
+    worker.start()
+    try:
+        for mode, expected, expected_batches in (("more", 7, 1), ("scroll", 12, 2)):
+            requests.clear()
+            context = browser.new_context(accept_downloads=False, service_workers="block", viewport={"width":800,"height":600})
+            try:
+                row = public_feed_probe(
+                    context, "fixture-" + mode,
+                    f"http://127.0.0.1:{server.server_port}/{mode}",
+                    lambda html: scoped_html(html, YUI_WORK, "yui")[1],
+                    {"127.0.0.1"}, rounds=2, _loopback_fixture=True)
+            finally:
+                context.close()
+            row["test"] = "test_s17_" + ("load_more" if mode == "more" else "infinite_scroll")
+            row["metadata_fetches"] = sum(p.startswith("/batch/") for p in requests)
+            print("S17_FIXTURE " + json.dumps(row), flush=True)
+            assert row["status"] == "dynamic_gain", row
+            assert (row["static"], row["initial_render"], row["after_dynamic"]) == (2, 2, expected), row
+            assert row["metadata_fetches"] == expected_batches, row
+            assert row["more_clicks"] == (1 if mode == "more" else 0), row
+            assert not any(p.endswith(".jpg") for p in requests), requests
+    finally:
+        server.shutdown()
+        worker.join()
+        server.server_close()
+
+
 def run():
     from playwright.sync_api import sync_playwright
-    registry = json.loads((ROOT/"apps/gallery-archive/public_social_bulk_sources.json").read_text())
-    registered = {(model, r["url"]) for model in ("mimmi", "yui")
-                  for r in registry[model] if r["kind"] in ("twitter", "instagram")}
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=True)
-        # Prior run 50008191876 returned HTTP 403/429. Do not repeat blocked requests.
-        for source, (model, account, url) in ():
-            assert (model, url) in registered
-            context = browser.new_context(accept_downloads=False, service_workers="block")
-            if source.endswith("-x"):
-                extract = lambda html: x_candidates(html, account)
-                hosts = {"x.com", "abs.twimg.com", "api.x.com", "pbs.twimg.com"}
-            else:
-                extract = lambda html: instagram_candidates(html, account)
-                hosts = {"www.instagram.com", "static.cdninstagram.com"}
-            row = public_feed_probe(context, source, url, extract, hosts)
-            print("S17_DYNAMIC_COMPARISON " + json.dumps(row), flush=True)
-            context.close()
-        context = browser.new_context(accept_downloads=False, service_workers="block")
-        row = public_feed_probe(context, "esa-control", ESA_CONTROL, esa_candidates,
-                                {"www.esa.int", "esa.int", "media.esa.int"})
-        print("S17_DYNAMIC_COMPARISON " + json.dumps(row), flush=True)
-        context.close()
-        browser.close()
+        try:
+            test_s17_local_dynamic(browser)
+            # Known access failures: 50008191876; do not retry or use mirrors.
+            for source, http in (("yui-x", 403), ("mimmi-x", 403), ("mimmi-instagram", 429)):
+                print("S17_ACCESS " + json.dumps({"source":source, "http":http,
+                      "status":"access_unavailable", "prior_run":50008191876, "visited_pages":0}), flush=True)
+            # One live run on the approved official publisher only. Metadata
+            # is not stored-photo proof; no archive writes in this diagnostic.
+            for model, url in (("yui", YUI_WORK), ("mimmi", MIMMI_CATALOGUE)):
+                context = browser.new_context(accept_downloads=False, service_workers="block")
+                try:
+                    row = public_feed_probe(context, model + "-official", url,
+                               lambda html: scoped_html(html, url, model)[1],
+                               HOSTS, rounds=2)
+                    print("S17_DYNAMIC_COMPARISON " + json.dumps(row), flush=True)
+                finally:
+                    context.close()
+        finally:
+            browser.close()
 
 
 if __name__ == "__main__":
