@@ -82,6 +82,8 @@ def live():
                 if im.format not in {"JPEG","PNG","WEBP"}:return result
                 im.load();result["decoded_images"]=1
                 result["exact_recorded_variant"]=int(matching_recorded_variant(raw,{"width":im.width,"height":im.height},variants))
+                if result["exact_recorded_variant"]:
+                    result["sample_sha256"]=hashlib.sha256(raw).hexdigest()
     except (requests.RequestException,OSError,ValueError):
         result["status"]="unverified"
     return result
