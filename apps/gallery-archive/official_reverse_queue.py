@@ -17,7 +17,9 @@ SHA = re.compile(r"^[0-9a-f]{64}$")
 
 
 def official_queue(model, owner, official, public, excluded):
-    if owner.get("model") != model or excluded.get("model") != model:
+    # Yui exclusion manifest uses its historic full label, not the short ID.
+    exclusion_models = {"mimmi":{"mimmi"}, "yui":{"yui", "심유이 / 심혜성 / Yui (Korean SWEETBOX / MilkyBomb / Yo-U model)"}}
+    if owner.get("model") != model or excluded.get("model") not in exclusion_models[model]:
         raise ValueError("WRONG_MODEL_INVENTORY")
     hidden_sha = set(excluded.get("excluded_image_sha256", []))
     hidden_albums = set(excluded.get("excluded_album_ids", []))
@@ -92,6 +94,7 @@ def test_s18_exhaustive_official_reverse():
     excluded = {"model":"mimmi","excluded_image_sha256":[photos[13]["sha256"]]}
     queue = official_queue("mimmi",owner,official,{},excluded)
     assert len(queue) == 13
+    assert official_queue("yui", {"model":"yui","albums":[]}, {}, {}, {"model":"심유이 / 심혜성 / Yui (Korean SWEETBOX / MilkyBomb / Yo-U model)"}) == []
     received = []
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
