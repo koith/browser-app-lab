@@ -12,6 +12,7 @@ on:
       - 'apps/gallery-archive/official_quality_probe.py'
       - 'apps/gallery-archive/official_watermark_probe.py'
       - 'apps/gallery-archive/official_storage_link_probe.py'
+      - 'apps/gallery-archive/official_completion_probe.py'
       - '.github/workflows/gallery-permitted-source-stage-qa.yml'
 permissions:
   contents: read
@@ -34,6 +35,11 @@ jobs:
             apps/gallery-archive/official_quality_probe.py
             apps/gallery-archive/official_watermark_probe.py
             apps/gallery-archive/official_storage_link_probe.py
+            apps/gallery-archive/official_completion_probe.py
+            apps/gallery-archive/publisher-targets.json
+            apps/mimmi-gallery/stored-albums/djawa-pop-kitty-party/
+            apps/mimmi-gallery/stored-albums/djawa-nikke-yuni/
+            apps/mimmi-gallery/stored-albums/djawa-janus-scary-lantern-night/
             apps/gallery-archive/test_upload_verified_individual.py
             apps/gallery-archive/upload_verified_individual.py
             apps/gallery-archive/defer_verified_batch.py
@@ -84,5 +90,7 @@ jobs:
         run: python apps/gallery-archive/official_quality_probe.py
       - name: S26 local regression only
         run: python apps/gallery-archive/official_watermark_probe.py
-      - name: S27 local HTTP storage and public gallery index check
-        run: python apps/gallery-archive/official_storage_link_probe.py --live
+      - name: S27 local regression only
+        run: python apps/gallery-archive/official_storage_link_probe.py
+      - name: S28 exact completion test and registered official edition audit
+        run: python apps/gallery-archive/official_completion_probe.py --live
