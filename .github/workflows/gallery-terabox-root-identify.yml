@@ -41,7 +41,7 @@ jobs:
           export RCLONE_CONFIG_ARCHIVE_TYPE=terabox RCLONE_CONFIG_ARCHIVE_COOKIE="$header"
           f="archive:YuiArchive/originals/upload-cheer/ㅇ.zip"
           for n in 1 2; do
-            s=$(date +%s.%N); timeout 150 rclone cat "$f" --count 4194304 2>/dev/null | wc -c > $RUNNER_TEMP/a; e=$(date +%s.%N)
+            s=$(date +%s.%N); timeout 150 rclone cat "$f" --offset 800000000 --count 4194304 2>/dev/null | wc -c > $RUNNER_TEMP/a; e=$(date +%s.%N)
             echo "SPEED try$n 4MB bytes=$(cat $RUNNER_TEMP/a) sec=$(python3 -c "print(round($e-$s,1))")"
           done
           g=$(rclone lsf archive:YuiArchive/originals/v04 --files-only --timeout 60s 2>/dev/null | head -1)
