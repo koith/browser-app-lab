@@ -6,7 +6,7 @@ import tempfile
 from urllib.parse import urlsplit
 
 from source_alias_search import IDENTITIES
-from source_frontier import read_state, run_frontier, query_jobs, clean_url, outcome, eligible, merge_peer_hosts, observed_search_forms, register_search_forms, native_jobs
+from source_frontier import read_state, run_frontier, query_jobs, clean_url, outcome, eligible, merge_peer_hosts, observed_search_forms, register_search_forms, native_jobs, observed_links, enqueue
 from verified_source_bridge import eligible_source_pages
 
 MODEL = "mimmi"
@@ -81,6 +81,33 @@ def test_native_catalogue_search():
     print("NATIVE_CATALOGUE_GET_SEARCH_RESUME_PASS")
 
 
+def test_catalogue_pagination_promotion():
+    html = (
+        '<head><link rel="next" href="?page=2">'
+        '<link rel="canonical" href="/other">'
+        '<link rel="next" href="https://outside.example.org/next">'
+        '<link rel="next" href="https://catalogue.example.org:444/next">'
+        '<link rel="next" href="/login"></head>'
+        '<main><a href="?page=2" rel="next">Next</a>'
+        '<a href="/account">Mimmi account</a></main>')
+    assert set(observed_links(html, ROOT, MODEL, [WORK], True)) == {(NEXT, True)}
+    assert list(observed_links(html, ROOT, MODEL, [WORK], False)) == []
+    state = read_state(None, MODEL)
+    assert enqueue(state, ROOT, "search")
+    outcome(state["pages"][ROOT], "ok", 1)
+    assert enqueue(state, ROOT, "registered", catalogue=True)
+    assert state["pages"][ROOT]["status"] == "pending"
+    assert state["pages"][ROOT]["catalogue"] is True
+    outcome(state["pages"][ROOT], "ok", 2)
+    assert not enqueue(state, ROOT, "registered", catalogue=True)
+    assert state["pages"][ROOT]["status"] == "done"
+    assert enqueue(state, NEXT, "search")
+    outcome(state["pages"][NEXT], "http_403", 2)
+    assert not enqueue(state, NEXT, "registered", catalogue=True)
+    assert state["pages"][NEXT]["status"] == "blocked"
+    print("CATALOGUE_HEAD_PAGINATION_AND_PROMOTION_PASS")
+
+
 def run():
     assert clean_url(ROOT + "#section") == ROOT
     assert clean_url("http://catalogue.example.org/") is None
@@ -98,8 +125,8 @@ def run():
         if urlsplit(url).hostname == "search.example.org":
             return "<html>results</html>", "ok"
         if url == ROOT:
-            return ('<main><h1>Portrait catalogue</h1>'
-                    '<a rel="next" href="?page=2">Next</a>'
+            return ('<head><link rel="next" href="?page=2"></head>'
+                    '<main><h1>Portrait catalogue</h1>'
                     '<a href="/login">Sign in</a></main>', "ok")
         if url == NEXT:
             return ('<main><a href="/portrait/winter">Mimmi Winter Portrait</a>'
@@ -173,4 +200,5 @@ def run():
 
 if __name__ == "__main__":
     test_native_catalogue_search()
+    test_catalogue_pagination_promotion()
     run()

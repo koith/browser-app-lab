@@ -68,8 +68,14 @@ def enqueue(state, url, origin, *, catalogue=False):
         return False
     pages = state["pages"]
     if url in pages:
-        if catalogue:
-            pages[url]["catalogue"] = True
+        row = pages[url]
+        if catalogue and not row.get("catalogue"):
+            row["catalogue"] = True
+            # A page previously inspected only as a detail may have skipped
+            # pagination and native forms. Replay it once under its new role.
+            if row["status"] == "done":
+                row.update(status="pending", attempts=0, next_run=0)
+                return True
         return False
     pages[url] = {"origin": str(origin)[:500], "catalogue": bool(catalogue),
                   "status": "pending", "attempts": 0, "next_run": 0}
@@ -124,14 +130,24 @@ def observed_links(html, page, model, works, catalogue):
     Links to another domain enter through independent search evidence instead.
     """
     soup = BeautifulSoup(html, "html.parser")
-    host = urlsplit(page).hostname
-    for node in soup.select("a[href]"):
+    origin = urlsplit(page).netloc.lower()
+    for node in soup.select("a[href], link[rel][href]"):
         href = clean_url(urljoin(page, node.get("href", "")))
-        if not href or urlsplit(href).hostname != host or href == page:
+        if not href or urlsplit(href).netloc.lower() != origin or href == page:
+            continue
+        parts = set(urlsplit(href).path.lower().split("/"))
+        if parts & {"login", "signin", "sign-in", "signup", "register",
+                    "account", "logout", "checkout", "cart"}:
             continue
         rel = node.get("rel") or []
         if isinstance(rel, str):
             rel = rel.split()
+        rel = {str(value).lower() for value in rel}
+        if node.name == "link":
+            # A canonical/style/feed link is not an observed catalogue page.
+            if catalogue and "next" in rel:
+                yield href, True
+            continue
         pagination = "next" in rel or bool(node.find_parent(
             class_=lambda c: c and any(k in c.split() for k in
                        ("pagination", "nav-links", "page-numbers"))))
