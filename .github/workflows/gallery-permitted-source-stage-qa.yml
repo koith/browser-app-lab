@@ -10,6 +10,7 @@ on:
       - 'apps/gallery-archive/official_work_compare.py'
       - 'apps/gallery-archive/official_missing_samples.py'
       - 'apps/gallery-archive/official_quality_probe.py'
+      - 'apps/gallery-archive/official_watermark_probe.py'
       - '.github/workflows/gallery-permitted-source-stage-qa.yml'
 permissions:
   contents: read
@@ -30,6 +31,7 @@ jobs:
             apps/gallery-archive/official_work_compare.py
             apps/gallery-archive/official_missing_samples.py
             apps/gallery-archive/official_quality_probe.py
+            apps/gallery-archive/official_watermark_probe.py
             apps/yui-gallery/merge_higher_resolution.py
             apps/yui-gallery/photo_quality_policy.py
             apps/gallery-archive/collector_v2_strategy.py
@@ -69,5 +71,7 @@ jobs:
         run: python apps/gallery-archive/official_work_compare.py
       - name: S24 local regression only
         run: python apps/gallery-archive/official_missing_samples.py
-      - name: S25 decoded quality test and one known official sample verification
-        run: python apps/gallery-archive/official_quality_probe.py --live
+      - name: S25 local regression only
+        run: python apps/gallery-archive/official_quality_probe.py
+      - name: S26 verified watermark fixture and one official sample evidence check
+        run: python apps/gallery-archive/official_watermark_probe.py --live
