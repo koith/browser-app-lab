@@ -59,3 +59,9 @@
 - 실제 문제: 공식 샘플 1개는 SHA 일치했지만 해당 SHA의 워터마크 확인 기록 없음. 사이트명이나 파일 크기로 부재 판단 금지.
 - 처리: 검증되지 않거나 다른 SHA의 기록은 unknown. 원본 변경·워터마크 제거 없음.
 - 테스트: `test_s26_verified_watermark_tie` 로컬 유/무 각각 1, 오래된 증빙 미확인 1, 잘못된 대체 0, 검증 동률 대체 1; run [50016584253](https://github.com/koith/browser-app-lab/actions/runs/50016584253), PR #1503 병합. 실제 워터마크 미확인 1, 신규 SHA·표시 0.
+
+## S27 — 원본 저장·갤러리 연결 (2026-12-17)
+- 기능: 기존 개별 원본+미리보기 업로드와 독립 SHA 재읽기, 검증 완료 행만 metadata-only owner index로 변환.
+- 실제 문제: 원본만 저장되고 미리보기 실패 시 불완전한 연결 위험. 실제 공식 샘플은 기존 공개 owner index와 SHA 1개 일치했으며 신규 없음.
+- 처리: 기존 uploader에 로컬 HTTP 전송/재읽기 주입, 실패 원본·미리보기 연결 차단. 실제 보관소 쓰기 0, 신규 원격 재읽기 0. 생산 TeraBox 신규 업로드는 미검증.
+- 테스트: `test_s27_http_storage_and_gallery_index` 로컬 원본/미리보기 성공 쌍 1, 실패 쌍 1, 새 인덱스 1, 미검증 게시 0; run [50017041011](https://github.com/koith/browser-app-lab/actions/runs/50017041011), PR #1504 병합. 실제 샘플 1/기존 인덱스 일치 1/신규 SHA·표시 0.
