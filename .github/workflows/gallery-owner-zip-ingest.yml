@@ -1,0 +1,114 @@
+name: Gallery owner zip ingest (Yui)
+# Owner uploads a .zip of their own photos into YuiArchive/originals/upload-<name>/.
+# This unpacks each zip once into image files in the same folder (zip kept),
+# writes a done-marker, then requests the existing adoption workflow which
+# de-duplicates, catalogues and publishes. Counts only in logs.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - apps/gallery-archive/verification/owner-zip-ingest-request.json
+  pull_request:
+    paths:
+      - .github/workflows/gallery-owner-zip-ingest.yml
+      - apps/gallery-archive/extract_owner_zip.py
+      - apps/gallery-archive/test_extract_owner_zip.py
+permissions:
+  contents: read
+env:
+  RCLONE_CONFIG_ARCHIVE_TYPE: terabox
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install --break-system-packages -q Pillow pillow-heif && python3 apps/gallery-archive/test_extract_owner_zip.py
+  discover:
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    outputs:
+      zips: ${{ steps.find.outputs.zips }}
+    env:
+      YUI_COOKIE: ${{ secrets.YUI_TERABOX_COOKIE }}
+    steps:
+      - uses: actions/checkout@v4
+      - &install
+        name: Install checksum-pinned owner client
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/gulp79/rclone-extra/releases/download/v1.75.2-extra/rclone-linux-amd64.zip -o "$RUNNER_TEMP/client.zip"
+          echo "78855325a2a8d83b3feee3a8363d32e1211babbf4cda6356fa8ca5f472075062  $RUNNER_TEMP/client.zip" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/client" "$RUNNER_TEMP/bin"
+          unzip -q "$RUNNER_TEMP/client.zip" -d "$RUNNER_TEMP/client"
+          install -m 755 "$(find "$RUNNER_TEMP/client" -type f -name rclone -print -quit)" "$RUNNER_TEMP/bin/rclone"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - &cred
+        name: Use the existing owner credential
+        run: |
+          python3 - <<'PY'
+          import os,sys
+          sys.path.insert(0,'apps/mimmi-gallery/cloud/gateway')
+          from cookie_format import cookie_header
+          h=cookie_header(os.environ['YUI_COOKIE'])
+          if not h: raise SystemExit('credential unavailable')
+          print('::add-mask::'+h)
+          open(os.environ['GITHUB_ENV'],'a').write('RCLONE_CONFIG_ARCHIVE_COOKIE='+h+'\n')
+          PY
+      - id: find
+        name: Find unextracted zips in originals/upload-*
+        run: |
+          set -uo pipefail
+          rclone lsjson archive:YuiArchive/originals -R --files-only --timeout 75s --retries 2 2>/dev/null > "$RUNNER_TEMP/l.json" || echo '[]' > "$RUNNER_TEMP/l.json"
+          python3 - "$RUNNER_TEMP/l.json" <<'PY'
+          import json,os,re,sys,hashlib
+          rows=json.load(open(sys.argv[1]))
+          names={r['Path'] for r in rows}
+          out=[]
+          for r in rows:
+              p=r['Path']; parts=p.split('/')
+              if len(parts)==2 and re.fullmatch(r'upload-[a-z0-9-]+',parts[0]) and p.lower().endswith('.zip'):
+                  tag=hashlib.sha256(p.encode()).hexdigest()[:10]
+                  if f"{parts[0]}/_extracted_{tag}.txt" in names: continue
+                  out.append({'path':p,'folder':parts[0],'tag':tag,'size':r['Size']})
+          print('ZIP_DISCOVER',json.dumps([{k:v for k,v in z.items() if k!='path'} for z in out]))
+          open(os.environ['GITHUB_OUTPUT'],'a').write('zips='+json.dumps(out,ensure_ascii=False)+'\n')
+          PY
+  extract:
+    needs: discover
+    if: needs.discover.outputs.zips != '[]' && needs.discover.outputs.zips != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        zip: ${{ fromJSON(needs.discover.outputs.zips) }}
+    env:
+      YUI_COOKIE: ${{ secrets.YUI_TERABOX_COOKIE }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install --break-system-packages -q Pillow pillow-heif
+      - *install
+      - *cred
+      - name: Download zip (slow on free accounts)
+        env: {ZPATH: '${{ matrix.zip.path }}'}
+        run: |
+          set -euo pipefail
+          start=$(date +%s)
+          rclone copyto "archive:YuiArchive/originals/$ZPATH" "$RUNNER_TEMP/in.zip" --timeout 600s --retries 5 --low-level-retries 20 \
+            --multi-thread-streams 8 --multi-thread-cutoff 64M 2>/dev/null
+          echo "ZIP_DOWNLOADED bytes=$(stat -c %s "$RUNNER_TEMP/in.zip") seconds=$(( $(date +%s)-start ))"
+      - name: Extract images
+        run: python3 apps/gallery-archive/extract_owner_zip.py "$RUNNER_TEMP/in.zip" "$RUNNER_TEMP/out" --prefix "z${{ matrix.zip.tag }}"
+      - name: Upload extracted images next to the zip, then mark done
+        env: {FOLDER: '${{ matrix.zip.folder }}', TAG: '${{ matrix.zip.tag }}'}
+        run: |
+          set -euo pipefail
+          n=$(ls "$RUNNER_TEMP/out" | wc -l)
+          rclone copy "$RUNNER_TEMP/out" "archive:YuiArchive/originals/$FOLDER" --transfers 2 --timeout 300s --retries 5 --low-level-retries 20 2>/dev/null
+          got=$(rclone lsf "archive:YuiArchive/originals/$FOLDER" --files-only --include "z$TAG-*" --timeout 120s 2>/dev/null | wc -l)
+          echo "ZIP_UPLOADED local=$n remote=$got"
+          [ "$got" -ge "$n" ] || { echo "::error::upload incomplete $got/$n"; exit 1; }
+          printf 'extracted %s images\n' "$n" > "$RUNNER_TEMP/done.txt"
+          rclone copyto "$RUNNER_TEMP/done.txt" "archive:YuiArchive/originals/$FOLDER/_extracted_$TAG.txt" 2>/dev/null
