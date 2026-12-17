@@ -228,6 +228,9 @@ def public_feed_probe(context, source, url, extract, allowed_hosts, rounds=4):
            "functional_control_only": source == "esa-control"}
     try:
         start = urlsplit(url)
+        blocked = set()
+        failed = set()
+        page.on("response", lambda res: failed.add((res.status, urlsplit(res.url).hostname, urlsplit(res.url).path[:160])) if res.status >= 400 and res.request.resource_type in ("xhr", "fetch", "script") else None)
         def guard(route):
             req = route.request
             p = urlsplit(req.url)
@@ -236,6 +239,8 @@ def public_feed_probe(context, source, url, extract, allowed_hosts, rounds=4):
                     or p.port not in (None, 443) or req.method not in ("GET", "HEAD")
                     or req.resource_type in ("image", "media", "font")
                     or (req.is_navigation_request() and not exact)):
+                if req.resource_type in ("xhr", "fetch", "script"):
+                    blocked.add((req.resource_type, req.method, p.hostname or "", p.path[:160]))
                 route.abort()
             else:
                 route.continue_()
@@ -284,7 +289,7 @@ def public_feed_probe(context, source, url, extract, allowed_hosts, rounds=4):
                 if len(visible) == 1 and visible[0].is_enabled():
                     visible[0].click(timeout=4000)
                     row["more_clicks"] += 1
-            page.wait_for_timeout(1400)
+            page.wait_for_timeout(3000)
             seen.update(extract(page.content()))
             if len(seen) > len(initial):
                 break
@@ -295,6 +300,8 @@ def public_feed_probe(context, source, url, extract, allowed_hosts, rounds=4):
     except Exception as exc:
         row["status"] = "error_" + type(exc).__name__
     finally:
+        row["blocked_metadata_requests"] = sorted(blocked)[:25]
+        row["failed_metadata_responses"] = sorted(failed)[:25]
         page.close()
     return row
 
