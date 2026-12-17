@@ -149,37 +149,171 @@ def inspect(context, url, model, rounds=4):
     return result, work_links, photo_urls
 
 
+# Real public-source acceptance inputs. ESA is a functional control only,
+# wholly unrelated to the two models; never return its URLs for acquisition.
+ESA_CONTROL = "https://www.esa.int/media-collection/gateway"
+SOCIAL = {
+    "yui-x": ("yui", "super_yuisan", "https://x.com/super_yuisan/media"),
+    "mimmi-x": ("mimmi", "Mimmi_official", "https://x.com/Mimmi_official/media"),
+    "mimmi-instagram": ("mimmi", "mimmissu17", "https://www.instagram.com/mimmissu17/"),
+}
+FEED_MORE = re.compile(r"^(?:load more|show more|더 보기|더보기)$", re.I)
+
+
+def esa_candidates(html):
+    """Count actual image links, not multiple srcset widths or video links."""
+    soup = BeautifulSoup(html, "html.parser")
+    out = set()
+    for a in soup.select("a[href]"):
+        p = urlsplit(urljoin(ESA_CONTROL, a["href"]))
+        if (p.scheme == "https" and p.hostname == "media.esa.int"
+                and (a.select_one("img") or re.search(r"\.(?:jpe?g|png|webp)$", p.path, re.I))
+                and not re.search(r"\.(?:mp4|webm|mov)$", p.path, re.I)):
+            out.add(p.path)
+    return out
+
+
+def x_candidates(html, account):
+    """Exact original-author article and media asset; never retweets/replies."""
+    soup = BeautifulSoup(html, "html.parser")
+    ids = set()
+    own = re.compile(r"^/" + re.escape(account) + r"/status/[0-9]+(?:/photo/[1-4])?/?$", re.I)
+    for article in soup.select('article[data-testid="tweet"],article'):
+        name = article.select_one('[data-testid="User-Name"]')
+        if not name or not any(
+                a.get("href", "").rstrip("/").casefold() == "/" + account.casefold()
+                or own.fullmatch(a.get("href", ""))
+                for a in name.select("a[href]")):
+            continue
+        if article.select_one('[data-testid="socialContext"]') or not any(
+                own.fullmatch(a.get("href", "")) for a in article.select("a[href]")):
+            continue
+        for img in article.select('[data-testid="tweetPhoto"] img[src]'):
+            p = urlsplit(img["src"])
+            if p.scheme == "https" and p.hostname == "pbs.twimg.com" and p.path.startswith("/media/"):
+                ids.add(re.sub(r"\.(?:jpe?g|png|webp)$", "", p.path, flags=re.I))
+    return ids
+
+
+def instagram_candidates(html, account):
+    # A profile grid is metadata only, not proof of original photo bytes.
+    soup = BeautifulSoup(html, "html.parser")
+    heading = soup.select_one("header")
+    if not heading or not re.search(r"(?<!\w)" + re.escape(account) + r"(?!\w)", heading.get_text(" ", strip=True), re.I):
+        return set()
+    out = set()
+    for anchor in soup.select("main article a[href],main a[href]"):
+        p = urlsplit(urljoin("https://www.instagram.com/", anchor["href"]))
+        if p.hostname == "www.instagram.com" and re.fullmatch(r"/p/[A-Za-z0-9_-]+/?", p.path) and anchor.select_one("img"):
+            out.add(p.path.rstrip("/"))
+    return out
+
+
+def public_feed_probe(context, source, url, extract, allowed_hosts, rounds=4):
+    """Compare actual navigation response HTML to rendered/scroll DOM.
+
+    Only a declared source, GET/HEAD and declared first-party asset hosts.
+    No login, cookie reuse, media download, API calls or guessed pagination.
+    """
+    page = context.new_page()
+    row = {"source": source, "visited_pages": 1, "http": None, "status": "unknown",
+           "static": 0, "initial_render": 0, "after_dynamic": 0,
+           "added_after_interaction": 0, "scrolls": 0, "more_clicks": 0,
+           "new_sha": 0, "gallery_displayed": 0,
+           "functional_control_only": source == "esa-control"}
+    try:
+        start = urlsplit(url)
+        def guard(route):
+            req = route.request
+            p = urlsplit(req.url)
+            exact = (p.hostname == start.hostname and p.path.rstrip("/") == start.path.rstrip("/"))
+            if (p.scheme != "https" or p.hostname not in allowed_hosts or p.username or p.password
+                    or p.port not in (None, 443) or req.method not in ("GET", "HEAD")
+                    or req.resource_type in ("image", "media", "font")
+                    or (req.is_navigation_request() and not exact)):
+                route.abort()
+            else:
+                route.continue_()
+        page.route("**/*", guard)
+        response = page.goto(url, wait_until="domcontentloaded", timeout=20000)
+        row["http"] = response.status if response else None
+        if not response or response.status >= 400:
+            row["status"] = "http_" + str(row["http"])
+            return row
+        static = extract(response.text())
+        row["static"] = len(static)
+        page.wait_for_timeout(1600)
+        def access_boundary():
+            text = page.locator("body").inner_text(timeout=3000)
+            if BOUNDARY.search(text):
+                return True
+            if source.endswith("-x"):
+                # X's logged-out / error page is not a public media feed.
+                return bool(re.search(r"something went wrong|log in to x|sign in to x|don.t miss what.s happening", text, re.I)) and not extract(page.content())
+            if source.endswith("instagram"):
+                return bool(re.search(r"log in to instagram|log in to see", text, re.I)) and not extract(page.content())
+            return False
+        if access_boundary():
+            row["status"] = "access_boundary"
+            return row
+        initial = extract(page.content())
+        row["initial_render"] = len(initial)
+        seen = set(initial)
+        for _ in range(rounds):
+            if access_boundary():
+                row["status"] = "access_boundary"
+                break
+            page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+            row["scrolls"] += 1
+            page.wait_for_timeout(700)
+            if access_boundary():
+                row["status"] = "access_boundary"
+                break
+            if source == "esa-control":
+                # Explicit visible load-more UI; no navigation to other pages.
+                controls = page.locator("button, a, [role=button]").filter(has_text=FEED_MORE)
+                visible = [controls.nth(i) for i in range(controls.count()) if controls.nth(i).is_visible()]
+                if len(visible) == 1 and visible[0].is_enabled():
+                    visible[0].click(timeout=4000)
+                    row["more_clicks"] += 1
+            page.wait_for_timeout(1400)
+            seen.update(extract(page.content()))
+            if len(seen) > len(initial):
+                break
+        row["after_dynamic"] = len(seen)
+        row["added_after_interaction"] = len(seen - initial)
+        if row["status"] != "access_boundary":
+            row["status"] = "dynamic_gain" if len(seen) > len(static) and seen - initial else "no_dynamic_gain"
+    except Exception as exc:
+        row["status"] = "error_" + type(exc).__name__
+    finally:
+        page.close()
+    return row
+
+
 def run():
     from playwright.sync_api import sync_playwright
-    registry = json.loads((ROOT/"apps/gallery-archive/global_source_registry.json").read_text())
-    registered = {(r["model"], r["url"]) for r in registry["sources"] if r.get("tier") == "official"}
-    assert ("mimmi", MIMMI_CATALOGUE) in registered and ("yui", YUI_WORK) in registered
+    registry = json.loads((ROOT/"apps/gallery-archive/public_social_bulk_sources.json").read_text())
+    registered = {(model, r["url"]) for model in ("mimmi", "yui")
+                  for r in registry[model] if r["kind"] in ("twitter", "instagram")}
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=True)
+        for source, (model, account, url) in SOCIAL.items():
+            assert (model, url) in registered
+            context = browser.new_context(accept_downloads=False, service_workers="block")
+            if source.endswith("-x"):
+                extract = lambda html: x_candidates(html, account)
+                hosts = {"x.com", "abs.twimg.com", "api.x.com", "pbs.twimg.com"}
+            else:
+                extract = lambda html: instagram_candidates(html, account)
+                hosts = {"www.instagram.com", "static.cdninstagram.com"}
+            row = public_feed_probe(context, source, url, extract, hosts)
+            print("S17_DYNAMIC_COMPARISON " + json.dumps(row), flush=True)
+            context.close()
         context = browser.new_context(accept_downloads=False, service_workers="block")
-        for model, url in [("mimmi", MIMMI_CATALOGUE), ("yui", YUI_WORK)]:
-            rows, work_links, photos = [], set(), set()
-            r, w, p = inspect(context, url, model)
-            rows.append(r)
-            work_links.update(w)
-            photos.update(p)
-            if model == "mimmi" and r["status"] == "ok":
-                # Only already registered official works observed on the
-                # actual catalogue; one bounded detail page per test.
-                known = json.loads((ROOT/"apps/mimmi-gallery/official-previews.json").read_text())
-                official = {a.get("source") for a in known["albums"] if a.get("publisher") == "DJAWA"}
-                for target in sorted(work_links & official)[:1]:
-                    detail, _, candidates = inspect(context, target, model)
-                    rows.append(detail)
-                    photos.update(candidates)
-            print("S17_OFFICIAL_DYNAMIC_EVIDENCE " + json.dumps({
-                "model": model, "search_queries": 0,
-                "visited_pages": sum(x["visited"] for x in rows),
-                "work_link_candidates": len(work_links),
-                "public_photo_url_candidates": len(photos),
-                "new_sha": 0, "gallery_displayed": 0,
-                "metadata_only": True, "pages": rows
-            }), flush=True)
+        row = public_feed_probe(context, "esa-control", ESA_CONTROL, esa_candidates,
+                                {"www.esa.int", "esa.int", "media.esa.int"})
+        print("S17_DYNAMIC_COMPARISON " + json.dumps(row), flush=True)
         context.close()
         browser.close()
 
