@@ -1,0 +1,35 @@
+name: Gallery permitted source stage QA
+on:
+  pull_request:
+    paths:
+      - 'apps/gallery-archive/official_reverse_queue.py'
+      - '.github/workflows/gallery-permitted-source-stage-qa.yml'
+permissions:
+  contents: read
+jobs:
+  s18_reverse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            apps/gallery-archive/official_reverse_queue.py
+            apps/gallery-archive/official_sample_recovery.py
+            apps/gallery-archive/reverse_image_discovery.py
+            apps/gallery-archive/public_work_photo_extractor.py
+            apps/mimmi-gallery/owner-index.json
+            apps/mimmi-gallery/official-previews.json
+            apps/mimmi-gallery/stored-albums.json
+            apps/mimmi-gallery/identity-exclusions.json
+            apps/yui-gallery/owner-index.json
+            apps/yui-gallery/official-previews.json
+            apps/yui-gallery/stored-albums.json
+            apps/yui-gallery/identity-exclusions.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests
+      - name: S18 deterministic local HTTP test and one bounded official-source run
+        run: python apps/gallery-archive/official_reverse_queue.py --live
