@@ -39,11 +39,13 @@ def scoped_html(html, url, model):
     if BOUNDARY.search(soup.get_text(" ", strip=True)):
         return set(), set(), "access_boundary"
     root = (soup.select_one(".portfolio-content") or soup.select_one(".entry-content")
-            or soup.select_one("article") or soup.select_one("main"))
+            or soup.select_one("article") or soup.select_one("main")
+            or (soup.body if url == MIMMI_CATALOGUE else None))
     if root is None:
         return set(), set(), "no_article"
-    heading = " ".join(t.get_text(" ", strip=True) for t in soup.select("title,h1"))
-    if not MODELS[model].search(heading):
+    heading = " ".join(t.get_text(" ", strip=True) for t in soup.select("title,h1,h2"))
+    identity = heading if url == MIMMI_CATALOGUE else heading + " " + root.get_text(" ", strip=True)
+    if not MODELS[model].search(identity):
         return set(), set(), "identity_unverified"
 
     def excluded(node):
@@ -59,7 +61,10 @@ def scoped_html(html, url, model):
     works, photos = set(), set()
     for a in root.select("a[href]"):
         if not excluded(a) and _publisher_page(urljoin(url, a["href"])):
-            works.add(urljoin(url, a["href"]))
+            image = a.select_one("img")
+            description = " ".join((a.get_text(" ", strip=True), str(a.get("title", "")), str(image.get("alt", "") if image else "")))
+            if url != MIMMI_CATALOGUE or MODELS[model].search(description):
+                works.add(urljoin(url, a["href"]))
     # A catalogue is a work-link source, not a photo source.
     if not _publisher_page(url):
         return works, photos, "ok"
@@ -107,6 +112,10 @@ def inspect(context, url, model, rounds=4):
         for i in range(rounds + 1):
             w, p, status = scoped_html(page.content(), url, model)
             if status != "ok":
+                doc = BeautifulSoup(page.content(), "html.parser")
+                result["public_title"] = doc.title.get_text(" ", strip=True)[:100] if doc.title else ""
+                result["heading_count"] = len(doc.select("h1,h2"))
+                result["publisher_work_links_in_dom"] = sum(_publisher_page(urljoin(url, a["href"])) for a in doc.select("a[href]"))
                 result["status"] = status
                 break
             work_links.update(w)
