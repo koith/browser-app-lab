@@ -1,5 +1,8 @@
 {
   "schema_version": 1,
-  "purpose": "Change requested_at to unpack owner-uploaded zips under YuiArchive/originals/upload-*/ (each zip once).",
-  "requested_at": "2026-12-17T03:30:00Z"
+  "purpose": "Change requested_at to unpack owner-uploaded zips under YuiArchive/originals/upload-*/ in resumable chunks. targets: zip path -> album folder (owner confirmed ㅇㅇㅇ.zip is gravure).",
+  "requested_at": "2026-12-17T07:20:00Z",
+  "targets": {
+    "upload-cheer/ㅇㅇㅇ.zip": "upload-gravure"
+  }
 }
