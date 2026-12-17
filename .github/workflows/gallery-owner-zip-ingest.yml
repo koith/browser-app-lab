@@ -15,6 +15,7 @@ on:
       - apps/gallery-archive/extract_owner_zip.py
       - apps/gallery-archive/test_extract_owner_zip.py
       - apps/gallery-archive/ranged_remote_download.py
+      - apps/gallery-archive/remote_zip_chunks.py
 permissions:
   contents: read
 env:
@@ -57,32 +58,40 @@ jobs:
           print('::add-mask::'+h)
           open(os.environ['GITHUB_ENV'],'a').write('RCLONE_CONFIG_ARCHIVE_COOKIE='+h+'\n')
           PY
+      - run: python3 -m pip install --break-system-packages -q Pillow pillow-heif
       - id: find
-        name: Find unextracted zips in originals/upload-*
+        name: Plan resumable chunks for each unfinished zip in originals/upload-*
         run: |
           set -uo pipefail
           rclone lsjson archive:YuiArchive/originals -R --files-only --timeout 75s --retries 2 2>/dev/null > "$RUNNER_TEMP/l.json" || echo '[]' > "$RUNNER_TEMP/l.json"
           python3 - "$RUNNER_TEMP/l.json" <<'PY'
-          import json,os,re,sys,hashlib
+          import json,os,re,sys,hashlib,subprocess
           rows=json.load(open(sys.argv[1]))
           names={r['Path'] for r in rows}
-          out=[]
+          req=json.load(open('apps/gallery-archive/verification/owner-zip-ingest-request.json'))
+          targets=req.get('targets',{})
+          jobs=[];summary=[]
           for r in rows:
               p=r['Path']; parts=p.split('/')
-              if len(parts)==2 and re.fullmatch(r'upload-[a-z0-9-]+',parts[0]) and p.lower().endswith('.zip'):
-                  tag=hashlib.sha256(p.encode()).hexdigest()[:10]
-                  if f"{parts[0]}/_extracted_{tag}.txt" in names: continue
-                  out.append({'path':p,'folder':parts[0],'tag':tag,'size':r['Size']})
-          print('ZIP_DISCOVER',json.dumps([{k:v for k,v in z.items() if k!='path'} for z in out]))
-          open(os.environ['GITHUB_OUTPUT'],'a').write('zips='+json.dumps(out,ensure_ascii=False)+'\n')
+              if not (len(parts)==2 and re.fullmatch(r'upload-[a-z0-9-]+',parts[0]) and p.lower().endswith('.zip')): continue
+              tag=hashlib.sha256(p.encode()).hexdigest()[:10]
+              if f"{parts[0]}/_extracted_{tag}.txt" in names: continue
+              plan=json.loads(subprocess.run(['python3','apps/gallery-archive/remote_zip_chunks.py','archive:YuiArchive/originals/'+p,'--size',str(r['Size']),'--plan'],capture_output=True,text=True,check=True).stdout)
+              todo=[k for k in range(plan['chunks']) if f"{parts[0]}/_extracted_{tag}_c{k}.txt" not in names]
+              summary.append({'tag':tag,'size':r['Size'],'entries':plan['entries'],'chunks':plan['chunks'],'todo':len(todo)})
+              for k in todo:
+                  jobs.append({'path':p,'folder':parts[0],'target':targets.get(p,parts[0]),'tag':tag,'size':r['Size'],'chunk':k,'chunks':plan['chunks']})
+          print('ZIP_DISCOVER',json.dumps(summary))
+          open(os.environ['GITHUB_OUTPUT'],'a').write('zips='+json.dumps(jobs[:200],ensure_ascii=False)+'\n')
           PY
   extract:
     needs: discover
     if: needs.discover.outputs.zips != '[]' && needs.discover.outputs.zips != ''
     runs-on: ubuntu-24.04
-    timeout-minutes: 330
+    timeout-minutes: 340
     strategy:
       fail-fast: false
+      max-parallel: 1
       matrix:
         zip: ${{ fromJSON(needs.discover.outputs.zips) }}
     env:
@@ -92,19 +101,23 @@ jobs:
       - run: python3 -m pip install --break-system-packages -q Pillow pillow-heif
       - *install
       - *cred
-      - name: Download zip with parallel byte ranges (free accounts throttle each connection)
-        env: {ZPATH: '${{ matrix.zip.path }}', ZSIZE: '${{ matrix.zip.size }}'}
-        run: python3 apps/gallery-archive/ranged_remote_download.py "archive:YuiArchive/originals/$ZPATH" "$RUNNER_TEMP/in.zip" --size "$ZSIZE"
-      - name: Extract images
-        run: python3 apps/gallery-archive/extract_owner_zip.py "$RUNNER_TEMP/in.zip" "$RUNNER_TEMP/out" --prefix "z${{ matrix.zip.tag }}"
-      - name: Upload extracted images next to the zip, then mark done
-        env: {FOLDER: '${{ matrix.zip.folder }}', TAG: '${{ matrix.zip.tag }}'}
+      - name: Read only this chunk's entries from the remote zip and unpack
+        env: {ZPATH: '${{ matrix.zip.path }}', ZSIZE: '${{ matrix.zip.size }}', CHUNK: '${{ matrix.zip.chunk }}', TAG: '${{ matrix.zip.tag }}'}
+        run: python3 apps/gallery-archive/remote_zip_chunks.py "archive:YuiArchive/originals/$ZPATH" --size "$ZSIZE" --chunk "$CHUNK" --out "$RUNNER_TEMP/out" --prefix "z$TAG"
+      - name: Upload images to the target album folder, then mark chunk (and zip) done
+        env: {FOLDER: '${{ matrix.zip.folder }}', TARGET: '${{ matrix.zip.target }}', TAG: '${{ matrix.zip.tag }}', CHUNK: '${{ matrix.zip.chunk }}', CHUNKS: '${{ matrix.zip.chunks }}'}
         run: |
           set -euo pipefail
           n=$(ls "$RUNNER_TEMP/out" | wc -l)
-          rclone copy "$RUNNER_TEMP/out" "archive:YuiArchive/originals/$FOLDER" --transfers 2 --timeout 300s --retries 5 --low-level-retries 20 2>/dev/null
-          got=$(rclone lsf "archive:YuiArchive/originals/$FOLDER" --files-only --include "z$TAG-*" --timeout 120s 2>/dev/null | wc -l)
-          echo "ZIP_UPLOADED local=$n remote=$got"
-          [ "$got" -ge "$n" ] || { echo "::error::upload incomplete $got/$n"; exit 1; }
-          printf 'extracted %s images\n' "$n" > "$RUNNER_TEMP/done.txt"
-          rclone copyto "$RUNNER_TEMP/done.txt" "archive:YuiArchive/originals/$FOLDER/_extracted_$TAG.txt" 2>/dev/null
+          if [ "$n" -gt 0 ]; then
+            rclone copy "$RUNNER_TEMP/out" "archive:YuiArchive/originals/$TARGET" --transfers 2 --timeout 300s --retries 5 --low-level-retries 20 2>/dev/null
+            for f in $(ls "$RUNNER_TEMP/out"); do echo "$f"; done > "$RUNNER_TEMP/want.txt"
+            rclone lsf "archive:YuiArchive/originals/$TARGET" --files-only --include "z$TAG-*" --timeout 120s 2>/dev/null | sort > "$RUNNER_TEMP/have.txt"
+            missing=$(sort "$RUNNER_TEMP/want.txt" | comm -23 - "$RUNNER_TEMP/have.txt" | wc -l)
+            echo "CHUNK_UPLOADED chunk=$CHUNK/$CHUNKS images=$n missing=$missing"
+            [ "$missing" -eq 0 ] || { echo "::error::upload incomplete"; exit 1; }
+          fi
+          printf 'chunk %s images %s\n' "$CHUNK" "$n" > "$RUNNER_TEMP/done.txt"
+          rclone copyto "$RUNNER_TEMP/done.txt" "archive:YuiArchive/originals/$FOLDER/_extracted_${TAG}_c$CHUNK.txt" 2>/dev/null
+          done_n=$(rclone lsf "archive:YuiArchive/originals/$FOLDER" --files-only --include "_extracted_${TAG}_c*.txt" 2>/dev/null | wc -l)
+          if [ "$done_n" -ge "$CHUNKS" ]; then rclone copyto "$RUNNER_TEMP/done.txt" "archive:YuiArchive/originals/$FOLDER/_extracted_$TAG.txt" 2>/dev/null; echo "ZIP_DONE $TAG"; fi
