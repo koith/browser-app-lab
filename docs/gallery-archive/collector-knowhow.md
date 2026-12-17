@@ -23,3 +23,9 @@
 - 실제 문제: 로컬 HTML 파서가 bytearray 입력을 받지 못함(run 50014277226), 실제 신규 호스트 2개 중 1개 HTTP 403.
 - 처리: bounded 스트림을 bytes로 전달. 접근 차단 우회/재시도하지 않음. 제목 확인까지만 수행, 새로운 이미지 추출기는 별도 검증 필요.
 - 테스트: `test_s20_revisit_registered_new_sources` 신규 2, 방문 2, 정상 1, 403 1, 차단 재방문 0; run [50014388955](https://github.com/koith/browser-app-lab/actions/runs/50014388955), PR #1497 병합. 실제 방문 2/작품 1/사진 후보·신규 SHA·표시 0.
+
+## S21 — 공식 단서 누적 (2026-12-17)
+- 기능: 실제 방문해 모델을 확인한 공식 작업 URL을 모델+URL 키로 누적, 원자적 JSON 저장 및 재로드.
+- 실제 문제: 앞선 역검색 결과에 공식 후보가 없었고 URL 후보 수는 저장 사진 수와 다름. 반복 조회 시 동일 URL 중복 위험.
+- 처리: 검증된 작업 URL만 누적하고 동일 키는 건너뜀. 실제 공식 작품 한 페이지에서 단서 1개 저장(`official-source-leads.json`); 사진 후보 217개는 메타데이터, 신규 SHA 아님.
+- 테스트: `test_s21_accumulate_idempotent_leads` 최초 +1, 후속 +1, 반복 +0, 재로드 2; run [50014746384](https://github.com/koith/browser-app-lab/actions/runs/50014746384), PR #1498 병합. 실제 방문 1, 단서 1, 신규 SHA·표시 0.
