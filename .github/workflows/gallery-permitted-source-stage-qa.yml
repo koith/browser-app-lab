@@ -8,6 +8,7 @@ on:
       - 'apps/gallery-archive/official_lead_ledger.py'
       - 'apps/gallery-archive/official_resume.py'
       - 'apps/gallery-archive/official_work_compare.py'
+      - 'apps/gallery-archive/official_missing_samples.py'
       - '.github/workflows/gallery-permitted-source-stage-qa.yml'
 permissions:
   contents: read
@@ -26,6 +27,7 @@ jobs:
             apps/gallery-archive/official_lead_ledger.py
             apps/gallery-archive/official_resume.py
             apps/gallery-archive/official_work_compare.py
+            apps/gallery-archive/official_missing_samples.py
             apps/gallery-archive/collector_v2_strategy.py
             apps/gallery-archive/source_alias_search.py
             apps/gallery-archive/source_name_ledger.py
@@ -59,5 +61,7 @@ jobs:
         run: python apps/gallery-archive/official_lead_ledger.py
       - name: S22 local regression only
         run: python apps/gallery-archive/official_resume.py
-      - name: S23 local exact work HTTP test and one official-source run
-        run: python apps/gallery-archive/official_work_compare.py --live
+      - name: S23 local regression only
+        run: python apps/gallery-archive/official_work_compare.py
+      - name: S24 local missing-sample test and official source audit
+        run: python apps/gallery-archive/official_missing_samples.py --live
