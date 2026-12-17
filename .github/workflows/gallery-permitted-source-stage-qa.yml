@@ -7,6 +7,7 @@ on:
       - 'apps/gallery-archive/official_source_revisit.py'
       - 'apps/gallery-archive/official_lead_ledger.py'
       - 'apps/gallery-archive/official_resume.py'
+      - 'apps/gallery-archive/official_work_compare.py'
       - '.github/workflows/gallery-permitted-source-stage-qa.yml'
 permissions:
   contents: read
@@ -24,6 +25,11 @@ jobs:
             apps/gallery-archive/official_source_revisit.py
             apps/gallery-archive/official_lead_ledger.py
             apps/gallery-archive/official_resume.py
+            apps/gallery-archive/official_work_compare.py
+            apps/gallery-archive/collector_v2_strategy.py
+            apps/gallery-archive/source_alias_search.py
+            apps/gallery-archive/source_name_ledger.py
+            apps/gallery-archive/visual_work_discovery.py
             docs/gallery-archive/official-reverse-checkpoint.json
             docs/gallery-archive/official-source-leads.json
             apps/yui-gallery/publisher-catalogue.json
@@ -51,11 +57,7 @@ jobs:
         run: python apps/gallery-archive/official_source_revisit.py
       - name: S21 local regression only
         run: python apps/gallery-archive/official_lead_ledger.py
-      - name: S22 local checkpoint test and one official-source run
-        run: python apps/gallery-archive/official_resume.py --live
-      - uses: actions/upload-artifact@v4
-        with:
-          name: official-reverse-checkpoint-s22
-          path: /tmp/gallery-official-checkpoint.json
-          if-no-files-found: error
-          retention-days: 30
+      - name: S22 local regression only
+        run: python apps/gallery-archive/official_resume.py
+      - name: S23 local exact work HTTP test and one official-source run
+        run: python apps/gallery-archive/official_work_compare.py --live
