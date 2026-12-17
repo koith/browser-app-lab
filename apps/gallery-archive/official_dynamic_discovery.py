@@ -38,7 +38,7 @@ def scoped_html(html, url, model):
     soup = BeautifulSoup(html, "html.parser")
     if BOUNDARY.search(soup.get_text(" ", strip=True)):
         return set(), set(), "access_boundary"
-    root = soup.select_one(".portfolio-content, .entry-content, main, article")
+    root = (soup.select_one(".portfolio-content") or soup.select_one(".entry-content")\n            or soup.select_one("article") or soup.select_one("main"))
     if root is None:
         return set(), set(), "no_article"
     heading = " ".join(t.get_text(" ", strip=True) for t in soup.select("title,h1"))
@@ -122,7 +122,7 @@ def inspect(context, url, model, rounds=4):
             page.evaluate("window.scrollBy(0, window.innerHeight)")
             result["scrolls"] += 1
             page.wait_for_timeout(300)
-            button = page.locator("main, .portfolio-content, .entry-content, article").get_by_role("button", name=MORE)
+            if BOUNDARY.search(BeautifulSoup(page.content(), "html.parser").get_text(" ", strip=True)):\n                result["status"] = "access_boundary"\n                break\n            button = page.locator("main, .portfolio-content, .entry-content, article").get_by_role("button", name=MORE)
             if button.count() == 1 and button.is_visible() and button.is_enabled():
                 button.click(timeout=2000)
                 result["more_clicks"] += 1
