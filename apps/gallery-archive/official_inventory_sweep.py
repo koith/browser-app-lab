@@ -8,7 +8,7 @@ from __future__ import annotations
 import argparse, hashlib, io, json, os, re, subprocess, tempfile, time
 from collections import Counter
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlencode, urljoin
 from xml.etree import ElementTree
 import requests
 from bs4 import BeautifulSoup
@@ -22,13 +22,15 @@ from official_reverse_queue import read, official_queue
 from official_resume import load_checkpoint, resume
 from official_lead_ledger import store, load as load_leads, merge_leads
 from source_alias_search import hydrate_all_registered_works, load_html, HEADERS, ENGINES, hits_from_html
-from source_name_ledger import queries
+from source_name_ledger import queries, key
+from source_frontier import observed_search_forms
+from collector_v2_strategy import edition_tokens
 from photo_visual_dedupe import WorkVisualIndex, frame_vector, same_frame
 from perceptual_duplicate_audit import scan_image
 
 PREVIOUS="976bf6729d8c123bdf1630b73b166a71328b869a"
 PHOTO_STATE="official-photo-checkpoint.json"
-TERMINAL={"known_sha","hidden_sha","same_frame"}
+TERMINAL={"known_sha","hidden_sha","same_frame","video_thumbnail"}
 STOP={401,403,429}
 CHALLENGE=re.compile(r"verify (?:that )?you are human|verify you.re human|unusual traffic|complete the security check|one last step|confirm you.re not a robot|bots use duckduckgo|please complete the following challenge|security verification|human verification",re.I)
 def emit(label,value):
@@ -55,8 +57,8 @@ def test_sweep():
     assert classify_search(403,'','bing','text/html')==("blocked",0)
     assert classify_search(200,'<p>unrelated</p>','bing','text/html')==("unrecognized_html",0)
     assert classify_search(200,'<li class="b_algo"><h2><a href="https://djawaphoto.com/portfolio/fixture/">Work</a></h2></li>','bing','text/html')==("results",1)
-    assert TERMINAL=={"known_sha","hidden_sha","same_frame"}
-    emit("FULL_SWEEP_FIXTURE",{"search_response_cases":5,"terminal_statuses":3})
+    assert TERMINAL=={"known_sha","hidden_sha","same_frame","video_thumbnail"}
+    emit("FULL_SWEEP_FIXTURE",{"search_response_cases":5,"terminal_statuses":4})
 
 def search_audit(session, generated, model, unavailable):
     tally=Counter()
@@ -87,14 +89,14 @@ def search_audit(session, generated, model, unavailable):
 def sitemap_audit(session):
     # Only sitemap URLs explicitly advertised by first party robots.txt.
     origin="https://djawaphoto.com"
-    out={"robots_http":None,"advertised":0,"xml_read":0,"official_work_links":0}
+    out={"robots_http":None,"advertised":0,"xml_read":0,"official_work_links":0};works=set()
     try:
         with session.get(origin+"/robots.txt",timeout=(8,15),allow_redirects=False) as r:
             out["robots_http"]=r.status_code
-            if r.status_code!=200:return out
+            if r.status_code!=200:return out,works
             links=list(dict.fromkeys(re.findall(r"^sitemap:\s*(https://\S+)\s*$",r.text,re.I|re.M)))
         links=[u for u in links if publisher_origin(u)]
-        out["advertised"]=len(links);seen=set();works=set()
+        out["advertised"]=len(links);seen=set()
         while links and len(seen)<3:
             url=links.pop(0)
             if url in seen:continue
@@ -116,7 +118,7 @@ def sitemap_audit(session):
                     else:links.append(u)
         out["official_work_links"]=len(works)
     except (requests.RequestException,ElementTree.ParseError,ValueError):out["error"]="network_or_xml"
-    return out
+    return out,works
 
 def previous_json(path):
     return json.loads(subprocess.check_output(["git","show",PREVIOUS+":"+path],cwd=BASE))
@@ -134,7 +136,8 @@ def recover_previous(checkpoint):
     emit("REVERSE_RECOVERY",{"prior_eligible":len(q),"prior_attempted":2,"prior_remaining":291})
 
 def reverse_batch(model,queue,checkpoint,session,path):
-    start=len({x["sha256"] for x in queue}-set(checkpoint["attempted"][model]))
+    covered=checkpoint.setdefault("covered_duplicate_url_sha",{}).setdefault(model,[])
+    start=len({x["sha256"] for x in queue}-set(checkpoint["attempted"][model])-set(covered))
     statuses=Counter();n=0;leads=set();urls=checkpoint.setdefault("attempted_urls",{}).setdefault(model,[])
     known=set(checkpoint["attempted"][model])
     for row in queue:
@@ -143,15 +146,23 @@ def reverse_batch(model,queue,checkpoint,session,path):
         if checkpoint["engine_blocked"] or not start-n:break
         before=set(checkpoint["attempted"][model])
         if i:time.sleep(4)
-        r=resume(model,queue,checkpoint,session,1)
+        # Reverse lookup is by URL; another SHA of the same URL does not
+        # justify a second search. Keep coverage distinct from actual requests.
+        before_urls=set(urls)
+        covered.extend(x["sha256"] for x in queue if x["sha256"] not in before|set(covered)
+                       and x["public_image_url"] in before_urls)
+        eligible=[x for x in queue if x["sha256"] not in set(covered)]
+        r=resume(model,eligible,checkpoint,session,1)
         n+=r["search_queries"];statuses.update(r["statuses"]);leads.update(r.get("candidates",[]))
         changed=set(checkpoint["attempted"][model])-before
         urls.extend(x["public_image_url"] for x in queue if x["sha256"] in changed and x["public_image_url"] not in urls)
         store(path,checkpoint)
         if not r["search_queries"]:break
-    remaining=len({x["sha256"] for x in queue}-set(checkpoint["attempted"][model]))
+    remaining=len({x["sha256"] for x in queue}-set(checkpoint["attempted"][model])-set(covered))
+    checkpoint.setdefault("pending",{})[model]=[x for x in queue if x["sha256"] not in set(checkpoint["attempted"][model])|set(covered)]
+    store(path,checkpoint)
     emit("REVERSE_BATCH",{"model":model,"before":start,"processed":n,"remaining":remaining,
-                          "statuses":dict(statuses),"engine_blocked":checkpoint["engine_blocked"],"url_records":len(urls)})
+                          "statuses":dict(statuses),"engine_blocked":checkpoint["engine_blocked"],"url_records":len(urls),"covered_duplicate_url_sha":len(covered)})
     return leads
 
 def read_image(session,url):
@@ -173,17 +184,46 @@ def read_image(session,url):
     except (requests.RequestException,OSError,ValueError,Image.DecompressionBombError):
         return None,"network_or_decode_error",None
 
-def sweep(model,session,browser,out,checkpoint,photo,unavailable):
+def native_candidates(session,model,row,direct):
+    # Use only forms observed on the actual publisher, not guessed endpoints.
+    found=set();forms=set();requests_made=0
+    pages=list(direct)
+    if model=="mimmi":pages.append(MIMMI_CATALOGUE)
+    for page in pages:
+        time.sleep(1)
+        html,status=load_html(session,page)
+        if status in {"http_401","http_403","http_429","access_boundary"}:break
+        if html is not None:forms.update(observed_search_forms(html,page))
+    for action,field in sorted(forms)[:1]:
+        term=row["title"]
+        if not publisher_origin(action):continue
+        time.sleep(1)
+        html,status=load_html(session,action+"?"+urlencode({field:term}))
+        requests_made+=1
+        if html is None:continue
+        soup=BeautifulSoup(html,"html.parser")
+        for anchor in soup.select("a[href]"):
+            u=urljoin(action,anchor["href"])
+            label=key(anchor.get_text(" ",strip=True))
+            if _publisher_page(u) and key(term) in label:found.add(u)
+    emit("NATIVE_PRIORITY",{"model":model,"observed_forms":len(forms),"requests":requests_made,"possible_exact_work_urls":len(found)})
+    return sorted(found)
+
+def sweep(model,session,browser,out,checkpoint,photo,unavailable,sitemap_urls,blocked_media_hosts):
     base=ROOT/(model+"-gallery");aid=SCOPE[model]
     owner=read(base/"owner-index.json");official=read(base/"official-previews.json",{})
     public=read(base/"stored-albums.json");excluded=read(base/"identity-exclusions.json")
     db=read(ROOT/"gallery-archive/source-names.json");hydrate_all_registered_works(db,model,BASE)
-    search_audit(session,queries(db,model,aid,cap=None),model,unavailable)
     queue=official_queue(model,owner,official,public,excluded)
     reverse_batch(model,queue,checkpoint,session,out/"official-reverse-checkpoint.json")
     registry=read(base/"public-work-pages.json");row=next(a for a in registry["albums"] if a["id"]==aid)
     direct=list(dict.fromkeys(u for u in [row["source"],*(row.get("source_pages") or []),
         *(row.get("verified_public_priority_pages") or [])] if _publisher_page(u)))
+    # First-party catalogue and observed native forms precede external search.
+    tokens=edition_tokens({"id":aid,"title":row["title"],"model":model})
+    site_matches=[u for u in sorted(sitemap_urls) if tokens and all(t in key(urlsplit(u).path).split() for t in tokens)][:4]
+    direct=list(dict.fromkeys(direct+site_matches+native_candidates(session,model,row,direct)))
+    emit("SITEMAP_PRIORITY",{"model":model,"matching_work_links":len(site_matches)})
     candidates=set()
     for url in direct:
         html,status=load_html(session,url)
@@ -197,6 +237,9 @@ def sweep(model,session,browser,out,checkpoint,photo,unavailable):
         finally:context.close()
         if r["status"]=="ok":static.update(dynamic)
         candidates.update(static)
+    search_audit(session,queries(db,model,aid,cap=None),model,unavailable)
+    checkpoint["external_search_unavailable"]=sorted(unavailable)
+    store(out/"official-reverse-checkpoint.json",checkpoint)
     known={p["sha256"] for a in owner["albums"]+public["albums"] for p in a.get("images",[]) if p.get("sha256")}
     hidden=set(excluded.get("excluded_image_sha256",[]))
     recorded=set()
@@ -220,7 +263,7 @@ def sweep(model,session,browser,out,checkpoint,photo,unavailable):
         old=rows.get(url,{})
         if old.get("status") in TERMINAL:
             reused+=1;continue
-        if access_stopped:break
+        if access_stopped or urlsplit(url).hostname in blocked_media_hosts:break
         raw,status,code=read_image(session,url);started+=1
         http[str(code)]+=1
         record={"status":status,"http":code}
@@ -245,7 +288,8 @@ def sweep(model,session,browser,out,checkpoint,photo,unavailable):
                 sha_cache[sha]={k:v for k,v in record.items() if k!="http"}
         rows[url]=record;new_counts[record["status"]]+=1
         store(out/PHOTO_STATE,photo)
-        if code in STOP:access_stopped=True
+        if code in STOP:
+            access_stopped=True;blocked_media_hosts.add(urlsplit(url).hostname)
         if started%20==0:emit("PHOTO_PROGRESS",{"model":model,"processed":started,"remaining":len(pending)-started-reused})
     totals=Counter(rows[u]["status"] for u in pending if u in rows)
     emit("FULL_SWEEP",{"model":model,"observed_urls":len(candidates),"previously_recorded_urls":len(candidates)-len(pending),
@@ -255,24 +299,99 @@ def sweep(model,session,browser,out,checkpoint,photo,unavailable):
         "remote_readback":0,"gallery_displayed":0,"access_stopped":access_stopped})
     store(out/PHOTO_STATE,photo)
 
+def video_evidence(html,page,targets):
+    """Only observed video poster/thumbnail association, never filename alone."""
+    soup=BeautifulSoup(html,"html.parser");proof={}
+    for node in soup.select("img,source,video"):
+        urls=set()
+        for attr in ("src","data-src","data-original","data-full","srcset","data-srcset","poster"):
+            for part in (node.get(attr) or "").split(","):
+                if part.strip():urls.add(urljoin(page,part.strip().split()[0]))
+        found=urls&targets
+        if not found:continue
+        reason=None
+        if node.name=="video" or node.find_parent("video"):reason="video_element"
+        for parent in [node,*list(node.parents)[:5]]:
+            attrs=" ".join(str(parent.get(k,"")) for k in ("class","id","alt","title","href","data-src","data-video"))
+            if re.search(r"(?:\bvideo[-_ ](?:poster|thumbnail|sample|player)\b|\b(?:sample|preview)[-_ ]video\b|\.mp4(?:$|[?#]))",attrs,re.I) and "sample_video_thumbnail" not in attrs.lower():
+                reason=reason or "video_container_or_link"
+            if parent.name=="a" and re.search(r"video|youtube|vimeo|\.mp4",parent.get("href",""),re.I) and "thumbnail" not in parent.get("href","").lower():
+                reason=reason or "video_link"
+            if parent.name in ("article","main","body"):break
+            if parent.select_one("video,iframe[src*='youtube'],iframe[src*='vimeo']"):
+                reason=reason or "video_element_same_container"
+        # Nearest preceding section heading, not unrelated global heading.
+        heading=node.find_previous(["h2","h3","h4","h5","h6"])
+        if heading and re.search(r"\b(?:sample|preview)\s+video\b|\bvideo\s+(?:sample|preview)\b|영상\s*샘플",heading.get_text(" ",strip=True),re.I):
+            reason=reason or "video_section_heading"
+        if reason:
+            for u in found:proof[u]=reason
+    return proof
+
+def test_video_evidence():
+    p="https://djawaphoto.com/portfolio/fixture/"
+    a="https://djawaphoto.com/wp-content/uploads/2026/11/sample_video_thumbnail.jpg"
+    b="https://djawaphoto.com/wp-content/uploads/2026/11/ordinary.jpg"
+    html=f'<article><h2>Sample video</h2><a href="/movie.mp4"><img src="{a}"></a><h2>Photos</h2><img src="{b}"></article>'
+    assert set(video_evidence(html,p,{a,b}))=={a}
+    assert not video_evidence(f'<article><img src="{a}"></article>',p,{a})
+    emit("VIDEO_FIXTURE",{"confirmed_video":1,"ordinary_photo_excluded_from_video":1,"filename_only_rejected":1})
+
+def audit_video(out):
+    photo=read(DOC/PHOTO_STATE)
+    with requests.Session() as session:
+        for model,rows in photo["models"].items():
+            targets={u for u,r in rows.items() if r["status"] in {"reference_incomplete","candidate_same_frame"}
+                     and "sample_video_thumbnail" in urlsplit(u).path.lower()}
+            if not targets:continue
+            aid=SCOPE[model];base=ROOT/(model+"-gallery")
+            row=next(a for a in read(base/"public-work-pages.json")["albums"] if a["id"]==aid)
+            direct=[u for u in [row["source"],*(row.get("source_pages") or []),
+                    *(row.get("verified_public_priority_pages") or [])] if _publisher_page(u)]
+            proof={};statuses=[]
+            for page in dict.fromkeys(direct):
+                html,status=load_html(session,page);statuses.append(status)
+                if html is None:continue
+                ok,reason=exact_work(html,{"id":aid,"title":row["title"]},model)
+                if ok:proof.update(video_evidence(html,page,targets))
+            for u,why in proof.items():rows[u].update(status="video_thumbnail",video_evidence=why)
+            emit("VIDEO_AUDIT",{"model":model,"input":len(targets),"video_confirmed":len(proof),
+                "unresolved":len(targets)-len(proof),"evidence":dict(Counter(proof.values())),"page_statuses":statuses})
+    out.mkdir(parents=True,exist_ok=True);store(out/PHOTO_STATE,photo)
+    checkpoint=load_checkpoint(DOC/"official-reverse-checkpoint.json")
+    checkpoint["pending"]={}
+    for model in ("mimmi","yui"):
+        base=ROOT/(model+"-gallery")
+        queue=official_queue(model,read(base/"owner-index.json"),read(base/"official-previews.json",{}),
+                             read(base/"stored-albums.json"),read(base/"identity-exclusions.json"))
+        done=set(checkpoint["attempted"][model])|set(checkpoint.get("covered_duplicate_url_sha",{}).get(model,[]))
+        checkpoint["pending"][model]=[x for x in queue if x["sha256"] not in done]
+    store(out/"official-reverse-checkpoint.json",checkpoint)
+    emit("REVERSE_PENDING_DURABLE",{"mimmi":len(checkpoint["pending"]["mimmi"]),"yui":len(checkpoint["pending"]["yui"])})
+    emit("REVERSE_CHECKPOINT",checkpoint)
+    emit("PHOTO_CHECKPOINT",photo)
+
 def main(out):
     out.mkdir(parents=True,exist_ok=True)
     checkpoint=load_checkpoint(DOC/"official-reverse-checkpoint.json")
     recover_previous(checkpoint);store(out/"official-reverse-checkpoint.json",checkpoint)
     photo=read(DOC/PHOTO_STATE,{"schema_version":1,"models":{"mimmi":{},"yui":{}}})
     assert photo["schema_version"]==1
-    unavailable=set()
+    unavailable=set(checkpoint.get("external_search_unavailable",[]))
     with requests.Session() as session,sync_playwright() as pw:
-        emit("SITEMAP",sitemap_audit(session))
+        sitemap_info,sitemap_urls=sitemap_audit(session)
+        emit("SITEMAP",sitemap_info)
+        blocked_media_hosts=set()
         browser=pw.chromium.launch(headless=True)
         try:
             for model in ("mimmi","yui"):
-                sweep(model,session,browser,out,checkpoint,photo,unavailable)
+                sweep(model,session,browser,out,checkpoint,photo,unavailable,sitemap_urls,blocked_media_hosts)
         finally:browser.close()
     emit("REVERSE_CHECKPOINT",checkpoint)
     # Only metadata, public URL and SHA; actual photo bytes never in logs.
     emit("PHOTO_CHECKPOINT",photo)
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--live",action="store_true");p.add_argument("--out",type=Path,default=Path("/tmp/gallery-sweep"))
-    a=p.parse_args();test_sweep()
+    p=argparse.ArgumentParser();p.add_argument("--live",action="store_true");p.add_argument("--video-audit",action="store_true");p.add_argument("--out",type=Path,default=Path("/tmp/gallery-sweep"))
+    a=p.parse_args();test_sweep();test_video_evidence()
     if a.live:main(a.out)
+    elif a.video_audit:audit_video(a.out)
