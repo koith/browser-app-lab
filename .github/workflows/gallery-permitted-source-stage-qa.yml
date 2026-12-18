@@ -197,7 +197,7 @@ jobs:
           for row in sitemap['works'].values():
               counts=Counter(x['status'] for x in row.get('photos',{}).values())
               row['counts']={'target_model_work':int(row.get('status')=='target'),'extracted':sum(counts.values()),'existing':sum(counts[k] for k in ('known_sha','known_recorded_url','same_frame','upgrade_review')),'new_candidate':counts['novel_candidate'],'new_saved':0,'video':counts['video_thumbnail'],'hidden':counts['hidden_sha'],'unresolved':sum(v for k,v in counts.items() if k not in {'known_sha','hidden_sha','same_frame','video_thumbnail','known_recorded_url','upgrade_review','novel_candidate'}),'statuses':dict(counts)}
-          (out/'official-sitemap-checkpoint.json').write_text(json.dumps(sitemap,ensure_ascii=False,indent=2)+'\\n')
+          (out/'official-sitemap-checkpoint.json').write_text(json.dumps(sitemap,ensure_ascii=False,indent=2)+'\n')
           prev=base/'official-sitemap-checkpoint.json'
           if prev.exists():
               old_sitemap=json.loads(prev.read_text())
