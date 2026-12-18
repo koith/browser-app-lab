@@ -22,7 +22,11 @@ from photo_visual_dedupe import WorkVisualIndex, frame_vector, same_frame
 STATE="official-sitemap-checkpoint.json"
 MODELS_LIST=("mimmi","yui")
 FINAL={"known_sha","hidden_sha","same_frame","video_thumbnail","known_recorded_url","upgrade_review",
-       "novel_candidate","candidate_same_frame","reference_incomplete"}
+       "novel_candidate"}
+REVIEW={"candidate_same_frame","reference_incomplete"}
+
+def needs_review(record):
+    return record.get("status") not in FINAL
 def page_identity(html,url,registries):
     soup=BeautifulSoup(html,"html.parser")
     if BOUNDARY.search(soup.get_text(" ",strip=True)):return [],"access_boundary"
@@ -70,7 +74,7 @@ def totals(row):
         "existing":sum(counts[k] for k in ("known_sha","known_recorded_url","same_frame","upgrade_review")),
         "new_candidate":counts["novel_candidate"],"new_saved":0,
         "video":counts["video_thumbnail"],"hidden":counts["hidden_sha"],
-        "unresolved":sum(v for k,v in counts.items() if k not in FINAL or k in {"reference_incomplete","candidate_same_frame"}),
+        "unresolved":sum(v for k,v in counts.items() if k not in FINAL),
         "statuses":dict(counts)}
 
 def checkpoint(out,state):
@@ -160,8 +164,7 @@ def run(out,seconds):
             complete=bool(required) and required.issubset(refs)
             vectors=[]
             for u,rec in row["photos"].items():
-                retry_reference=rec["status"]=="reference_incomplete" and complete and not rec.get("complete_reference")
-                if (rec["status"] in FINAL and not retry_reference) or time.monotonic()>deadline or urlsplit(u).hostname in blocked:continue
+                if not needs_review(rec) or time.monotonic()>deadline or urlsplit(u).hostname in blocked:continue
                 raw,status,code=read_image(session,u)
                 rec={"status":status,"http":code,"complete_reference":complete}
                 if raw is not None:
@@ -208,6 +211,11 @@ def test_sitemap():
     assert page_identity(html,base,{m:[] for m in MODELS_LIST})==([("mimmi","djawa-fixture")],"target")
     assert page_identity('<title>Fixture Work</title><nav>Mimmi</nav><article>Other</article>',base,{m:[] for m in MODELS_LIST})[0]==[]
     assert totals({"status":"target","photos":{"a":{"status":"known_sha"},"b":{"status":"reference_incomplete"}}})["unresolved"]==1
+    for status in REVIEW | {"pending"}:
+        assert needs_review({"status":status}), status
+    for status in FINAL:
+        assert not needs_review({"status":status}), status
+    assert totals({"status":"target","photos":{str(i):{"status":s} for i,s in enumerate(["candidate_same_frame","reference_incomplete","pending","same_frame"])}})["unresolved"]==3
     emit("SITEMAP_FIXTURE",{"taxonomy_target":1,"menu_false_positive":0,"unresolved_not_new":1})
 
 if __name__=="__main__":
