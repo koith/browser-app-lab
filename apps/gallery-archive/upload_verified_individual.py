@@ -127,6 +127,8 @@ def persist_new_photos(stage, previous, remote, model, uploader=run,
     checkpointed=0
     stopped_for_budget=False
     consecutive_provider_rejections=0
+    cooldown_seconds=int(os.environ.get('GALLERY_REJECTION_COOLDOWN','0') or 0)
+    cooldowns_left=int(os.environ.get('GALLERY_REJECTION_COOLDOWNS','0') or 0) if cooldown_seconds>0 else 0
     for album in current['albums']:
         aid=album['id']
         old_slots={p['number']:p for p in existing.get(aid,{}).get('images',[])}
@@ -169,6 +171,16 @@ def persist_new_photos(stage, previous, remote, model, uploader=run,
                 failed.append({'id':aid,'number':photo['number'],'reason':'time_budget_reserved_for_commit'})
                 held_local.extend([original,preview])
                 continue
+            if consecutive_provider_rejections>=3 and cooldowns_left>0:
+                # TeraBox throttles bursts of writes (errno 400141). Wait it out
+                # with a fresh web session instead of abandoning the batch.
+                cooldowns_left-=1
+                print('PROVIDER_WRITE_COOLDOWN',cooldown_seconds,'left',cooldowns_left,flush=True)
+                sleep(cooldown_seconds)
+                if refresh_owner_state is not None:
+                    try:refresh_owner_state()
+                    except Exception as exc:print('OWNER_WEB_SESSION_REFRESH_FAILED',type(exc).__name__,flush=True)
+                consecutive_provider_rejections=0
             if consecutive_provider_rejections>=3:
                 failed.append({'id':aid,'number':photo['number'],
                                'reason':'provider_writes_paused_after_three_rejections'})
