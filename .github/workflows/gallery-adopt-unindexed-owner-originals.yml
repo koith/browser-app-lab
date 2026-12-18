@@ -136,13 +136,25 @@ jobs:
         if: steps.stage.outputs.changed == 'true'
         run: |
           python apps/gallery-archive/owner_upload_web_token.py --github-env "$GITHUB_ENV" --best-effort
+          GALLERY_CHECKPOINT_BACKOFF=60,180,420 GALLERY_UPLOAD_PAIR_PAUSE=3 \
           python apps/gallery-archive/upload_verified_individual.py --stage "$RUNNER_TEMP/stage" --previous "$RUNNER_TEMP/owner-before.json" --remote "$ARCHIVE_REMOTE" --model "$MODEL"
           python apps/gallery-archive/verify_terabox.py --stage "$RUNNER_TEMP/stage" --remote "$ARCHIVE_REMOTE" --workers 2 --only-staged
       - name: Commit only remotely verified private catalog, then viewer metadata
         if: steps.stage.outputs.changed == 'true'
         run: |
           set -euo pipefail
-          python apps/gallery-archive/commit_verified_owner_catalog.py --stage "$RUNNER_TEMP/stage" --model "$MODEL" --remote "$ARCHIVE_REMOTE" --out "$RUNNER_TEMP/catalog-readback.json"
+          # errno 400141 after a burst of writes clears after a few minutes; retry with a fresh token.
+          for wait in 0 120 300 600; do
+            sleep "$wait"
+            [ "$wait" = 0 ] || python apps/gallery-archive/owner_upload_web_token.py --github-env "$RUNNER_TEMP/token.env" --best-effort >/dev/null 2>&1 || true
+            if [ -f "$RUNNER_TEMP/token.env" ]; then
+              eval "$(python -c "import shlex,sys;[print('export '+k+'='+shlex.quote(v)) for k,_,v in (l.rstrip('\\n').partition('=') for l in open(sys.argv[1]) if '=' in l)]" "$RUNNER_TEMP/token.env")"
+              rm -f "$RUNNER_TEMP/token.env"
+            fi
+            if python apps/gallery-archive/commit_verified_owner_catalog.py --stage "$RUNNER_TEMP/stage" --model "$MODEL" --remote "$ARCHIVE_REMOTE" --out "$RUNNER_TEMP/catalog-readback.json"; then committed=1; break; fi
+            echo "::warning::catalog commit attempt failed; waiting"
+          done
+          [ "${committed:-0}" = 1 ]
           python apps/gallery-archive/publish_owner_index.py --model "$MODEL" --input "$RUNNER_TEMP/catalog-readback.json" --output "$RUNNER_TEMP/owner-index.json"
           python apps/gallery-archive/commit_owner_index.py --model "$MODEL" --input "$RUNNER_TEMP/owner-index.json"
           python - <<'PY'
