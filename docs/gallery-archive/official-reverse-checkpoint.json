@@ -5,9 +5,12 @@
       "061f8f582c42036a03f4efbd63147d0bc1e155e2b524c0e00c346a3682268cec",
       "15be8810cc52b860bdbec0b31a7e0e62c5678fadcdcc41205b151d15dc3f0321",
       "19747d0b4d37c703b2b93ea429ffd36832e2c9ce2b9bd61b84fe1f84c70b1238",
+      "37d68f4d763bd363c2d6e1eaf45d6455fbbc8d3d3b616e0faaa4a1f2fa5ab36e",
       "3c2d2a509e19a59085ed3e42d0abd2bcaec6e4412803f6aecd53d6dc27134c9d",
       "43488ae67d3607887d473be28da015cc99bbd48c9f31e0e3cf6bb051285bb2f0",
+      "44a4fc9bc4b786ba5dfc7599307ee8775a233fd86ded57fd99c8f2bc17b16507",
       "48f11bdc9c31fe5fbd2e3835a80bc9acf8c998056ed79b2804c943d93b0a270c",
+      "6d3d2e9e3101ad62a232f8de3e4dd155c52d838505037d3073f165c0756b0c04",
       "72c879e36676ca32b64df95622e0adb711d71fb257ffd3705fccf12203afa6ac",
       "736306781f17556c9acea77b341f04de1ce91e4442931c73657769de0cb65347",
       "76d25e458e119fb080d6476a9f39ee349e7ee1a0b67192dd26d17cb31bb2783e",
@@ -54,7 +57,10 @@
       "https://djawaphoto.com/wp-content/uploads/2026/05/sample_09-3.jpg",
       "https://djawaphoto.com/wp-content/uploads/2026/05/sample_04-4.jpg",
       "https://djawaphoto.com/wp-content/uploads/2026/05/sample_03-4.jpg",
-      "https://djawaphoto.com/wp-content/uploads/2026/05/sample_02-4.jpg"
+      "https://djawaphoto.com/wp-content/uploads/2026/05/sample_02-4.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2021/12/sample_04.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2021/12/sample_05.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2021/12/sample_ss.jpg"
     ],
     "yui": []
   },
@@ -63,27 +69,6 @@
   ],
   "pending": {
     "mimmi": [
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2021-mimmi",
-        "sha256": "37d68f4d763bd363c2d6e1eaf45d6455fbbc8d3d3b616e0faaa4a1f2fa5ab36e",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2021-mimmi/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2021/12/sample_04.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2021-mimmi",
-        "sha256": "44a4fc9bc4b786ba5dfc7599307ee8775a233fd86ded57fd99c8f2bc17b16507",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2021-mimmi/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2021/12/sample_05.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2021-mimmi",
-        "sha256": "6d3d2e9e3101ad62a232f8de3e4dd155c52d838505037d3073f165c0756b0c04",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2021-mimmi/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2021/12/sample_ss.jpg"
-      },
       {
         "model": "mimmi",
         "album_id": "djawa-christmas-special-2021-mimmi",
