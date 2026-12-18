@@ -7,16 +7,21 @@ on:
       - 'apps/mimmi-gallery/**/*.py'
       - 'apps/gallery-archive/source-names.json'
       - '.github/workflows/gallery-permitted-source-stage-qa.yml'
+  workflow_run:
+    workflows: ['Gallery permitted source stage QA']
+    types: [completed]
+    branches: ['fix/official-sitemap-resumable-e2e']
   workflow_dispatch:
     inputs:
       live:
-        description: 'Run complete observed official URL audit and resume reverse queue'
+        description: 'Resume official sitemap and reverse queue, metadata only'
         type: boolean
         default: false
 permissions:
   contents: read
 jobs:
   permitted_source_stage:
+    if: github.event_name != 'workflow_run'
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     steps:
@@ -133,29 +138,30 @@ jobs:
       - name: S27-S29 one-photo local rclone end to end
         run: python apps/gallery-archive/official_local_rclone_e2e.py
       - name: Checkout exact selected album references for live comparison
-        if: (github.event_name == 'workflow_dispatch' && inputs.live) || (github.event_name == 'pull_request' && github.head_ref == 'fix/official-sitemap-resumable-e2e')
+        if: github.event_name == 'workflow_dispatch' && inputs.live
         run: |
           git sparse-checkout add apps/mimmi-gallery/stored-albums/djawa-janus-scary-lantern-night/ apps/yui-gallery/stored-albums/djawa-privaty-public-samples/
       - name: Explicit requested full candidate sweep
-        if: (github.event_name == 'workflow_dispatch' && inputs.live) || (github.event_name == 'pull_request' && github.head_ref == 'fix/official-sitemap-resumable-e2e')
+        if: github.event_name == 'workflow_dispatch' && inputs.live
         run: |
           if ! grep -q 'prior_run_50205696098_recovered' docs/gallery-archive/official-reverse-checkpoint.json; then
             git fetch --depth=1 origin 976bf6729d8c123bdf1630b73b166a71328b869a
           fi
           python apps/gallery-archive/official_sitemap_sweep.py --live --out "$RUNNER_TEMP/gallery-sweep"
       - uses: actions/upload-artifact@v4
-        if: always() && (github.event_name == 'workflow_dispatch' && inputs.live) || (github.event_name == 'pull_request' && github.head_ref == 'fix/official-sitemap-resumable-e2e')
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.live
         with:
           name: official-sweep-checkpoints
           path: ${{ runner.temp }}/gallery-sweep/*.json
           if-no-files-found: warn
           retention-days: 30
   persist_checkpoint:
-    if: github.event_name == 'workflow_dispatch' && inputs.live && github.ref == 'refs/heads/main'
+    if: always() && ((github.event_name == 'workflow_dispatch' && inputs.live && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_run' && github.event.workflow_run.id == 50240347930 && github.event.workflow_run.conclusion == 'success'))
     needs: permitted_source_stage
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -169,6 +175,9 @@ jobs:
         with:
           name: official-sweep-checkpoints
           path: /tmp/gallery-sweep
+          run-id: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.id || github.run_id }}
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
       - name: Persist only official progress metadata with optimistic concurrency
         run: |
           python - <<'PY'
@@ -183,6 +192,12 @@ jobs:
           assert not old['engine_blocked'] or reverse['engine_blocked']
           sitemap=json.loads((out/'official-sitemap-checkpoint.json').read_text())
           assert sitemap['schema_version']==1
+          assert all(u.startswith('https://djawaphoto.com/portfolio/') or u.startswith('https://www.djawaphoto.com/portfolio/') for u in sitemap['links'])
+          from collections import Counter
+          for row in sitemap['works'].values():
+              counts=Counter(x['status'] for x in row.get('photos',{}).values())
+              row['counts']={'target_model_work':int(row.get('status')=='target'),'extracted':sum(counts.values()),'existing':sum(counts[k] for k in ('known_sha','known_recorded_url','same_frame','upgrade_review')),'new_candidate':counts['novel_candidate'],'new_saved':0,'video':counts['video_thumbnail'],'hidden':counts['hidden_sha'],'unresolved':sum(v for k,v in counts.items() if k not in {'known_sha','hidden_sha','same_frame','video_thumbnail','known_recorded_url','upgrade_review','novel_candidate'}),'statuses':dict(counts)}
+          (out/'official-sitemap-checkpoint.json').write_text(json.dumps(sitemap,ensure_ascii=False,indent=2)+'\\n')
           prev=base/'official-sitemap-checkpoint.json'
           if prev.exists():
               old_sitemap=json.loads(prev.read_text())
