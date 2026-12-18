@@ -201,12 +201,25 @@ def persist_new_photos(stage, previous, remote, model, uploader=run,
                 # A completed pair is checkpointed before starting another.
                 # If this cannot be saved, stop rather than accumulate orphaned work.
                 if checkpoint is not None:
-                    try:
-                        checkpoint(album,row)
-                        checkpointed+=1
-                    except (ValueError,OSError,TimeoutError) as error:
-                        print('PRIVATE_PAIR_CHECKPOINT_FAILED',type(error).__name__,flush=True)
-                        stopped_for_budget=True
+                    # TeraBox answers bursts of small writes with errno 400141 for a
+                    # while. Back off (and refresh the web upload token) before giving up.
+                    waits=[int(w) for w in os.environ.get('GALLERY_CHECKPOINT_BACKOFF','').split(',') if w.strip()]
+                    for retry in range(len(waits)+1):
+                        try:
+                            checkpoint(album,row)
+                            checkpointed+=1
+                            break
+                        except (ValueError,OSError,TimeoutError) as error:
+                            print('PRIVATE_PAIR_CHECKPOINT_FAILED',type(error).__name__,'retry',retry,flush=True)
+                            if retry>=len(waits):
+                                stopped_for_budget=True
+                                break
+                            sleep(waits[retry])
+                            if refresh_owner_state is not None:
+                                try:refresh_owner_state()
+                                except Exception as exc:print('OWNER_WEB_SESSION_REFRESH_FAILED',type(exc).__name__,flush=True)
+                pause=float(os.environ.get('GALLERY_UPLOAD_PAIR_PAUSE','0') or 0)
+                if pause>0:sleep(pause)
                 consecutive_provider_rejections=0
             else:
                 failed.append({'id':aid,'number':photo['number'],
