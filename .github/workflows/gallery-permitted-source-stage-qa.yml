@@ -229,7 +229,7 @@ jobs:
 
 
   external_source_audit:
-    if: github.event_name == 'pull_request' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[official-source-connect]'))
+    if: github.event_name == 'pull_request' || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[official-source-connect]') || contains(github.event.head_commit.message, '[official-source-recheck]')))
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -248,7 +248,14 @@ jobs:
         run: python apps/gallery-archive/official_reverse_drain.py
       - name: First-party sources live metadata only
         if: github.event_name == 'push'
-        run: python apps/gallery-archive/official_external_sources.py --live
+        env:
+          RECHECK: ${{ contains(github.event.head_commit.message, '[official-source-recheck]') }}
+        run: |
+          if [ "$RECHECK" = true ]; then
+            python apps/gallery-archive/official_external_sources.py --live --site '피앤피뉴스' --site 'CRAZY GIANT'
+          else
+            python apps/gallery-archive/official_external_sources.py --live
+          fi
   reverse_drain:
     if: github.event_name == 'schedule' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[official-source-connect]'))
     runs-on: ubuntu-24.04
