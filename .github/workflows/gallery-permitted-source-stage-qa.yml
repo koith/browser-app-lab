@@ -134,14 +134,8 @@ jobs:
             git fetch --depth=1 origin 976bf6729d8c123bdf1630b73b166a71328b869a
           fi
           python apps/gallery-archive/official_inventory_sweep.py --live --out "$RUNNER_TEMP/gallery-sweep"
-      - name: Explicit requested video thumbnail identity audit
-        if: github.head_ref == 'fix/gallery-permitted-full-candidate-checkpoint'
-        run: |
-          if [ -f docs/gallery-archive/official-photo-checkpoint.json ]; then
-            python apps/gallery-archive/official_inventory_sweep.py --video-audit --out "$RUNNER_TEMP/gallery-sweep"
-          fi
       - uses: actions/upload-artifact@v4
-        if: always() && ((github.event_name == 'workflow_dispatch' && inputs.live) || github.head_ref == 'fix/gallery-permitted-full-candidate-checkpoint')
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.live
         with:
           name: official-sweep-checkpoints
           path: ${{ runner.temp }}/gallery-sweep/*.json
@@ -157,6 +151,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            docs/gallery-archive/official-reverse-checkpoint.json
+            docs/gallery-archive/official-photo-checkpoint.json
       - uses: actions/download-artifact@v4
         with:
           name: official-sweep-checkpoints
