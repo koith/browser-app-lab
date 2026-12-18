@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read-only official sitemap inventory; durable work and photo dispositions."""
 from __future__ import annotations
-import argparse, hashlib, json, os, re, time
+import argparse, hashlib, json, os, re, time, subprocess
 from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -17,7 +17,6 @@ from official_reverse_queue import read, official_queue
 from official_resume import load_checkpoint
 from official_lead_ledger import store
 from source_alias_search import load_html
-from collector_v2_strategy import best_observed_variants
 from photo_visual_dedupe import WorkVisualIndex, frame_vector, same_frame
 
 STATE="official-sitemap-checkpoint.json"
@@ -146,15 +145,25 @@ def run(out,seconds):
             m,aid=row["model"],row["album"]
             base,owner,pub,off,exc,known,hidden,recorded=data[m]
             local=next((a for a in pub["albums"] if a["id"]==aid),{"id":aid,"images":[]})
+            # Only exact registered public photo directory; never owner storage.
+            if local.get("images") and re.fullmatch(r"[a-zA-Z0-9_-]+",aid):
+                folder=base/"stored-albums"/aid
+                if not folder.is_dir():
+                    try:
+                        subprocess.run(["git","sparse-checkout","add",str(folder.relative_to(ROOT.parent))],
+                                       cwd=ROOT.parent,check=False,timeout=120,
+                                       stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                    except (OSError,subprocess.TimeoutExpired):pass
             index=WorkVisualIndex(base,local)
             required={p["sha256"] for a in owner["albums"]+pub["albums"] if a["id"]==aid for p in a.get("images",[]) if p.get("sha256") and p["sha256"] not in hidden}
             refs={r["sha256"] for r,_,_ in index.entries}
             complete=bool(required) and required.issubset(refs)
             vectors=[]
             for u,rec in row["photos"].items():
-                if rec["status"] in FINAL or time.monotonic()>deadline or urlsplit(u).hostname in blocked:continue
+                retry_reference=rec["status"]=="reference_incomplete" and complete and not rec.get("complete_reference")
+                if (rec["status"] in FINAL and not retry_reference) or time.monotonic()>deadline or urlsplit(u).hostname in blocked:continue
                 raw,status,code=read_image(session,u)
-                rec={"status":status,"http":code}
+                rec={"status":status,"http":code,"complete_reference":complete}
                 if raw is not None:
                     sha=hashlib.sha256(raw).hexdigest();rec["sha256"]=sha
                     # Watermark absence is never inferred from a URL or image size.
@@ -175,6 +184,7 @@ def run(out,seconds):
                 if code in STOP:blocked.add(urlsplit(u).hostname);state["blocked_media_hosts"]=sorted(blocked)
                 checkpoint(out,state)
             emit("WORK_RESULT",{"url":url,"model":m,"reference_required":len(required),"reference_verified":len(required&refs),**totals(row)})
+    for row in state["works"].values():row["counts"]=totals(row)
     state["last_run"]=os.getenv("GITHUB_RUN_ID")
     checkpoint(out,state)
     result=Counter()
@@ -185,7 +195,11 @@ def run(out,seconds):
         "never_visited":len(set(state["links"])-set(state["works"])),**result,
         "page_statuses":dict(Counter(r["status"] for r in state["works"].values()))})
     # Compact link-by-link rows are persisted in JSON, not image content.
-    emit("SITEMAP_CHECKPOINT",state)
+    # The artifact is authoritative; print small chunks so large JSON lines
+    # cannot be truncated by the CI log service.
+    for url,row in state["works"].items():
+        emit("SITEMAP_WORK_CHECKPOINT",{"url":url,"record":row})
+    emit("SITEMAP_STATE_HEADER",{k:v for k,v in state.items() if k!="works"})
     emit("REVERSE_CHECKPOINT",reverse)
 
 def test_sitemap():
