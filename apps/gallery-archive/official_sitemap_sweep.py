@@ -28,6 +28,12 @@ REVIEW={"candidate_same_frame","reference_incomplete"}
 def needs_review(record):
     """Only terminal evidence may remove a candidate from the review queue."""
     return record.get("status") not in FINAL
+def review_order(record):
+    return (record.get("review_attempts",0), record.get("status")!="pending")
+
+def work_review_order(row):
+    return min((review_order(p) for p in row.get("photos",{}).values() if needs_review(p)), default=(float("inf"),True))
+
 def page_identity(html,url,registries):
     soup=BeautifulSoup(html,"html.parser")
     if BOUNDARY.search(soup.get_text(" ",strip=True)):return [],"access_boundary"
@@ -145,7 +151,7 @@ def run(out,seconds):
         finally:browser.close()
         # Allow all work links to be recorded before spending the remaining budget on photo bytes.
         blocked=set(state.get("blocked_media_hosts",[]))
-        for url,row in state["works"].items():
+        for url,row in sorted(state["works"].items(),key=lambda item:work_review_order(item[1])):
             if row["status"]!="target" or time.monotonic()>deadline:continue
             m,aid=row["model"],row["album"]
             base,owner,pub,off,exc,known,hidden,recorded=data[m]
@@ -164,10 +170,10 @@ def run(out,seconds):
             refs={r["sha256"] for r,_,_ in index.entries}
             complete=bool(required) and required.issubset(refs)
             vectors=[]
-            for u,rec in row["photos"].items():
+            for u,rec in sorted(row["photos"].items(),key=lambda item:review_order(item[1])):
                 if not needs_review(rec) or time.monotonic()>deadline or urlsplit(u).hostname in blocked:continue
                 raw,status,code=read_image(session,u)
-                rec={"status":status,"http":code,"complete_reference":complete}
+                rec={"status":status,"http":code,"complete_reference":complete,"review_attempts":rec.get("review_attempts",0)+1}
                 if raw is not None:
                     sha=hashlib.sha256(raw).hexdigest();rec["sha256"]=sha
                     # Watermark absence is never inferred from a URL or image size.
@@ -217,6 +223,9 @@ def test_sitemap():
         assert totals({"status":"target","photos":{"a":{"status":status}}})["unresolved"]==1
     for status in FINAL:
         assert not needs_review({"status":status}), status
+    assert review_order({"status":"pending"}) < review_order({"status":"candidate_same_frame"})
+    assert review_order({"status":"reference_incomplete"}) < review_order({"status":"candidate_same_frame","review_attempts":1})
+    assert totals({"status":"target","photos":{str(i):{"status":s} for i,s in enumerate(["candidate_same_frame","reference_incomplete","pending","same_frame"])}})["unresolved"]==3
     emit("SITEMAP_FIXTURE",{"taxonomy_target":1,"menu_false_positive":0,"unresolved_not_new":1})
 
 if __name__=="__main__":
