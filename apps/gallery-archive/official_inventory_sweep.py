@@ -310,6 +310,9 @@ def video_evidence(html,page,targets):
         found=urls&targets
         if not found:continue
         reason=None
+        alt=str(node.get("alt","")).strip().lower()
+        if alt in {"sample_video_thumbnail","sample video thumbnail","preview video thumbnail","video thumbnail"}:
+            reason="publisher_alt_video_thumbnail"
         if node.name=="video" or node.find_parent("video"):reason="video_element"
         for parent in [node,*list(node.parents)[:5]]:
             attrs=" ".join(str(parent.get(k,"")) for k in ("class","id","alt","title","href","data-src","data-video"))
@@ -335,6 +338,7 @@ def test_video_evidence():
     html=f'<article><h2>Sample video</h2><a href="/movie.mp4"><img src="{a}"></a><h2>Photos</h2><img src="{b}"></article>'
     assert set(video_evidence(html,p,{a,b}))=={a}
     assert not video_evidence(f'<article><img src="{a}"></article>',p,{a})
+    assert video_evidence(f'<article><img alt="sample_video_thumbnail" src="{a}"></article>',p,{a})=={a:"publisher_alt_video_thumbnail"}
     emit("VIDEO_FIXTURE",{"confirmed_video":1,"ordinary_photo_excluded_from_video":1,"filename_only_rejected":1})
 
 def audit_video(out):
