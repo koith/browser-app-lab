@@ -2,7 +2,7 @@
 """Metadata-only discovery for independently identified first-party sources."""
 from __future__ import annotations
 import argparse, json, re, time
-from urllib.parse import urlsplit, urljoin, urlencode
+from urllib.parse import urlsplit, urljoin, urlencode, unquote
 from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree
 import requests
@@ -50,6 +50,14 @@ def body(html):
         bad.decompose()
     return soup, soup.select_one("main,article,[role=main]") or soup.body or soup
 
+def is_boundary(html):
+    # A generic CAPTCHA library loaded by a normal article is not itself
+    # an access challenge. Actual challenge UI or visible gate text is.
+    soup=BeautifulSoup(html,"html.parser")
+    if soup.select_one("iframe[src*='captcha'],form[id*='challenge'],#challenge-form,.g-recaptcha,hcaptcha-widget"):return True
+    for node in soup.select("script,style,template,noscript,nav,footer"):node.decompose()
+    return bool(BOUNDARY.search(soup.get_text(" ",strip=True)[:20000]))
+
 def candidates(html, page, kind, aliases):
     soup,scope=body(html)
     if not matching(scope.get_text(" ",strip=True),aliases):
@@ -92,9 +100,9 @@ class Client:
                     data.extend(chunk)
                     if len(data)>2_000_000:return "response_limit",""
                 html=bytes(data).decode(r.encoding or "utf-8",errors="replace")
-                if not robots and BOUNDARY.search(html[:20000]):return "access_boundary",""
+                if not robots and is_boundary(html):return "access_boundary",""
                 return "ok",html
-        except requests.RequestException:return "network_error",""
+        except requests.RequestException as exc:return "network_error_"+type(exc).__name__,""
     def setup(self,page):
         root=urlsplit(page);url=f"{root.scheme}://{root.netloc}/robots.txt"
         status,raw=self.get(url,True)
@@ -114,15 +122,22 @@ def audit(site,client):
     out["connection"]="connected"
     found=set(extra)|links(html,root,pattern,aliases,kind=="publisher")
     if re.fullmatch(pattern,path_query(root)):found.add(root)
-    for sm in maps[:2]:
+    pending_maps=list(maps[:2]);seen_maps=set()
+    while pending_maps and len(seen_maps)<5:
+        sm=pending_maps.pop(0)
+        if sm in seen_maps:continue
+        seen_maps.add(sm)
         status,xml=client.get(sm);out["sitemaps"]+=1
         out["statuses"][sm]=status
         if status!="ok":continue
         try: tree=ElementTree.fromstring(xml)
         except ElementTree.ParseError:continue
+        for el in tree.findall(".//{*}sitemap/{*}loc"):
+            u=el.text or ""
+            if same(root,u) and u not in seen_maps:pending_maps.append(u)
         for el in tree.findall(".//{*}url/{*}loc"):
             u=el.text or ""
-            if same(root,u) and re.fullmatch(pattern,path_query(u)) and matching(u,aliases):found.add(u)
+            if same(root,u) and re.fullmatch(pattern,path_query(u)) and matching(unquote(u),aliases):found.add(u)
     for action,field in list(observed_search_forms(html,root))[:1]:
         url=action+"?"+urlencode({field:model})
         if not same(root,url):continue
@@ -148,7 +163,8 @@ def test_source_adapter():
     from urllib.parse import urlsplit
     root="https://fixture.example"
     pages={"/robots.txt":"User-agent: *\nAllow: /\nSitemap: "+root+"/sitemap.xml",
-           "/sitemap.xml":'<urlset><url><loc>'+root+'/work/밈미</loc></url></urlset>',
+           "/sitemap.xml":'<sitemapindex><sitemap><loc>'+root+'/child.xml</loc></sitemap></sitemapindex>',
+           "/child.xml":'<urlset><url><loc>'+root+'/work/밈미</loc></url></urlset>',
            "/model":'<main><a href="/work/1">밈미</a><form action="/search"><input type="search" name="q"></form><a href="https://mirror.example/work/2">밈미</a></main>',
            "/search":'<main><a href="/work/3">밈미</a></main>',
            "/work/1":'<main>밈미 <div class="preview"><img src="/one.jpg"></div><aside><img alt="sample" src="/wrong.jpg"></aside></main>',
@@ -169,10 +185,12 @@ def test_source_adapter():
     try:
         with Local() as session:
             client=Client(session);r=audit(("fixture","publisher","밈미",("밈미",),root+"/model",r"/work/[^/]+",[]),client)
-        assert (r["works"],r["photo_candidates"],r["sitemaps"],r["search_requests"])==(3,3,1,1),r
+        assert (r["works"],r["photo_candidates"],r["sitemaps"],r["search_requests"])==(3,3,2,1),r
         ok,photos=candidates('<article>밈미 <figure><img src="/press.jpg"><figcaption>밈미 사진=홍길동 기자</figcaption></figure><figure><img src="/uncredited.jpg"><figcaption>밈미</figcaption></figure></article>',root+"/article/1","news",("밈미",))
         assert ok and photos=={root+"/press.jpg"}
-        print("OFFICIAL_SOURCE_FIXTURE",json.dumps({"works":3,"publisher_candidates":3,"news_candidates":1,"uncredited_candidates":0,"external_candidates":0},ensure_ascii=False),flush=True)
+        assert not is_boundary("<article>Normal reporting</article><script src=\"captcha.js\"></script>")
+        assert is_boundary("<main>Verify you are human</main>")
+        print("OFFICIAL_SOURCE_FIXTURE",json.dumps({"works":3,"publisher_candidates":3,"news_candidates":1,"uncredited_candidates":0,"external_candidates":0,"sitemap_xml":2,"challenge_cases":2},ensure_ascii=False),flush=True)
     finally:server.shutdown();thread.join();server.server_close()
 
 if __name__=="__main__":
