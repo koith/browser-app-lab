@@ -15,9 +15,12 @@
       "78bca5e9c360813431d28a0c6e8225c7000a515894e190c21a198c67102f6e86",
       "8c5823bba899158605015d354871e214086b5bb4c8145cf04e4c263c9c620139",
       "94008804f8703113f0620ef0f301ef270b3fbc7cdf0302accede15696d3b15d9",
+      "9b98c966091ec0d8be73d0475ef517fee3560dcb01c1c5221847edc79733da9b",
       "a3a7dc88870ea3af50992568935c4d4d996024fbaf751ece21cd9f816a46192e",
       "ac53b2aed845aa122a71abeecdc401ad2f9c4257a143cae01b85dbd5c5df73e1",
+      "bc4d25460af76b6ff164e7ac01ee7db461f1f5af9db7074fb5971fcf320dc835",
       "bd197fcf8fb516da2e309f0dc5584a48c0b5cd0987abee7da010abf53e8396d2",
+      "c1aee19fccc0998bbd712d48d93b149d733cfb74b482c7123d4b94b8dc7daa8b",
       "d69cc42c1ad75accbe48edaae6229838b986d1ff2dd249c717267472f7285edd",
       "dd77ddf21696ce416d47013c9e6f4714ddf9639a4b298aa4caaaf68d8a381e83",
       "e9c69a9f53c632c10b83ffddd312d9d08e42e79a823ab3be4a466681e1645d97",
@@ -48,7 +51,10 @@
       "https://djawaphoto.com/wp-content/uploads/2026/05/sample_07-3.jpg",
       "https://djawaphoto.com/wp-content/uploads/2026/05/sample_06-4.jpg",
       "https://djawaphoto.com/wp-content/uploads/2026/05/sample_cv-4.jpg",
-      "https://djawaphoto.com/wp-content/uploads/2026/05/sample_09-3.jpg"
+      "https://djawaphoto.com/wp-content/uploads/2026/05/sample_09-3.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2026/05/sample_04-4.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2026/05/sample_03-4.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2026/05/sample_02-4.jpg"
     ],
     "yui": []
   },
@@ -57,27 +63,6 @@
   ],
   "pending": {
     "mimmi": [
-      {
-        "model": "mimmi",
-        "album_id": "djawa-blossom-reverie",
-        "sha256": "9b98c966091ec0d8be73d0475ef517fee3560dcb01c1c5221847edc79733da9b",
-        "source": "https://djawaphoto.com/portfolio/blossom-reverie/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/05/sample_04-4.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-blossom-reverie",
-        "sha256": "bc4d25460af76b6ff164e7ac01ee7db461f1f5af9db7074fb5971fcf320dc835",
-        "source": "https://djawaphoto.com/portfolio/blossom-reverie/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/05/sample_03-4.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-blossom-reverie",
-        "sha256": "c1aee19fccc0998bbd712d48d93b149d733cfb74b482c7123d4b94b8dc7daa8b",
-        "source": "https://djawaphoto.com/portfolio/blossom-reverie/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/05/sample_02-4.jpg"
-      },
       {
         "model": "mimmi",
         "album_id": "djawa-christmas-special-2021-mimmi",
