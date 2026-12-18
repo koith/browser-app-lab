@@ -2,6 +2,7 @@
   "schema_version": 1,
   "attempted": {
     "mimmi": [
+      "061f8f582c42036a03f4efbd63147d0bc1e155e2b524c0e00c346a3682268cec",
       "19747d0b4d37c703b2b93ea429ffd36832e2c9ce2b9bd61b84fe1f84c70b1238",
       "3c2d2a509e19a59085ed3e42d0abd2bcaec6e4412803f6aecd53d6dc27134c9d",
       "43488ae67d3607887d473be28da015cc99bbd48c9f31e0e3cf6bb051285bb2f0",
@@ -12,7 +13,9 @@
       "ac53b2aed845aa122a71abeecdc401ad2f9c4257a143cae01b85dbd5c5df73e1",
       "bd197fcf8fb516da2e309f0dc5584a48c0b5cd0987abee7da010abf53e8396d2",
       "d69cc42c1ad75accbe48edaae6229838b986d1ff2dd249c717267472f7285edd",
-      "dd77ddf21696ce416d47013c9e6f4714ddf9639a4b298aa4caaaf68d8a381e83"
+      "dd77ddf21696ce416d47013c9e6f4714ddf9639a4b298aa4caaaf68d8a381e83",
+      "e9c69a9f53c632c10b83ffddd312d9d08e42e79a823ab3be4a466681e1645d97",
+      "efef2df29f1dc132cf50909b0e0fd2d8751b957d068215e85671da0495029549"
     ],
     "yui": []
   },
@@ -30,7 +33,10 @@
       "https://djawaphoto.com/wp-content/uploads/2025/12/sample_01-3.jpg",
       "https://djawaphoto.com/wp-content/uploads/2025/12/sample_06-3.jpg",
       "https://djawaphoto.com/wp-content/uploads/2025/12/sample_03-3.jpg",
-      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_02-3.jpg"
+      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_02-3.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_06s.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_07-3.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2026/05/sample_08-4.jpg"
     ],
     "yui": []
   },
@@ -39,27 +45,6 @@
   ],
   "pending": {
     "mimmi": [
-      {
-        "model": "mimmi",
-        "album_id": "djawa-asuna-the-maid",
-        "sha256": "e9c69a9f53c632c10b83ffddd312d9d08e42e79a823ab3be4a466681e1645d97",
-        "source": "https://djawaphoto.com/portfolio/asuna-the-maid/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_06s.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-asuna-the-maid",
-        "sha256": "efef2df29f1dc132cf50909b0e0fd2d8751b957d068215e85671da0495029549",
-        "source": "https://djawaphoto.com/portfolio/asuna-the-maid/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_07-3.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-blossom-reverie",
-        "sha256": "061f8f582c42036a03f4efbd63147d0bc1e155e2b524c0e00c346a3682268cec",
-        "source": "https://djawaphoto.com/portfolio/blossom-reverie/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/05/sample_08-4.jpg"
-      },
       {
         "model": "mimmi",
         "album_id": "djawa-blossom-reverie",
