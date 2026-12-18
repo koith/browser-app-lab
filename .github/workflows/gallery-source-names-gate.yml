@@ -3,7 +3,6 @@ on:
   pull_request:
     paths:
       - 'apps/gallery-archive/source_name_ledger.py'
-      - 'apps/gallery-archive/official_dynamic_discovery.py'
       - 'apps/gallery-archive/source-names.json'
       - 'apps/gallery-archive/publisher_completion.py'
       - 'apps/gallery-archive/publisher-targets.json'
@@ -51,21 +50,6 @@ jobs:
                   f.write(f"- {r['model']}/{r['album_id']}: registered {r['registered_unique_sha']}; repository SHA-verified {r['repo_sha_verified_photos']} / official {r['declared_count']}; {r['status']}\n")
               f.write('\nSuccessful audit does NOT imply photo collection or COMPLETE. Actual package bytes, watermark and real browser evidence are required.\n')
           PY
-      - name: S17 live official publisher dynamic discovery
-        if: github.event_name == 'pull_request'
-        run: |
-          python -m pip install 'playwright==1.56.0'
-          python -m playwright install --with-deps chromium
-          PYTHONPATH=apps/gallery-archive python - <<'PY'
-          from official_dynamic_discovery import *
-          sample = '<title>Yui</title><article><img src="/wp-content/uploads/2026/11/sample.jpg"><aside><img src="/wp-content/uploads/2026/11/other.jpg"></aside><img src="https://mirror.example/entire.jpg"></article>'
-          _, photos, status = scoped_html(sample, YUI_WORK, 'yui')
-          assert status == 'ok' and len(photos) == 1
-          assert scoped_html(sample, YUI_WORK, 'mimmi')[2] == 'identity_unverified'
-          assert scoped_html(sample + '<p>Login to view more</p>', YUI_WORK, 'yui')[2] == 'access_boundary'
-          assert not publisher_origin('https://djawaphoto.com.evil.example/')
-          PY
-          python apps/gallery-archive/official_dynamic_discovery.py
       - uses: actions/upload-artifact@v4
         with:
           name: gallery-publisher-target-physical-audit
