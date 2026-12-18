@@ -212,7 +212,8 @@ def persist_new_photos(stage, previous, remote, model, uploader=run,
                                  'sha256':row['sha256']})
                 # A completed pair is checkpointed before starting another.
                 # If this cannot be saved, stop rather than accumulate orphaned work.
-                if checkpoint is not None:
+                every=int(os.environ.get('GALLERY_PAIR_CHECKPOINT_EVERY','1') or 0)
+                if checkpoint is not None and every>0 and (len(accepted) % every == 0):
                     # TeraBox answers bursts of small writes with errno 400141 for a
                     # while. Back off (and refresh the web upload token) before giving up.
                     waits=[int(w) for w in os.environ.get('GALLERY_CHECKPOINT_BACKOFF','').split(',') if w.strip()]
@@ -224,7 +225,12 @@ def persist_new_photos(stage, previous, remote, model, uploader=run,
                         except (ValueError,OSError,TimeoutError) as error:
                             print('PRIVATE_PAIR_CHECKPOINT_FAILED',type(error).__name__,'retry',retry,flush=True)
                             if retry>=len(waits):
-                                stopped_for_budget=True
+                                # A missing receipt only means this pair is redone if the run
+                                # dies before the catalog commit; it is not a reason to stop.
+                                if os.environ.get('GALLERY_CHECKPOINT_OPTIONAL')=='1':
+                                    print('PRIVATE_PAIR_CHECKPOINT_SKIPPED',flush=True)
+                                else:
+                                    stopped_for_budget=True
                                 break
                             sleep(waits[retry])
                             if refresh_owner_state is not None:
