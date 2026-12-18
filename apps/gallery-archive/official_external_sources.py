@@ -7,7 +7,6 @@ from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree
 import requests
 from bs4 import BeautifulSoup
-from source_frontier import observed_search_forms
 
 # Seed URLs are observed first-party links, not guessed search endpoints.
 SITES = [
@@ -24,6 +23,19 @@ UA = "GalleryArchiveMetadata/1.0"
 def same(origin, url):
     p,q=urlsplit(origin),urlsplit(url)
     return p.scheme==q.scheme=="https" and p.netloc==q.netloc and not q.username and not q.fragment
+
+def observed_search_forms(html,page):
+    # New origins cannot use the legacy DJAWA-only URL validator.
+    # Restrict submission to exactly one public search control and same origin.
+    for f in BeautifulSoup(html,"html.parser").select("form"):
+        if f.get("method","get").lower()!="get" or f.has_attr("onsubmit") or f.select_one("[formaction],[formmethod],[formenctype]"):continue
+        controls=[x for x in f.select("input,select,textarea") if x.get("name") and not x.has_attr("disabled")]
+        if len(controls)!=1:continue
+        x=controls[0];name=x["name"];kind=x.get("type","text").lower()
+        if x.name!="input" or kind not in ("text","search") or not re.fullmatch(r"[\w-]{1,40}",name):continue
+        if kind!="search" and name.lower() not in ("q","s","search","query","keyword","keywords"):continue
+        action=urljoin(page,f.get("action") or page)
+        if same(page,action) and not urlsplit(action).query:yield action,name
 
 def path_query(url):
     p=urlsplit(url)
