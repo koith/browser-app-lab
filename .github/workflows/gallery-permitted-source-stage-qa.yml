@@ -11,6 +11,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/gallery-permitted-source-stage-qa.yml'
+      - 'apps/gallery-archive/verification/permitted-source-run-request.json'
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
@@ -22,8 +23,32 @@ on:
 permissions:
   contents: read
 jobs:
+  request_gate:
+    runs-on: ubuntu-24.04
+    outputs:
+      live: ${{ steps.request.outputs.live }}
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event_name == 'push'
+        with:
+          sparse-checkout: |
+            apps/gallery-archive/verification/permitted-source-run-request.json
+          sparse-checkout-cone-mode: false
+      - id: request
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          echo "live=false" >> "$GITHUB_OUTPUT"
+          if [ "$EVENT" != push ]; then exit 0; fi
+          git fetch --depth=1 origin "$BEFORE"
+          if git diff --name-only "$BEFORE" HEAD -- 'apps/gallery-archive/verification/permitted-source-run-request.json' | grep -Fxq 'apps/gallery-archive/verification/permitted-source-run-request.json'; then
+            python -c 'import json; from datetime import datetime; d=json.load(open("apps/gallery-archive/verification/permitted-source-run-request.json")); assert datetime.fromisoformat(d["requested_at"].replace("Z","+00:00")).tzinfo is not None'
+            echo "live=true" >> "$GITHUB_OUTPUT"
+          fi
   permitted_source_stage:
-    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    needs: request_gate
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || needs.request_gate.outputs.live == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     steps:
@@ -140,26 +165,26 @@ jobs:
       - name: S27-S29 one-photo local rclone end to end
         run: python apps/gallery-archive/official_local_rclone_e2e.py
       - name: Checkout exact selected album references for live comparison
-        if: github.event_name == 'workflow_dispatch' && inputs.live
+        if: ((github.event_name == 'workflow_dispatch' && inputs.live) || needs.request_gate.outputs.live == 'true')
         run: |
           git sparse-checkout add apps/mimmi-gallery/stored-albums/djawa-janus-scary-lantern-night/ apps/yui-gallery/stored-albums/djawa-privaty-public-samples/
       - name: Explicit requested full candidate sweep
-        if: github.event_name == 'workflow_dispatch' && inputs.live
+        if: ((github.event_name == 'workflow_dispatch' && inputs.live) || needs.request_gate.outputs.live == 'true')
         run: |
           if ! grep -q 'prior_run_50205696098_recovered' docs/gallery-archive/official-reverse-checkpoint.json; then
             git fetch --depth=1 origin 976bf6729d8c123bdf1630b73b166a71328b869a
           fi
           python apps/gallery-archive/official_sitemap_sweep.py --live --out "$RUNNER_TEMP/gallery-sweep"
       - uses: actions/upload-artifact@v4
-        if: always() && github.event_name == 'workflow_dispatch' && inputs.live
+        if: always() && ((github.event_name == 'workflow_dispatch' && inputs.live) || needs.request_gate.outputs.live == 'true')
         with:
           name: official-sweep-checkpoints
           path: ${{ runner.temp }}/gallery-sweep/*.json
           if-no-files-found: warn
           retention-days: 30
   persist_checkpoint:
-    if: always() && ((github.event_name == 'workflow_dispatch' && inputs.live && github.ref == 'refs/heads/main') || (github.event_name == 'push' && contains(github.event.head_commit.message, '#1511')))
-    needs: permitted_source_stage
+    if: always() && (((((github.event_name == 'workflow_dispatch' && inputs.live) || needs.request_gate.outputs.live == 'true')) && github.ref == 'refs/heads/main') || (github.event_name == 'push' && contains(github.event.head_commit.message, '#1511')))
+    needs: [request_gate, permitted_source_stage]
     concurrency:
       group: gallery-official-checkpoint-write
       cancel-in-progress: false
@@ -170,7 +195,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Wait for the one requested diagnostic and cancel duplicate
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && needs.request_gate.outputs.live != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -188,7 +213,7 @@ jobs:
         with:
           name: official-sweep-checkpoints
           path: /tmp/gallery-sweep
-          run-id: ${{ github.event_name == 'push' && 50240347930 || github.run_id }}
+          run-id: ${{ github.event_name == 'push' && needs.request_gate.outputs.live != 'true' && 50240347930 || github.run_id }}
           github-token: ${{ github.token }}
           repository: ${{ github.repository }}
       - name: Persist only official progress metadata with optimistic concurrency
