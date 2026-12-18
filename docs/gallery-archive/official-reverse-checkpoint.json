@@ -2,9 +2,27 @@
   "schema_version": 1,
   "attempted": {
     "mimmi": [
-      "19747d0b4d37c703b2b93ea429ffd36832e2c9ce2b9bd61b84fe1f84c70b1238"
+      "19747d0b4d37c703b2b93ea429ffd36832e2c9ce2b9bd61b84fe1f84c70b1238",
+      "3c2d2a509e19a59085ed3e42d0abd2bcaec6e4412803f6aecd53d6dc27134c9d",
+      "43488ae67d3607887d473be28da015cc99bbd48c9f31e0e3cf6bb051285bb2f0",
+      "76d25e458e119fb080d6476a9f39ee349e7ee1a0b67192dd26d17cb31bb2783e",
+      "8c5823bba899158605015d354871e214086b5bb4c8145cf04e4c263c9c620139"
     ],
     "yui": []
   },
-  "engine_blocked": false
+  "engine_blocked": false,
+  "prior_run_50205696098_recovered": true,
+  "attempted_urls": {
+    "mimmi": [
+      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_04-2.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_cv-2.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_05s.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_06ss.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_05-3.jpg"
+    ],
+    "yui": []
+  },
+  "external_search_unavailable": [
+    "duckduckgo"
+  ]
 }
