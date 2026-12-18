@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       live:
-        description: 'Run bounded permitted-source integration diagnostic'
+        description: 'Run complete observed official URL audit and resume reverse queue'
         type: boolean
         default: false
 permissions:
@@ -18,13 +18,14 @@ permissions:
 jobs:
   permitted_source_stage:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             apps/gallery-archive/official_integrated_run.py
+            apps/gallery-archive/official_inventory_sweep.py
             apps/gallery-archive/photo_visual_dedupe.py
             apps/gallery-archive/photo_quality_evidence.py
             apps/gallery-archive/perceptual_duplicate_audit.py
@@ -64,6 +65,7 @@ jobs:
             apps/gallery-archive/source_name_ledger.py
             apps/gallery-archive/visual_work_discovery.py
             docs/gallery-archive/official-reverse-checkpoint.json
+            docs/gallery-archive/official-photo-checkpoint.json
             docs/gallery-archive/official-source-leads.json
             apps/yui-gallery/publisher-catalogue.json
             apps/gallery-archive/official_dynamic_discovery.py
@@ -119,10 +121,71 @@ jobs:
         run: python apps/gallery-archive/official_display_probe.py
       - name: Integrated source boundary local regression
         run: python apps/gallery-archive/official_integrated_run.py
+      - name: Full sweep local response classification regression
+        run: python apps/gallery-archive/official_inventory_sweep.py
       - name: Checkout exact selected album references for live comparison
         if: github.event_name == 'workflow_dispatch' && inputs.live
         run: |
           git sparse-checkout add apps/mimmi-gallery/stored-albums/djawa-janus-scary-lantern-night/ apps/yui-gallery/stored-albums/djawa-privaty-public-samples/
-      - name: Explicit requested live integration
+      - name: Explicit requested full candidate sweep
         if: github.event_name == 'workflow_dispatch' && inputs.live
-        run: python apps/gallery-archive/official_integrated_run.py --live
+        run: |
+          if ! grep -q 'prior_run_50205696098_recovered' docs/gallery-archive/official-reverse-checkpoint.json; then
+            git fetch --depth=1 origin 976bf6729d8c123bdf1630b73b166a71328b869a
+          fi
+          python apps/gallery-archive/official_inventory_sweep.py --live --out "$RUNNER_TEMP/gallery-sweep"
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.live
+        with:
+          name: official-sweep-checkpoints
+          path: ${{ runner.temp }}/gallery-sweep/*.json
+          if-no-files-found: warn
+          retention-days: 30
+  persist_checkpoint:
+    if: github.event_name == 'workflow_dispatch' && inputs.live && github.ref == 'refs/heads/main'
+    needs: permitted_source_stage
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            docs/gallery-archive/official-reverse-checkpoint.json
+            docs/gallery-archive/official-photo-checkpoint.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: official-sweep-checkpoints
+          path: /tmp/gallery-sweep
+      - name: Persist only official progress metadata with optimistic concurrency
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          base=pathlib.Path('docs/gallery-archive')
+          out=pathlib.Path('/tmp/gallery-sweep')
+          reverse=json.loads((out/'official-reverse-checkpoint.json').read_text())
+          old=json.loads((base/'official-reverse-checkpoint.json').read_text())
+          assert reverse['schema_version']==old['schema_version']==1
+          for model in ('mimmi','yui'):
+              assert set(old['attempted'][model]).issubset(reverse['attempted'][model])
+          assert not old['engine_blocked'] or reverse['engine_blocked']
+          photo=json.loads((out/'official-photo-checkpoint.json').read_text())
+          assert photo['schema_version']==1
+          previous=base/'official-photo-checkpoint.json'
+          if previous.exists():
+              p=json.loads(previous.read_text())
+              for model in ('mimmi','yui'):
+                  assert set(p['models'][model]).issubset(photo['models'][model])
+          for name in ('official-reverse-checkpoint.json','official-photo-checkpoint.json'):
+              (base/name).write_bytes((out/name).read_bytes())
+          PY
+          git config user.name "gallery-checkpoint[bot]"
+          git config user.email "gallery-checkpoint[bot]@users.noreply.github.com"
+          git add docs/gallery-archive/official-reverse-checkpoint.json docs/gallery-archive/official-photo-checkpoint.json
+          if ! git diff --cached --quiet; then
+            git commit -m "checkpoint(gallery): persist verified official sweep progress"
+            git push origin HEAD:main
+          fi
+

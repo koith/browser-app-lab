@@ -1,0 +1,1919 @@
+{
+  "schema_version": 1,
+  "models": {
+    "mimmi": {
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_01-1000x1500.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "86fc9b899e4fe77271bd034ce64cc4ace02f0ce48988d4177f9fff1eb0881ddb",
+        "reference_sha": "f7de42c1ad27e5c200362deb54cc2b6be0f2ce0d1cc3c9b014f4736ec78e261f",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_01-1024x1536.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "33acfcb7d4a7d3014940b3506b21a336cd72a40955adb68d21be3bb1df200f91",
+        "reference_sha": "f7de42c1ad27e5c200362deb54cc2b6be0f2ce0d1cc3c9b014f4736ec78e261f",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_01-200x300.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "5c2ce36eec282a47e5b5131cc873fa06f7dbd2623d8557ec8eb69b5fa63779b0",
+        "reference_sha": "f7de42c1ad27e5c200362deb54cc2b6be0f2ce0d1cc3c9b014f4736ec78e261f",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_01-350x525.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "f919044238ef67063ce84094e044d02f295ec3764ef59414d7a5af2ff4ea4c9d",
+        "reference_sha": "f7de42c1ad27e5c200362deb54cc2b6be0f2ce0d1cc3c9b014f4736ec78e261f",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_01-650x975.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "052745ddfbb9dcf7cef4e2c609391299c28723afbc6eb1f1f28c50b06d3d02ca",
+        "reference_sha": "f7de42c1ad27e5c200362deb54cc2b6be0f2ce0d1cc3c9b014f4736ec78e261f",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_01-683x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "7898a2785cb1137cdcc651322e4c64fe27b7de64ffb0cc5824fb046401d89528",
+        "reference_sha": "f7de42c1ad27e5c200362deb54cc2b6be0f2ce0d1cc3c9b014f4736ec78e261f",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_01-768x1152.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "31c7c75d491a111d347b71789721f3c6d1edcd96cf9eb31c38f62a2f601a0e77",
+        "reference_sha": "f7de42c1ad27e5c200362deb54cc2b6be0f2ce0d1cc3c9b014f4736ec78e261f",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_02-1000x1500.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "c0c65a76549252728de1efba8b80eda9a06a27c0da76dd16ceb2fa590bf7d37e",
+        "reference_sha": "44eaf42efabc88e7ff8ba38dcaef34f2f40c7fa01d2a62f6af94a73cc1446c6d",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_02-1024x1536.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "c7b1c372533f47e07a2ac2103d0cf285db7dbde14ca368284d1eb5bc5357c2b0",
+        "reference_sha": "44eaf42efabc88e7ff8ba38dcaef34f2f40c7fa01d2a62f6af94a73cc1446c6d",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_02-200x300.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "d4b8bf579df50e20c310385d469d1c61e9bd714ccc4f8c4d32ba070b214c8a25",
+        "reference_sha": "44eaf42efabc88e7ff8ba38dcaef34f2f40c7fa01d2a62f6af94a73cc1446c6d",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_02-350x525.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "38579a6f535e1aa48b6f10215fa906eb70f93e98f7f112f163132686e356ac73",
+        "reference_sha": "44eaf42efabc88e7ff8ba38dcaef34f2f40c7fa01d2a62f6af94a73cc1446c6d",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_02-650x975.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "50a10082e29aef12445bfe9d59876268254e87b0ac3b3135bbec1cb736aa4940",
+        "reference_sha": "44eaf42efabc88e7ff8ba38dcaef34f2f40c7fa01d2a62f6af94a73cc1446c6d",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_02-683x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "950e857e082f05bfee32d6a1108c8e391daf573f29024077eeeee589d25c3232",
+        "reference_sha": "44eaf42efabc88e7ff8ba38dcaef34f2f40c7fa01d2a62f6af94a73cc1446c6d",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_02-768x1152.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "aaf7393565c8f00c5e848d7f331db116c41f8e35c722836eabe0dbed7711370d",
+        "reference_sha": "44eaf42efabc88e7ff8ba38dcaef34f2f40c7fa01d2a62f6af94a73cc1446c6d",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_03-1000x667.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "c5a61356d0ab17f5bf13b0d5e26dd7e846aeb7161f7cf8ce1456953444c545e4",
+        "reference_sha": "b7258312d4295fcb7ac092d8db83ffce88fef2a32a33d5511c4421aa36dcf268",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_03-1024x683.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "71acb5b792bd2522508e17f9fe28b1d1a7ee89eaaff4db6177814a11fef20adb",
+        "reference_sha": "b7258312d4295fcb7ac092d8db83ffce88fef2a32a33d5511c4421aa36dcf268",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_03-1536x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "17cd137e8f3f00aae9714b57380f5bcc3cbb915bb06bf0b6140724acd7cc87b7",
+        "reference_sha": "b7258312d4295fcb7ac092d8db83ffce88fef2a32a33d5511c4421aa36dcf268",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_03-300x200.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "964b0b30419ff4a9865854e4786393e9c87a51e6192aa017bd29e96d531b44ba",
+        "reference_sha": "b7258312d4295fcb7ac092d8db83ffce88fef2a32a33d5511c4421aa36dcf268",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_03-350x233.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "bda0ff3e854517e7dc2818218a7bb943a53923c12d64884a971fbd93043dd248",
+        "reference_sha": "b7258312d4295fcb7ac092d8db83ffce88fef2a32a33d5511c4421aa36dcf268",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_03-650x433.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "1590e3a0e8312b9a6fcebd909a02999a837b2f006f3d61751540f7e0fd0791fb",
+        "reference_sha": "b7258312d4295fcb7ac092d8db83ffce88fef2a32a33d5511c4421aa36dcf268",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_03-768x512.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "f1ed1b88f7a1f9bc44771b9fc577bdc38554354e9093ec7e63cc168791068ad8",
+        "reference_sha": "b7258312d4295fcb7ac092d8db83ffce88fef2a32a33d5511c4421aa36dcf268",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_04-1000x1500.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "8527bdb433de965fc1b22e0738360c2bce141999f4200920ebce8b5fe8156ed3",
+        "reference_sha": "cbe21ccfa968252afe62d29ad9c78e50de7e89b88ced7d6120e8fdc5db8a326e",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_04-1024x1536.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "1823bd812a119d001ee49e27c9dd3c275b21f27058cc972f9f8739180ed834a9",
+        "reference_sha": "cbe21ccfa968252afe62d29ad9c78e50de7e89b88ced7d6120e8fdc5db8a326e",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_04-200x300.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "5f6e5e540359574def1b293fdb73984d11591e3177c9b7ed4965d2fdf15da791",
+        "reference_sha": "cbe21ccfa968252afe62d29ad9c78e50de7e89b88ced7d6120e8fdc5db8a326e",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_04-350x525.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "1946a2726fef19f59f1c322b96d54967691f2ca43e5ebc892d0fd7313eefdba9",
+        "reference_sha": "cbe21ccfa968252afe62d29ad9c78e50de7e89b88ced7d6120e8fdc5db8a326e",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_04-650x975.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "3b6804298e38d7740a690b24771d9b1a75f8ac2088b7ae9c4e8c2534d3a63106",
+        "reference_sha": "cbe21ccfa968252afe62d29ad9c78e50de7e89b88ced7d6120e8fdc5db8a326e",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_04-683x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "7fb54b5cc8d5b9bd75e2520e595add034a8b952538dde65f88b73a2da056e047",
+        "reference_sha": "cbe21ccfa968252afe62d29ad9c78e50de7e89b88ced7d6120e8fdc5db8a326e",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_04-768x1152.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "12eb92ddce1f24b600a93f6d43a8f61f80513ada38afe88b80e058b4e4fc9c29",
+        "reference_sha": "cbe21ccfa968252afe62d29ad9c78e50de7e89b88ced7d6120e8fdc5db8a326e",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_05-1000x667.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "628a2264d1800fa339dbe6808348c6395e39100d1a8da31c52265a514a2fc288",
+        "reference_sha": "72b368839a255159fb4f9e4c8a9cea79181cf64fd49bc7c8cfffe06af263c8cf",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_05-1024x683.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "ca7ebe2e921d0dcefb688a0de64f7e01f423d1d90f92b0e910a3c1e1cfff4d09",
+        "reference_sha": "72b368839a255159fb4f9e4c8a9cea79181cf64fd49bc7c8cfffe06af263c8cf",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_05-1536x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "a936b96de309d0ea38d622a931a11da9996ff22c827a0c6211e86827aaa9cb0a",
+        "reference_sha": "72b368839a255159fb4f9e4c8a9cea79181cf64fd49bc7c8cfffe06af263c8cf",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_05-300x200.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "384b48aac1db74a71c1b3642ef589377d8889eddbfed962ac4a24e8f4e519eac",
+        "reference_sha": "72b368839a255159fb4f9e4c8a9cea79181cf64fd49bc7c8cfffe06af263c8cf",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_05-350x233.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "3259062f03bfdd99f21a1e90a12a139f999d3442bc6a4c4f94a13a119c2c30a6",
+        "reference_sha": "72b368839a255159fb4f9e4c8a9cea79181cf64fd49bc7c8cfffe06af263c8cf",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_05-650x433.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "fdf71faa35cdc293b273f21bf5d43349e3532dc762721817a5daa2eb79c9861b",
+        "reference_sha": "72b368839a255159fb4f9e4c8a9cea79181cf64fd49bc7c8cfffe06af263c8cf",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_05-768x512.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "2871515af85a73e1a26943e2e1f598a61fe1db4f4018c9b5005b47e7d72ed2c7",
+        "reference_sha": "72b368839a255159fb4f9e4c8a9cea79181cf64fd49bc7c8cfffe06af263c8cf",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_all-1000x1417.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "cea9581c03dbe9a7b2c0c2407eefad799028b7f7e296ecbabdc88bf00660f678",
+        "reference_sha": "707aebf77cb3f68bbc905620f1f111af3a3a1fbad10f83e121607cb5ce2bbe68",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_all-1084x1536.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "fd7693f15add6ba9bb907c38f77746a4d0289b71bb98329b18db3cdab4557a62",
+        "reference_sha": "707aebf77cb3f68bbc905620f1f111af3a3a1fbad10f83e121607cb5ce2bbe68",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_all-212x300.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "47679ca93cfa680c63a0c3eae667e72c8d788726c2dcfac783006bdd7167d9a4",
+        "reference_sha": "707aebf77cb3f68bbc905620f1f111af3a3a1fbad10f83e121607cb5ce2bbe68",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_all-350x496.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "74245eb1acbcd2461e8307dd4fa49c03394cdd887c0cec767ebd6bb72ab339c1",
+        "reference_sha": "707aebf77cb3f68bbc905620f1f111af3a3a1fbad10f83e121607cb5ce2bbe68",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_all-650x921.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "d5db4fcb7c1ecbe24d0ef7f861e850e8d8af1765587e83a7c7474c56268422d1",
+        "reference_sha": "707aebf77cb3f68bbc905620f1f111af3a3a1fbad10f83e121607cb5ce2bbe68",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_all-723x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "45084818d3402540e4f7d2df989330f0885da049579cf874ecfd55f52e3b5ee6",
+        "reference_sha": "707aebf77cb3f68bbc905620f1f111af3a3a1fbad10f83e121607cb5ce2bbe68",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_all-768x1088.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "3bb7e4136a224399b330d85b78378b44e3b9cd3014140958e8de5f8b0a85d663",
+        "reference_sha": "707aebf77cb3f68bbc905620f1f111af3a3a1fbad10f83e121607cb5ce2bbe68",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_cv-1000x1500.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "992d785879c121fd5ee5ba708d3c69b8c75045924702fb42edbb9f69e3e7532c",
+        "reference_sha": "d9edeb402018e5515a1fb02ccce35f62d1853fd06e0514aedc268ba43470f88e",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_cv-1024x1536.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "157ddbb61775259c60c072371c7aaae44be5866d806555f6827c85b03614c5a3",
+        "reference_sha": "d9edeb402018e5515a1fb02ccce35f62d1853fd06e0514aedc268ba43470f88e",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_cv-200x300.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "268ee6305706a528c000009e1fdd775252e7f0b69d3160671705bf09c4788c53",
+        "reference_sha": "d9edeb402018e5515a1fb02ccce35f62d1853fd06e0514aedc268ba43470f88e",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_cv-350x525.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "e8c43dbd07070ac7c602a64dd756172d0088c252e51f6f7699638df34d41a2dc",
+        "reference_sha": "d9edeb402018e5515a1fb02ccce35f62d1853fd06e0514aedc268ba43470f88e",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_cv-650x975.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "00462396a1e9a74966d1f1f3df8439c34cfecc18db104c9c4352d2ad0d76e5a8",
+        "reference_sha": "d9edeb402018e5515a1fb02ccce35f62d1853fd06e0514aedc268ba43470f88e",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_cv-683x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "4e5cc1d2abdce9b002cc6cb2ae3feb90f83584eb4c123d58b4392ffce3a2cf75",
+        "reference_sha": "d9edeb402018e5515a1fb02ccce35f62d1853fd06e0514aedc268ba43470f88e",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_cv-768x1152.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "d08a08c3d6cd205549c368bbd0b358bf5bd0160dba9c97af675ab353be9e50a6",
+        "reference_sha": "d9edeb402018e5515a1fb02ccce35f62d1853fd06e0514aedc268ba43470f88e",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      }
+    },
+    "yui": {
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_01-4-1024x1536.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "e7775d4d4a3ee10f1c899bae62d3e8910932314f6aeb854ad9f557fc355076c5",
+        "reference_sha": "99c6a74caa1025fb6e080a9669b0d5c209868744c92d496d103bece5b416e0e1",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_01-4-200x300.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "af2aaf3d8496cc9302b76da1007921c125c702c6e2ef6e249320e915ddb8f9a7",
+        "reference_sha": "99c6a74caa1025fb6e080a9669b0d5c209868744c92d496d103bece5b416e0e1",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_01-4-350x525.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "508b7c72cf3ffa22490240625afb5c5cfeefdf6763e32f41459933edae2f12b2",
+        "reference_sha": "99c6a74caa1025fb6e080a9669b0d5c209868744c92d496d103bece5b416e0e1",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_01-4-650x975.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "815217924a28c9d5eb5884c7c5d59e032dad5e37ec88fc411b5417f3026117b1",
+        "reference_sha": "99c6a74caa1025fb6e080a9669b0d5c209868744c92d496d103bece5b416e0e1",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_01-4-683x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "0375872314e4a388a4ebf7b95d1f831f9dfe0dc9f37c66112b84a1722deb7920",
+        "reference_sha": "99c6a74caa1025fb6e080a9669b0d5c209868744c92d496d103bece5b416e0e1",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_01-4-768x1152.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "d198706371530f22aca3ee4472669b14b916a6d138da5d9eaaf07f83146f13a3",
+        "reference_sha": "99c6a74caa1025fb6e080a9669b0d5c209868744c92d496d103bece5b416e0e1",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_01-4.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "d7da719271c9acf5853f64626c5dd19132161088292a58437951a9a7bcb44fb9",
+        "reference_sha": "99c6a74caa1025fb6e080a9669b0d5c209868744c92d496d103bece5b416e0e1",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_02-4-1024x1536.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "c1c59ea8a2929cf4d42084b431f3c5477752446ce18292b12e1260bd57c03752",
+        "reference_sha": "d011ea6821a5000f95197ff6acf7b7dfbac1646dc55b8b6c9b0fc921a41d8500",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_02-4-200x300.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "06d5dc54a9b369ffd7bb4a3ed54b0fb8d8000c577facb340a337a3ef30dc2a44",
+        "reference_sha": "d011ea6821a5000f95197ff6acf7b7dfbac1646dc55b8b6c9b0fc921a41d8500",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_02-4-350x525.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "ec68fae41c11d86e50fa2e69629e2eeac3ec8233c8df8ae2949ed8656bf0b2b5",
+        "reference_sha": "d011ea6821a5000f95197ff6acf7b7dfbac1646dc55b8b6c9b0fc921a41d8500",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_02-4-650x975.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "9b86204bcffce3bfc517e3497db0799e8b0462956cd84f6fb6e4d0648654ff1c",
+        "reference_sha": "d011ea6821a5000f95197ff6acf7b7dfbac1646dc55b8b6c9b0fc921a41d8500",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_02-4-683x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "102402e2b7efc07f89e4719c3a95cda677990f6b2596d5a1b2ddc640b895515b",
+        "reference_sha": "d011ea6821a5000f95197ff6acf7b7dfbac1646dc55b8b6c9b0fc921a41d8500",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_02-4-768x1152.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "66dbb92869af1a95722aa00d054ef35558acba2a73f680a624cce089035012a8",
+        "reference_sha": "d011ea6821a5000f95197ff6acf7b7dfbac1646dc55b8b6c9b0fc921a41d8500",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_02-4.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "d56d6fcb6b5283dfeeffd8abf5b17cb6adbb7e1b3281c3a1543635845af685d2",
+        "reference_sha": "d011ea6821a5000f95197ff6acf7b7dfbac1646dc55b8b6c9b0fc921a41d8500",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_03-4-1024x1536.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "938e0b20401da03ebba7c172a271af5dd293595ead2d17066524c5bf29307973",
+        "reference_sha": "441191f5172b4b9ddbc0db253cf8085df9b17bc4d3c134695146c153a96e4035",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_03-4-200x300.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "b3e73e26beaa900358cd386185b3c2c673b356c7af8242ae1ae0de1c507b2708",
+        "reference_sha": "441191f5172b4b9ddbc0db253cf8085df9b17bc4d3c134695146c153a96e4035",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_03-4-350x525.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "1dae229b05158c4a6e8a84a23e0ecda522a6195cdbda15e4bfb076cb84b41263",
+        "reference_sha": "441191f5172b4b9ddbc0db253cf8085df9b17bc4d3c134695146c153a96e4035",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_03-4-650x975.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "3e87bed29f82f9ec879416c8c1142b655b780ba0deec6ea38ae9fabdfad10fea",
+        "reference_sha": "441191f5172b4b9ddbc0db253cf8085df9b17bc4d3c134695146c153a96e4035",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_03-4-683x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "4900d7d2f95b8c3b813ad07a79cc71afaa6ca0369e16cdbde76a2cdbc3829cea",
+        "reference_sha": "441191f5172b4b9ddbc0db253cf8085df9b17bc4d3c134695146c153a96e4035",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_03-4-768x1152.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "c76ae902e7bd1461bc647dd600f6ac4b9454419412d3ec4bcbd49076aa40a2b9",
+        "reference_sha": "441191f5172b4b9ddbc0db253cf8085df9b17bc4d3c134695146c153a96e4035",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_03-4.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "94da3c3674180cee81ac9fb62b98252345a2c2d4892db2e4cfcdad0126b69a85",
+        "reference_sha": "441191f5172b4b9ddbc0db253cf8085df9b17bc4d3c134695146c153a96e4035",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_04-4-1024x1536.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "86fc367337b49818c350b4fea93feb4e87b89a2e064b741575572dab7e0ce54c",
+        "reference_sha": "cddee9cf98b6420a1733fa963e1571ef89fd83fa876988987474e30a543c7536",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_04-4-200x300.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "c82bb94a04d933ea0f04ad992fb8f08e837de77d9fd4ad244b39e0a586952a42",
+        "reference_sha": "cddee9cf98b6420a1733fa963e1571ef89fd83fa876988987474e30a543c7536",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_04-4-350x525.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "d9ef2b1e647d7cc4ba78c18c79e70db16e79116e8cbe72f72a4f81ad7583cc3e",
+        "reference_sha": "cddee9cf98b6420a1733fa963e1571ef89fd83fa876988987474e30a543c7536",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_04-4-650x975.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "792d36d02f25af0deea73d8f0b635d0d21c993c50d1fe40b51fa565939545884",
+        "reference_sha": "cddee9cf98b6420a1733fa963e1571ef89fd83fa876988987474e30a543c7536",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_04-4-683x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "f65186c8d799a66b31cbf63aaa9ffa8693ea5b6e072691f508165e0bb23ac0bb",
+        "reference_sha": "cddee9cf98b6420a1733fa963e1571ef89fd83fa876988987474e30a543c7536",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_04-4-768x1152.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "b7168bb2b63923cbe0144d690111c4a99c9a433ef0858de33aa3cc3e6837e90a",
+        "reference_sha": "cddee9cf98b6420a1733fa963e1571ef89fd83fa876988987474e30a543c7536",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_04-4.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "15ceb733dfa0eda257dda3e2a0973f93e0a01075428588ebf1421ece9cd47fb8",
+        "reference_sha": "cddee9cf98b6420a1733fa963e1571ef89fd83fa876988987474e30a543c7536",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_05-4-1024x1536.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "74c93cb66dd79a5ce98e67356652ac42cbfa8fbc753c6eb6ecbaaceb5deef3cb",
+        "reference_sha": "15d71377195d3942bbf707bdc4cc2d15c1cd471b7852833ad6bd6b129353ccab",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_05-4-200x300.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "252a7f12c5562d13185f957b0ce5facec4978b9a958d7af36ef960ee80d91ee8",
+        "reference_sha": "15d71377195d3942bbf707bdc4cc2d15c1cd471b7852833ad6bd6b129353ccab",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_05-4-350x525.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "6d250f42c8399a4c64b0e6ca80a28f163a503bbd0b303d8957af2c16b990aee2",
+        "reference_sha": "15d71377195d3942bbf707bdc4cc2d15c1cd471b7852833ad6bd6b129353ccab",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_05-4-650x975.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "f0577dc51e9e9d936baf315ef8518077d4ebe8bf45ab28f56c0a5222b61a2957",
+        "reference_sha": "15d71377195d3942bbf707bdc4cc2d15c1cd471b7852833ad6bd6b129353ccab",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_05-4-683x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "d852f8746ead04a6902f1e5c414e1d971320d8b67957657fb2a72e6302fb3be6",
+        "reference_sha": "15d71377195d3942bbf707bdc4cc2d15c1cd471b7852833ad6bd6b129353ccab",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_05-4-768x1152.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "437aaf71081782e728e253698f89763f6e2eff862440766fdfe20a1d8981c701",
+        "reference_sha": "15d71377195d3942bbf707bdc4cc2d15c1cd471b7852833ad6bd6b129353ccab",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_05-4.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "27adb783b3d78ca409cc5ff08da47079c1d0180d290b979d2b512071ba1127b3",
+        "reference_sha": "15d71377195d3942bbf707bdc4cc2d15c1cd471b7852833ad6bd6b129353ccab",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_06-4-1000x667.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "95cfe67dcd4f78db34beff6cb41902265b84e4a195955a2df48f4b27a704d75e",
+        "reference_sha": "2593220d2098dc075ec89a64ff5117884896b74edf3349060eb37834145653c5",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_06-4-1024x683.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "e3dfdf46ef35021fb557b640a0d1a1bfb585f294c3685974ae2b5af119a364ff",
+        "reference_sha": "2593220d2098dc075ec89a64ff5117884896b74edf3349060eb37834145653c5",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_06-4-1536x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "6e4c53170a0e119d93d33c3e8da9223c9c57b1859d0499f7f30492c1e4f2ac99",
+        "reference_sha": "2593220d2098dc075ec89a64ff5117884896b74edf3349060eb37834145653c5",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_06-4-300x200.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "dbe0381e35048ee6ef535cb6a0639b04a2e2af0b93972afbde181378359c2855",
+        "reference_sha": "2593220d2098dc075ec89a64ff5117884896b74edf3349060eb37834145653c5",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_06-4-350x233.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "9597ec44266a013269acf053bdf02a88b40e7812d809359dcc87e1b7c6be14b9",
+        "reference_sha": "2593220d2098dc075ec89a64ff5117884896b74edf3349060eb37834145653c5",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_06-4-650x433.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "abe6446f6c108fb87d24948b4fe65c8c9713a9ba1134907990c07394e35b80ec",
+        "reference_sha": "2593220d2098dc075ec89a64ff5117884896b74edf3349060eb37834145653c5",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_06-4-768x512.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "5d7cb084ecf5a74cd2cbdadda746b3905fa8f05db82fe5f789314971bddb97b1",
+        "reference_sha": "2593220d2098dc075ec89a64ff5117884896b74edf3349060eb37834145653c5",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_07-4-1000x667.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "57a97d805d85b30758aa4644f7236a5a612df32a3613e6448644d0de1d251e7a",
+        "reference_sha": "407e4e0339ae4234f2c30ad63697985fbb44ba239ebc02694a3902d8d6bc016b",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_07-4-1024x683.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "43d1bb4befc39e12d981bac655db297c410a15392e6f39b7681b17707e2e91dd",
+        "reference_sha": "407e4e0339ae4234f2c30ad63697985fbb44ba239ebc02694a3902d8d6bc016b",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_07-4-1536x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "7f7f2bedecbfd0fab984a0331e6edb13d5f20e9dfe84b621f0d7715de360010e",
+        "reference_sha": "407e4e0339ae4234f2c30ad63697985fbb44ba239ebc02694a3902d8d6bc016b",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_07-4-300x200.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "f15fc67818f9417fe36a0f6d160c3df9cf4a53e303bb7d29bf29929e51c59531",
+        "reference_sha": "407e4e0339ae4234f2c30ad63697985fbb44ba239ebc02694a3902d8d6bc016b",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_07-4-350x233.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "8c42e8e3110ee8214c9f19a736dcb6ad48e6b91906d6a77bf3100f7df204d7c9",
+        "reference_sha": "407e4e0339ae4234f2c30ad63697985fbb44ba239ebc02694a3902d8d6bc016b",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_07-4-650x433.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "139beb1bdea9ce7bde73bc8a9b88eb6b4b7a3d8f560257e2f5d5f668c45a71d5",
+        "reference_sha": "407e4e0339ae4234f2c30ad63697985fbb44ba239ebc02694a3902d8d6bc016b",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_07-4-768x512.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "5a71a41a245e9f832cf10305655c5da5bc3e6ef2acbc7d890a8c56b8d3914694",
+        "reference_sha": "407e4e0339ae4234f2c30ad63697985fbb44ba239ebc02694a3902d8d6bc016b",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_08-3-1000x667.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "be1e881dcb02ea769f76fb5fffffaca65abf1e4dc018a18b2a9d9956a0889e1b",
+        "reference_sha": "3fa43ec39ba230cf4622c2662ab7a42323bdaf6478610c8fff454b47ba19c337",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_08-3-1024x683.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "a580e29cd08865d32d841300f0b3fef136154ab45ac53489485a08c25d995988",
+        "reference_sha": "3fa43ec39ba230cf4622c2662ab7a42323bdaf6478610c8fff454b47ba19c337",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_08-3-1536x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "78839acdb4d5f4d9863b73d46ff3b11795c37cf04a780171da4789b5139473b3",
+        "reference_sha": "3fa43ec39ba230cf4622c2662ab7a42323bdaf6478610c8fff454b47ba19c337",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_08-3-300x200.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "0c680aff90600ed2256b13fdc406c83b2ec2b20dfd1525999c8201a5e8e5cb4e",
+        "reference_sha": "3fa43ec39ba230cf4622c2662ab7a42323bdaf6478610c8fff454b47ba19c337",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_08-3-350x233.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "ec7fcca8721d7b194f69388597cbee3b20e6b5b7f992efccb2b28d4c11d4296a",
+        "reference_sha": "3fa43ec39ba230cf4622c2662ab7a42323bdaf6478610c8fff454b47ba19c337",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_08-3-650x433.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "61e8e625760dd1e854dcc809f24da7b21722d870564e37a5ce1970f7627d1201",
+        "reference_sha": "3fa43ec39ba230cf4622c2662ab7a42323bdaf6478610c8fff454b47ba19c337",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_08-3-768x512.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "c9761d5a0b3badcb431337589f3d2dc0e43bf6f4c2db80b4e7201fb75255e2f9",
+        "reference_sha": "3fa43ec39ba230cf4622c2662ab7a42323bdaf6478610c8fff454b47ba19c337",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_09-2-1024x1536.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "2bd76dda85f8207bf51821aaa0e457011f441bde24bd09835bc205eb87023fb6",
+        "reference_sha": "808b8ec4c6616e9ca642607733a4ad40f08c6f1a850c57fa5808878ba47947a5",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_09-2-200x300.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "cbe3a8eb83060210499a1b16a0f5dfd533f05b4af3783619b2971ddae3eb67f2",
+        "reference_sha": "808b8ec4c6616e9ca642607733a4ad40f08c6f1a850c57fa5808878ba47947a5",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_09-2-350x525.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "6a44cd2e0e7b7254e30d7f412f222cb43c58a2926bd67f06fd37a721e4f7afe9",
+        "reference_sha": "808b8ec4c6616e9ca642607733a4ad40f08c6f1a850c57fa5808878ba47947a5",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_09-2-650x975.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "0a4911370f5672abb5aa2e22f54627587f6c279ba9cf83d111bd23ecc33b4dc9",
+        "reference_sha": "808b8ec4c6616e9ca642607733a4ad40f08c6f1a850c57fa5808878ba47947a5",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_09-2-683x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "520ef208f4dfa10d838e778e19967d2fbb9296908db1b5caf74ccead7bb78c19",
+        "reference_sha": "808b8ec4c6616e9ca642607733a4ad40f08c6f1a850c57fa5808878ba47947a5",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_09-2-768x1152.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "b6a80a18d3568dc4ee21e168f434392c72b6ffe6dff7b5f703e016448945c005",
+        "reference_sha": "808b8ec4c6616e9ca642607733a4ad40f08c6f1a850c57fa5808878ba47947a5",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_09-2.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "539c5ec72ba9251c3edbb54ef5cfbbc6495602234bd425e7e36fc88d8282c8ec",
+        "reference_sha": "808b8ec4c6616e9ca642607733a4ad40f08c6f1a850c57fa5808878ba47947a5",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_10-3-1024x1536.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "1cafd1b659567c9b3c6faeb634484e3d5ec57f032cd0b3ead915ababf2305c19",
+        "reference_sha": "13ed972b67873e3289caf6800ba4893cf9b81c6800a1f85b6c93cc0f2d442972",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_10-3-200x300.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "42aee0e81c9a3e9f2938f077bb219f0ba8b8e15167e037b05421f01eb6c88d0c",
+        "reference_sha": "13ed972b67873e3289caf6800ba4893cf9b81c6800a1f85b6c93cc0f2d442972",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_10-3-350x525.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "f0e792201b31d3c82c83050fc8c4b9c4dd376baa5752aa7765e61dbe92f38894",
+        "reference_sha": "13ed972b67873e3289caf6800ba4893cf9b81c6800a1f85b6c93cc0f2d442972",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_10-3-650x975.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "154995d6dbb4fc9ba4e82dc9b4af801874d372fa4858e5e633c541ea5fb1e6e3",
+        "reference_sha": "13ed972b67873e3289caf6800ba4893cf9b81c6800a1f85b6c93cc0f2d442972",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_10-3-683x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "867ab4766278d009f9738c5371e009a597cb5c8a409c04ac62654a76ac12fada",
+        "reference_sha": "13ed972b67873e3289caf6800ba4893cf9b81c6800a1f85b6c93cc0f2d442972",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_10-3-768x1152.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "42d3e68866d3bec36a46931ef8af52a6f979740b7bf616b7f02add04dc78fd99",
+        "reference_sha": "13ed972b67873e3289caf6800ba4893cf9b81c6800a1f85b6c93cc0f2d442972",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_10-3.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "cf5e3db518f7bebe687fbbabc2f85a3d247eb66ab861d482c9a08547cccea086",
+        "reference_sha": "13ed972b67873e3289caf6800ba4893cf9b81c6800a1f85b6c93cc0f2d442972",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_11-3-1024x1536.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "4b64700c7649dc76fde0827e97f0e36cc187f12c6983051fe09f533dd0b3d358",
+        "reference_sha": "690c202c09245a1e3d89eb67b7cdea5b1e5e70b248f5612feafab6101e4f11b4",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_11-3-200x300.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "e8a2c296960aeae6a4aec8ce851af0a75a28b9bba34a7fbc2e55f353cab7babd",
+        "reference_sha": "690c202c09245a1e3d89eb67b7cdea5b1e5e70b248f5612feafab6101e4f11b4",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_11-3-350x525.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "fcf44fb2dc2e09c8108d6a00b24e2724a6c8edbd706641e9c76ff7c8e1cc358b",
+        "reference_sha": "690c202c09245a1e3d89eb67b7cdea5b1e5e70b248f5612feafab6101e4f11b4",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_11-3-650x975.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "7dd52bd86ddc2b05ae13b64b9069a4e4d9534ebff8a1f8e4cf2a9743b0dbcf35",
+        "reference_sha": "690c202c09245a1e3d89eb67b7cdea5b1e5e70b248f5612feafab6101e4f11b4",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_11-3-683x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "d4e05f52ae902ea7c6e6400d297f5b03606fefe861f5392a4233451918ed2bb8",
+        "reference_sha": "690c202c09245a1e3d89eb67b7cdea5b1e5e70b248f5612feafab6101e4f11b4",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_11-3-768x1152.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "9627f2a8876f2ae5534c385e6f621a99dda8ba2659f452768f83b0fc015d6a59",
+        "reference_sha": "690c202c09245a1e3d89eb67b7cdea5b1e5e70b248f5612feafab6101e4f11b4",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_11-3.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "aba769c88e3731444384f9680fc577efcf656b05ea4bdce1adc21510077f88ae",
+        "reference_sha": "690c202c09245a1e3d89eb67b7cdea5b1e5e70b248f5612feafab6101e4f11b4",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_12-2-1000x667.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "ad90eac9899b352de0a6a38641a12990797fa3da441cccef900cc7669b778b47",
+        "reference_sha": "fc4347d9f9441d26519563b0291691561829e440fcb907ed847d4ba769800c54",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_12-2-1024x683.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "a83ffc1c7191aa8188a025f7f40af2507dab7eb0aa46d6f64e4e304423e2060f",
+        "reference_sha": "fc4347d9f9441d26519563b0291691561829e440fcb907ed847d4ba769800c54",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_12-2-1536x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "9cf1731a0be3fe196c8d7cc2c21d265f170a52f3be9f23d5ac4da1d4bf5b58b3",
+        "reference_sha": "fc4347d9f9441d26519563b0291691561829e440fcb907ed847d4ba769800c54",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_12-2-300x200.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "bf25ed06cab947249ffee85039622c7402897801495f5195dc4d760ffdcb38e0",
+        "reference_sha": "fc4347d9f9441d26519563b0291691561829e440fcb907ed847d4ba769800c54",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_12-2-350x233.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "2de11bd54c915a3968168880506963568b486dc60ca22dfa3009925466799e1f",
+        "reference_sha": "fc4347d9f9441d26519563b0291691561829e440fcb907ed847d4ba769800c54",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_12-2-650x433.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "331e65a5ff5fa408d204dbb21538065b419433764c3129decd998ccf6e6e4a96",
+        "reference_sha": "fc4347d9f9441d26519563b0291691561829e440fcb907ed847d4ba769800c54",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_12-2-768x512.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "24f8280de179853d6798c5d5c70995b6637ef7c3c226c7ba5e94e3424cf0754c",
+        "reference_sha": "fc4347d9f9441d26519563b0291691561829e440fcb907ed847d4ba769800c54",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_13-1-1000x667.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "e21de8fe69421ebe4c361f8171da1a20c1099ccd4474a82f27384325d743ca91",
+        "reference_sha": "31b5668d9866ab71e1125c33e85783acd98c77b157fd4a9579fe7eec9ef3fda3",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_13-1-1024x683.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "d49418ec1cdbbb843451957d229c8102e601024975b443435377c6f8ade62024",
+        "reference_sha": "31b5668d9866ab71e1125c33e85783acd98c77b157fd4a9579fe7eec9ef3fda3",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_13-1-1536x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "80bce5bbccef3676f01d1d324b1b654d698e8826055542edfd9da0f2cf80cb0d",
+        "reference_sha": "31b5668d9866ab71e1125c33e85783acd98c77b157fd4a9579fe7eec9ef3fda3",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_13-1-300x200.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "38648550d7596cc5bc0ba97fe46abdec79eedaecc7166786ca4f4c478b946d2f",
+        "reference_sha": "31b5668d9866ab71e1125c33e85783acd98c77b157fd4a9579fe7eec9ef3fda3",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_13-1-350x233.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "7a205de8ffc367d7eacd0c3b6e3e815a7a429b4671b2ad2d74fa9166f5cfb442",
+        "reference_sha": "31b5668d9866ab71e1125c33e85783acd98c77b157fd4a9579fe7eec9ef3fda3",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_13-1-650x433.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "8e2e695800f5ba3f6c84910bf9905e075c9ddfbcc60cdb4ac9307d46fc777cba",
+        "reference_sha": "31b5668d9866ab71e1125c33e85783acd98c77b157fd4a9579fe7eec9ef3fda3",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_13-1-768x512.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "8ae0e8c864f0009f6ae930a20b9a7cab28df317a8d0b7fba43e14ee492cff06a",
+        "reference_sha": "31b5668d9866ab71e1125c33e85783acd98c77b157fd4a9579fe7eec9ef3fda3",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_14-2-1024x1536.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "449b048c2cdc35302d24bcc63c6e88f22a37bff2c2c2ff9ed3658fbc6929be50",
+        "reference_sha": "bc1bdc5b26f4f17f3fdbe16b41908beb29295c8f79ecc3bf3e0f092fcadaefa4",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_14-2-200x300.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "0a9164790618f95641780f1f57545ae5ffcf381f6f928c9b35be8a6d0f1ecb85",
+        "reference_sha": "bc1bdc5b26f4f17f3fdbe16b41908beb29295c8f79ecc3bf3e0f092fcadaefa4",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_14-2-350x525.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "dc542056ade71d96f7a2098664f21b7847a2fbe37973aaa364736846d8031c2b",
+        "reference_sha": "bc1bdc5b26f4f17f3fdbe16b41908beb29295c8f79ecc3bf3e0f092fcadaefa4",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_14-2-650x975.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "b3103ea35a28f95953b7b2cab27655a97662a0fe8755df7b824e66a8e5d79769",
+        "reference_sha": "bc1bdc5b26f4f17f3fdbe16b41908beb29295c8f79ecc3bf3e0f092fcadaefa4",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_14-2-683x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "f59879d5be1e7700ab4d7368c5f5e9c8dbb7542e8e49bf736b1b9ad73d96f4b1",
+        "reference_sha": "bc1bdc5b26f4f17f3fdbe16b41908beb29295c8f79ecc3bf3e0f092fcadaefa4",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_14-2-768x1152.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "3e985c308fbd96479835e00f95678d8cb4146e51a97d292514fddc697f630434",
+        "reference_sha": "bc1bdc5b26f4f17f3fdbe16b41908beb29295c8f79ecc3bf3e0f092fcadaefa4",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_14-2.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "c51a6f6032b3e1d8896664c20c869c756c2573e9bce81d36ef2d187f09f7af43",
+        "reference_sha": "bc1bdc5b26f4f17f3fdbe16b41908beb29295c8f79ecc3bf3e0f092fcadaefa4",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_15-1-1024x1536.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "5edb6a3959383e4b4bbbf40884847ad2172788b1d98d24f3b1a669b9f94190e4",
+        "reference_sha": "781afaf2f2331abef0a63aa177767b2739a5994442e3998225190fc0df95253e",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_15-1-200x300.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "589b9c639d0f8f23cee15d7a90387df5cf61ce06a8bd79a3a86c18191dabbb0c",
+        "reference_sha": "781afaf2f2331abef0a63aa177767b2739a5994442e3998225190fc0df95253e",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_15-1-350x525.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "2c52b4afe827dd4c5043afffd6ccb6757e4162f8bdff8b82e72b5c54e4dcb602",
+        "reference_sha": "781afaf2f2331abef0a63aa177767b2739a5994442e3998225190fc0df95253e",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_15-1-650x975.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "f763aa0b9f706c1cc7e964dd9ff1b25e9f80eca00f69694243ca61a685404991",
+        "reference_sha": "781afaf2f2331abef0a63aa177767b2739a5994442e3998225190fc0df95253e",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_15-1-683x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "2955c3e1b7ddec2ac4ca48818c77c672df620ab57d8c666ab19a01a6a380f2be",
+        "reference_sha": "781afaf2f2331abef0a63aa177767b2739a5994442e3998225190fc0df95253e",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_15-1-768x1152.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "723a33f4d9907f2c1819791202ba19fef3dc178212025feb7bac5b1091e6c8e4",
+        "reference_sha": "781afaf2f2331abef0a63aa177767b2739a5994442e3998225190fc0df95253e",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_15-1.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "e010a061d317e916073514b38a1e608dcf2693e3f7e3a5426dff2d2b1d544b9f",
+        "reference_sha": "781afaf2f2331abef0a63aa177767b2739a5994442e3998225190fc0df95253e",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_16-2-1024x1536.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "282895731e122acdfeb74d36dd400dbd62f715e2b41bba34fb5250029300434f",
+        "reference_sha": "6b0331d1d5c200f64a6fb218de8f961fc0d68908af18c8aeef03bc734b329165",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_16-2-200x300.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "525f7a0ab79972d1440642829ba96959ad81ebf138538258ce2a76f88651ff9e",
+        "reference_sha": "6b0331d1d5c200f64a6fb218de8f961fc0d68908af18c8aeef03bc734b329165",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_16-2-350x525.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "29c19ecff06055e3bc511706907f87d65ad885cc78f2312e181d5193a291ebb1",
+        "reference_sha": "6b0331d1d5c200f64a6fb218de8f961fc0d68908af18c8aeef03bc734b329165",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_16-2-650x975.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "81ec17f445b7a9a9ff820d680b30d36f814e1b2c320bc2bc96c9fac88daaac85",
+        "reference_sha": "6b0331d1d5c200f64a6fb218de8f961fc0d68908af18c8aeef03bc734b329165",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_16-2-683x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "9e5bac160c1629128c58453476d7d5e889f620bfde568680ad1298f7bf0013f6",
+        "reference_sha": "6b0331d1d5c200f64a6fb218de8f961fc0d68908af18c8aeef03bc734b329165",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_16-2-768x1152.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "8cbb3f7f38762285b22b1c526c0bf90d85fd6d7d64939c3e76bfd143ff3692cd",
+        "reference_sha": "6b0331d1d5c200f64a6fb218de8f961fc0d68908af18c8aeef03bc734b329165",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_16-2.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "b9884ecb2f6792b39c71426e452822a95adef46596543a6aacdae3743eea2670",
+        "reference_sha": "6b0331d1d5c200f64a6fb218de8f961fc0d68908af18c8aeef03bc734b329165",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_17-1-1024x1536.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "d86bf074abd95ed75c97837b803e86ad61dc5e3d0c784c25746eeba7772ac113",
+        "reference_sha": "3162c475b738ed275ed31070a87a2f6a38ed2d6f35a90639961ce2dc14c77ea7",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_17-1-200x300.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "f1aedc1f3dd9dd977240aaa534880d2569b3d79e7a28083d74218a4991915c75",
+        "reference_sha": "3162c475b738ed275ed31070a87a2f6a38ed2d6f35a90639961ce2dc14c77ea7",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_17-1-350x525.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "82a91d3980df67de17fcc4608861e0593aeae9aaa0ac2e0fb513418b61098c08",
+        "reference_sha": "3162c475b738ed275ed31070a87a2f6a38ed2d6f35a90639961ce2dc14c77ea7",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_17-1-650x975.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "e26ffe577389078c41b39413ec2e2fb822c9ac271a0c0bb54f8f38994ff2a531",
+        "reference_sha": "3162c475b738ed275ed31070a87a2f6a38ed2d6f35a90639961ce2dc14c77ea7",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_17-1-683x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "3f19c1ee738d4a1c369274f2051768a61d5807f3cdf870333a5efd8debb51493",
+        "reference_sha": "3162c475b738ed275ed31070a87a2f6a38ed2d6f35a90639961ce2dc14c77ea7",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_17-1-768x1152.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "625914b78bc88d6d58465ee4dc32bde5a1162590c9aaff389a95a5bb15920efe",
+        "reference_sha": "3162c475b738ed275ed31070a87a2f6a38ed2d6f35a90639961ce2dc14c77ea7",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_17-1.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "1c0e7930d5988ead709a6b3ef4527f1aad6c67f6ac2a4def3728e57c5a999cc6",
+        "reference_sha": "3162c475b738ed275ed31070a87a2f6a38ed2d6f35a90639961ce2dc14c77ea7",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_18-2-1024x1536.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "d7db15af72f7de654e16d22a15fb1eb411774eeee7ed5781a6b042a1da4fe089",
+        "reference_sha": "8993614b73604606393b06dfac515316d8b9d69a4b427f19021faa6616ec1e33",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_18-2-200x300.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "cd60bbd6cfc6aee682af95386c60297ebb2d440f1fd4cc91da2d2827f138040c",
+        "reference_sha": "8993614b73604606393b06dfac515316d8b9d69a4b427f19021faa6616ec1e33",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_18-2-350x525.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "948123d7f7e68bbaa4fd356c3f0fd41cf5b7722e9da97dac903e082c9a58311f",
+        "reference_sha": "8993614b73604606393b06dfac515316d8b9d69a4b427f19021faa6616ec1e33",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_18-2-650x975.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "0d5d451068555a7b842a0f847c76b9237682d6682ac1d9ac9b05395719da764c",
+        "reference_sha": "8993614b73604606393b06dfac515316d8b9d69a4b427f19021faa6616ec1e33",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_18-2-683x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "f627b75276cf1ec217a5a6dbb8b1e3f3ede1c6330d8ce5534bfe3caebbed33cb",
+        "reference_sha": "8993614b73604606393b06dfac515316d8b9d69a4b427f19021faa6616ec1e33",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_18-2-768x1152.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "907c0e0076f0f36a540cb7b7c5c659d1d517fed6484c423eea9ad4f2ef587ee6",
+        "reference_sha": "8993614b73604606393b06dfac515316d8b9d69a4b427f19021faa6616ec1e33",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_18-2.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "51ace61a5dc25bc33d078933b603dea73ade156606d3e5206e88783cf339b181",
+        "reference_sha": "8993614b73604606393b06dfac515316d8b9d69a4b427f19021faa6616ec1e33",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_19-2-1000x1500.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "d79d2df10c0bbb1c99c0fd2f444b9f1013d5cdc634fb5faf331f27ba666dc939",
+        "reference_sha": "155dd960a87aa929630a343e3b496fb0c9cfc2e5ba33bfd5cd841f47ed0d9764",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_19-2-1024x1536.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "78b4d82b0f2ee976b91449b8e1f22774d2e307df37965bd1e1c859528f255a15",
+        "reference_sha": "155dd960a87aa929630a343e3b496fb0c9cfc2e5ba33bfd5cd841f47ed0d9764",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_19-2-200x300.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "275879db988191b10ac653bd87ef68d301881070cf1023e62c347d1098f91338",
+        "reference_sha": "155dd960a87aa929630a343e3b496fb0c9cfc2e5ba33bfd5cd841f47ed0d9764",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_19-2-350x525.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "14cf380ac527bc51424498081440e91954e60966a71f410c3ee07bb642a9ac47",
+        "reference_sha": "155dd960a87aa929630a343e3b496fb0c9cfc2e5ba33bfd5cd841f47ed0d9764",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_19-2-650x975.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "3abb14f4fd564c548b3a6fac0d7693a56f9e1edf4e44327cf22b003b35f139ca",
+        "reference_sha": "155dd960a87aa929630a343e3b496fb0c9cfc2e5ba33bfd5cd841f47ed0d9764",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_19-2-683x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "5be5f5f023aea0d1c831611747295b05e4766c5587f8f6a55a049a0c5df086b2",
+        "reference_sha": "155dd960a87aa929630a343e3b496fb0c9cfc2e5ba33bfd5cd841f47ed0d9764",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_19-2-768x1152.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "48686511731c8b043f37d00d641c3504b213cc16df53a3eba057c28aaa31cf25",
+        "reference_sha": "155dd960a87aa929630a343e3b496fb0c9cfc2e5ba33bfd5cd841f47ed0d9764",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_19-2.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "bfe2cb09bbc29e7e71f614e69264d76c130db62e691d17a106cbf33ca43007d0",
+        "reference_sha": "155dd960a87aa929630a343e3b496fb0c9cfc2e5ba33bfd5cd841f47ed0d9764",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_20-1-1000x1500.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "eebfb4fed6ca3cbc5e01517c54b7edb59282834066220e13983d1bc12bb60c3b",
+        "reference_sha": "8d58100f379e92d97beab04c7425bc28b04c1b6858312941521a528bff29a78b",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_20-1-1024x1536.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "1fb71007d0b83b99fc3d1f94f883cfb88a3bd0a98ccab6af5014aa944ed4b911",
+        "reference_sha": "8d58100f379e92d97beab04c7425bc28b04c1b6858312941521a528bff29a78b",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_20-1-200x300.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "3628b38259d3703980b88d5d124f62511249f58aa23bf6e6b4c30ca7ed258236",
+        "reference_sha": "8d58100f379e92d97beab04c7425bc28b04c1b6858312941521a528bff29a78b",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_20-1-350x525.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "22eeefa1c3178b3a1a6739bf4e681ea781caaa2c289966c35df104b7819d5fc5",
+        "reference_sha": "8d58100f379e92d97beab04c7425bc28b04c1b6858312941521a528bff29a78b",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_20-1-650x975.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "011562a95a8509662b62e3362ac9788a058800c0b6caf19621ff4690fef5ca64",
+        "reference_sha": "8d58100f379e92d97beab04c7425bc28b04c1b6858312941521a528bff29a78b",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_20-1-683x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "a9daf3d76a58b7415303b9881415caf808e6e822561146d351ba76d7bcf693a4",
+        "reference_sha": "8d58100f379e92d97beab04c7425bc28b04c1b6858312941521a528bff29a78b",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_20-1-768x1152.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "e67af459437953f7066c00415a6105f4573917fac76b141bca2504b58ade4a7c",
+        "reference_sha": "8d58100f379e92d97beab04c7425bc28b04c1b6858312941521a528bff29a78b",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_21-1-1000x667.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "56340dfd42f5025df106b8b9352fe015b44d85d840fee80b7a62b2ebaa6aab3c",
+        "reference_sha": "7624af0ba7f7ba2083369447641e38494d5c3d4143dfde261aed445516ff3a8f",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_21-1-1024x683.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "4a97f88a4f547ed041e629db0607afad01b29c3cb9528200bafcd85f99f4cc75",
+        "reference_sha": "7624af0ba7f7ba2083369447641e38494d5c3d4143dfde261aed445516ff3a8f",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_21-1-1536x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "cfccf502d20a8231f1cd4ed60d25bd3e0dda1143e57868f0e96c359fd5475616",
+        "reference_sha": "7624af0ba7f7ba2083369447641e38494d5c3d4143dfde261aed445516ff3a8f",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_21-1-300x200.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "c03269000ea118c5b1849726f4a1773b7addc5d7db0ab10349587b8cb60a23a3",
+        "reference_sha": "7624af0ba7f7ba2083369447641e38494d5c3d4143dfde261aed445516ff3a8f",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_21-1-350x233.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "7381b2a3da2e16d33b039db60fa77744abb2d3389cadb0354ff449418d18395a",
+        "reference_sha": "7624af0ba7f7ba2083369447641e38494d5c3d4143dfde261aed445516ff3a8f",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_21-1-650x433.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "0fd16a62012cdcdb92286e2e81f7edf280939ea1868e7ae2b99385213e4e0cba",
+        "reference_sha": "7624af0ba7f7ba2083369447641e38494d5c3d4143dfde261aed445516ff3a8f",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_21-1-768x512.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "1c9ca18d78d887b86389eabe237b11e06cec8ed7638381ed2e32979cea7a7eda",
+        "reference_sha": "7624af0ba7f7ba2083369447641e38494d5c3d4143dfde261aed445516ff3a8f",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_22-1-1000x1500.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "9c79c5d345450d1bdba26f9fcfee864e54b208bf2ea42d60ac5890601146e306",
+        "reference_sha": "283fec3fb94ca8ab381482cfaf8805c78f31c3e2cbffac1a0977c6e9ab90779d",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_22-1-1024x1536.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "ff2a71b80658a66120efcd410a0d8764be2de4ac81386c0a9b5da5a8e3a856c8",
+        "reference_sha": "283fec3fb94ca8ab381482cfaf8805c78f31c3e2cbffac1a0977c6e9ab90779d",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_22-1-200x300.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "f360a2834c667c0ffbbabe7bdb081519e3365ae9d4848e0eebe06e7d8d57e072",
+        "reference_sha": "283fec3fb94ca8ab381482cfaf8805c78f31c3e2cbffac1a0977c6e9ab90779d",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_22-1-350x525.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "2c743d3388963df300cec5b8455f8b21c2df4d3fb6f19b331da6643775eaa99a",
+        "reference_sha": "283fec3fb94ca8ab381482cfaf8805c78f31c3e2cbffac1a0977c6e9ab90779d",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_22-1-650x975.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "4f128049ec1df6853a3c65a4cacdb342f339b92aed62979995967d6700feeaa1",
+        "reference_sha": "283fec3fb94ca8ab381482cfaf8805c78f31c3e2cbffac1a0977c6e9ab90779d",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_22-1-683x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "3a9b0d659f1026e1c7de4e682b1fc52cc85c5058d3f20990dc36b0668e0f6733",
+        "reference_sha": "283fec3fb94ca8ab381482cfaf8805c78f31c3e2cbffac1a0977c6e9ab90779d",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_22-1-768x1152.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "6b0d0bdc4bacbc9cc3ff112f3db50d080b55f6851a85cfbd68bafe2b6a9db0e9",
+        "reference_sha": "283fec3fb94ca8ab381482cfaf8805c78f31c3e2cbffac1a0977c6e9ab90779d",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_23-1-1000x667.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "bf6fdfda395870ff37c90a2bd9077b22ef1d221c2bb3713522cef795582caa04",
+        "reference_sha": "6499b13d54b629794e1c5a7b362aceb670cfdecc64374aa99c469ebb96f152fd",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_23-1-1024x683.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "e0a10cad57f82970b247003f11dadf411f6ad0ceb75ee5a462e705ad4e4adc2e",
+        "reference_sha": "6499b13d54b629794e1c5a7b362aceb670cfdecc64374aa99c469ebb96f152fd",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_23-1-1536x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "09855482684fa79ad5282499c0f6c5faf0992f0d432bf71d0f60844fb15d8bdd",
+        "reference_sha": "6499b13d54b629794e1c5a7b362aceb670cfdecc64374aa99c469ebb96f152fd",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_23-1-300x200.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "d815081a081b52963dd54f6dd45fabdc406b143b96f9d7acd3879f64a65ee0d2",
+        "reference_sha": "6499b13d54b629794e1c5a7b362aceb670cfdecc64374aa99c469ebb96f152fd",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_23-1-350x233.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "d6971699e6de7bf02777ced2f768c06959c036177da7bb75245e4e29558da295",
+        "reference_sha": "6499b13d54b629794e1c5a7b362aceb670cfdecc64374aa99c469ebb96f152fd",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_23-1-650x433.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "23ac0f40da20aeb11d24a80768a15ca636ab24804c09c5d87cea640abb969ca2",
+        "reference_sha": "6499b13d54b629794e1c5a7b362aceb670cfdecc64374aa99c469ebb96f152fd",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_23-1-768x512.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "d3aec0b7ca647de6465e5dc1c6974a73dad42e6cf98ef5ce3d9fd2962085eb39",
+        "reference_sha": "6499b13d54b629794e1c5a7b362aceb670cfdecc64374aa99c469ebb96f152fd",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_24-1-1000x1500.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "442e8ec23e8fe9416ae60fefa8c224d95cb2bbd853603b0d37443778a39eed4f",
+        "reference_sha": "203a6bd244d0d34a13260294d8bbfec02ff1730dbeb01b78e2bbe2ac7f86696a",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_24-1-1024x1536.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "737f2973849629633c171b4d07d4af5ed4f557705c7dcc1b1b98471f1e47f6b4",
+        "reference_sha": "203a6bd244d0d34a13260294d8bbfec02ff1730dbeb01b78e2bbe2ac7f86696a",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_24-1-200x300.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "0717404620b8656bd94dc09f4cd3485df69841da21aab788cd0d88aa5f24e76e",
+        "reference_sha": "203a6bd244d0d34a13260294d8bbfec02ff1730dbeb01b78e2bbe2ac7f86696a",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_24-1-350x525.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "44e21bc1e282834556162f0a67e1b9029e6a6a7b3fb3451854b5c6747c76ff4d",
+        "reference_sha": "203a6bd244d0d34a13260294d8bbfec02ff1730dbeb01b78e2bbe2ac7f86696a",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_24-1-650x975.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "5f0d0da926ed61ea2d7b64fbfaeb0db83a7ba29afd263a46bacaee9ae56cb209",
+        "reference_sha": "203a6bd244d0d34a13260294d8bbfec02ff1730dbeb01b78e2bbe2ac7f86696a",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_24-1-683x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "0f9713a9fc57a17034e98d550c9f2daa730cac9c2a4ae685cea88040d345d0aa",
+        "reference_sha": "203a6bd244d0d34a13260294d8bbfec02ff1730dbeb01b78e2bbe2ac7f86696a",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_24-1-768x1152.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "81833d64f1b4484b0b66217a495b8c336816e0d6976a7f7d2b6246792d5e8d6c",
+        "reference_sha": "203a6bd244d0d34a13260294d8bbfec02ff1730dbeb01b78e2bbe2ac7f86696a",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_cv1-1-1024x1536.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "532ebb372c05441543d746d8b828623bc7ad75bbba15495b82118cdf26dcda9b",
+        "reference_sha": "a685ca9797c949ccc07efab70aca2aa068ed01993c2c476aa96d86e881dfa313",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_cv1-1-200x300.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "64234955cf605c034371fecb7636487161b47708f750767358556d5dbcce21c6",
+        "reference_sha": "a685ca9797c949ccc07efab70aca2aa068ed01993c2c476aa96d86e881dfa313",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_cv1-1-350x525.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "8c7654c28f58fdd5fe1a6501328d26ec3b2c31ee67ea0bb6a961a916b10fa76d",
+        "reference_sha": "a685ca9797c949ccc07efab70aca2aa068ed01993c2c476aa96d86e881dfa313",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_cv1-1-650x975.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "c5be71d5012fcbec6424af9ce5ad79dae2132214935471fd190f036caf588584",
+        "reference_sha": "a685ca9797c949ccc07efab70aca2aa068ed01993c2c476aa96d86e881dfa313",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_cv1-1-683x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "ae1f20f4333381ad44fd22e4c2afa3a19ae56433148d68ce0c73c828bd675a28",
+        "reference_sha": "a685ca9797c949ccc07efab70aca2aa068ed01993c2c476aa96d86e881dfa313",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_cv1-1-768x1152.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "8740c15d4d693181acda68f9f7e1be3dd7d255572dbf3e50f5712939a625630b",
+        "reference_sha": "a685ca9797c949ccc07efab70aca2aa068ed01993c2c476aa96d86e881dfa313",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_cv1-1.jpg": {
+        "status": "known_sha",
+        "http": 200,
+        "sha256": "2bf8a88a4dfaad00c0c6a1640f450db3f0622e87196c4ed8d0e0bd6caf45f7b3"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_cv2-1-1024x1536.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "b6edb61286920fd18925c35acf5a09be1069f0aa98ffe5ba101c5a3e3fce35e8",
+        "reference_sha": "19de498572f4bcc7972067227a5b29978df044b0fcaaeca77c4df67b7d6f2118",
+        "upgrade_review": false,
+        "quality_relation": "comparable"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_cv2-1-200x300.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "1939444fbf83a30da45f8bdc4d0f72eab34f4348f888feb5c74ff8b11cb8a046",
+        "reference_sha": "19de498572f4bcc7972067227a5b29978df044b0fcaaeca77c4df67b7d6f2118",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_cv2-1-350x525.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "5a5119671fc0e2ec1f5bfaf1615c29fc478e6d121cb06f11b709ad9a3546b118",
+        "reference_sha": "19de498572f4bcc7972067227a5b29978df044b0fcaaeca77c4df67b7d6f2118",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_cv2-1-650x975.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "3fc2df18911ec144d880105686cf7adc329dac5d3009766f72b5c188fbdeae52",
+        "reference_sha": "19de498572f4bcc7972067227a5b29978df044b0fcaaeca77c4df67b7d6f2118",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_cv2-1-683x1024.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "cec70c10e1eb60e4c33847c7c4b7c7d470ef786ae209a4e943bda4a6a775d02e",
+        "reference_sha": "19de498572f4bcc7972067227a5b29978df044b0fcaaeca77c4df67b7d6f2118",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_cv2-1-768x1152.jpg": {
+        "status": "same_frame",
+        "http": 200,
+        "sha256": "2732d15338d790a1d85195eaa211da28f2b87d2457173b6d906efc8a6e189bf3",
+        "reference_sha": "19de498572f4bcc7972067227a5b29978df044b0fcaaeca77c4df67b7d6f2118",
+        "upgrade_review": false,
+        "quality_relation": "uncertain"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_cv2-1.jpg": {
+        "status": "known_sha",
+        "http": 200,
+        "sha256": "4431b0b2bf58fd5bddfc29943ed63ae209dbc2f12d315ae7184a5aef6f649046"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_video_thumbnail-1000x563.jpg": {
+        "status": "video_thumbnail",
+        "http": 200,
+        "sha256": "110efc8e7e3172128ecef340f9631045b45d129d3461ac48ebff87d7e4870406",
+        "video_evidence": "publisher_alt_video_thumbnail"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_video_thumbnail-1024x576.jpg": {
+        "status": "video_thumbnail",
+        "http": 200,
+        "sha256": "69e3d17324f7bdc3f32555c628f3d3823314b9d9bd415b64bb23b0120ddb4385",
+        "candidate_reference_sha": "110efc8e7e3172128ecef340f9631045b45d129d3461ac48ebff87d7e4870406",
+        "video_evidence": "publisher_alt_video_thumbnail"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_video_thumbnail-1536x864.jpg": {
+        "status": "video_thumbnail",
+        "http": 200,
+        "sha256": "57e45b7ba87d10a0c82310ca54c72fc1615f5bb3542da01d07d2fd7780fa702e",
+        "candidate_reference_sha": "110efc8e7e3172128ecef340f9631045b45d129d3461ac48ebff87d7e4870406",
+        "video_evidence": "publisher_alt_video_thumbnail"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_video_thumbnail-300x169.jpg": {
+        "status": "video_thumbnail",
+        "http": 200,
+        "sha256": "2d161ff15eb72b57cc4c6f1a713d96f02b6a54040e649f7da4dc80742192994a",
+        "candidate_reference_sha": "110efc8e7e3172128ecef340f9631045b45d129d3461ac48ebff87d7e4870406",
+        "video_evidence": "publisher_alt_video_thumbnail"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_video_thumbnail-350x197.jpg": {
+        "status": "video_thumbnail",
+        "http": 200,
+        "sha256": "b27e7cb19d7d52a56f315a10648d3767b39f3bbc5783232e57ee163f9ce5e00b",
+        "candidate_reference_sha": "110efc8e7e3172128ecef340f9631045b45d129d3461ac48ebff87d7e4870406",
+        "video_evidence": "publisher_alt_video_thumbnail"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_video_thumbnail-650x366.jpg": {
+        "status": "video_thumbnail",
+        "http": 200,
+        "sha256": "209097279e402ffffe63b83ea8ac5ad7045dc1f87ffa6b0cee29e10a18db6d29",
+        "candidate_reference_sha": "110efc8e7e3172128ecef340f9631045b45d129d3461ac48ebff87d7e4870406",
+        "video_evidence": "publisher_alt_video_thumbnail"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_video_thumbnail-768x432.jpg": {
+        "status": "video_thumbnail",
+        "http": 200,
+        "sha256": "31b296db87b9a4ea289f946755249ad4d7594956232c60eafde5d2ce4a66a331",
+        "candidate_reference_sha": "110efc8e7e3172128ecef340f9631045b45d129d3461ac48ebff87d7e4870406",
+        "video_evidence": "publisher_alt_video_thumbnail"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_video_thumbnail-800x450.jpg": {
+        "status": "video_thumbnail",
+        "http": 200,
+        "sha256": "5db9bf24f7d4b71fc1294128589d462dbb264ddfc3e09199df45560f0178c1eb",
+        "candidate_reference_sha": "110efc8e7e3172128ecef340f9631045b45d129d3461ac48ebff87d7e4870406",
+        "video_evidence": "publisher_alt_video_thumbnail"
+      },
+      "https://djawaphoto.com/wp-content/uploads/2026/10/sample_video_thumbnail.jpg": {
+        "status": "known_sha",
+        "http": 200,
+        "sha256": "af9b0cc1f47026dcd6003b423b46630ebb233d8847fc6e7f3b18c342b264832c"
+      }
+    }
+  }
+}

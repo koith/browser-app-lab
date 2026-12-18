@@ -2,9 +2,2048 @@
   "schema_version": 1,
   "attempted": {
     "mimmi": [
-      "19747d0b4d37c703b2b93ea429ffd36832e2c9ce2b9bd61b84fe1f84c70b1238"
+      "19747d0b4d37c703b2b93ea429ffd36832e2c9ce2b9bd61b84fe1f84c70b1238",
+      "3c2d2a509e19a59085ed3e42d0abd2bcaec6e4412803f6aecd53d6dc27134c9d",
+      "43488ae67d3607887d473be28da015cc99bbd48c9f31e0e3cf6bb051285bb2f0",
+      "76d25e458e119fb080d6476a9f39ee349e7ee1a0b67192dd26d17cb31bb2783e",
+      "8c5823bba899158605015d354871e214086b5bb4c8145cf04e4c263c9c620139"
     ],
     "yui": []
   },
-  "engine_blocked": false
+  "engine_blocked": false,
+  "prior_run_50205696098_recovered": true,
+  "attempted_urls": {
+    "mimmi": [
+      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_04-2.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_cv-2.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_05s.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_06ss.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_05-3.jpg"
+    ],
+    "yui": []
+  },
+  "external_search_unavailable": [
+    "duckduckgo"
+  ],
+  "pending": {
+    "mimmi": [
+      {
+        "model": "mimmi",
+        "album_id": "djawa-asuna-the-maid",
+        "sha256": "94008804f8703113f0620ef0f301ef270b3fbc7cdf0302accede15696d3b15d9",
+        "source": "https://djawaphoto.com/portfolio/asuna-the-maid/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_07s.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-asuna-the-maid",
+        "sha256": "a3a7dc88870ea3af50992568935c4d4d996024fbaf751ece21cd9f816a46192e",
+        "source": "https://djawaphoto.com/portfolio/asuna-the-maid/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_cv2-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-asuna-the-maid",
+        "sha256": "ac53b2aed845aa122a71abeecdc401ad2f9c4257a143cae01b85dbd5c5df73e1",
+        "source": "https://djawaphoto.com/portfolio/asuna-the-maid/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_01-3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-asuna-the-maid",
+        "sha256": "bd197fcf8fb516da2e309f0dc5584a48c0b5cd0987abee7da010abf53e8396d2",
+        "source": "https://djawaphoto.com/portfolio/asuna-the-maid/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_06-3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-asuna-the-maid",
+        "sha256": "d69cc42c1ad75accbe48edaae6229838b986d1ff2dd249c717267472f7285edd",
+        "source": "https://djawaphoto.com/portfolio/asuna-the-maid/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_03-3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-asuna-the-maid",
+        "sha256": "dd77ddf21696ce416d47013c9e6f4714ddf9639a4b298aa4caaaf68d8a381e83",
+        "source": "https://djawaphoto.com/portfolio/asuna-the-maid/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_02-3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-asuna-the-maid",
+        "sha256": "e9c69a9f53c632c10b83ffddd312d9d08e42e79a823ab3be4a466681e1645d97",
+        "source": "https://djawaphoto.com/portfolio/asuna-the-maid/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_06s.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-asuna-the-maid",
+        "sha256": "efef2df29f1dc132cf50909b0e0fd2d8751b957d068215e85671da0495029549",
+        "source": "https://djawaphoto.com/portfolio/asuna-the-maid/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_07-3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-blossom-reverie",
+        "sha256": "061f8f582c42036a03f4efbd63147d0bc1e155e2b524c0e00c346a3682268cec",
+        "source": "https://djawaphoto.com/portfolio/blossom-reverie/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/05/sample_08-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-blossom-reverie",
+        "sha256": "15be8810cc52b860bdbec0b31a7e0e62c5678fadcdcc41205b151d15dc3f0321",
+        "source": "https://djawaphoto.com/portfolio/blossom-reverie/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/05/sample_01-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-blossom-reverie",
+        "sha256": "48f11bdc9c31fe5fbd2e3835a80bc9acf8c998056ed79b2804c943d93b0a270c",
+        "source": "https://djawaphoto.com/portfolio/blossom-reverie/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/05/sample_05-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-blossom-reverie",
+        "sha256": "72c879e36676ca32b64df95622e0adb711d71fb257ffd3705fccf12203afa6ac",
+        "source": "https://djawaphoto.com/portfolio/blossom-reverie/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/05/sample_07-3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-blossom-reverie",
+        "sha256": "736306781f17556c9acea77b341f04de1ce91e4442931c73657769de0cb65347",
+        "source": "https://djawaphoto.com/portfolio/blossom-reverie/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/05/sample_06-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-blossom-reverie",
+        "sha256": "7777c0d308b349a0629a47175c8f1029b628e78fb2ba8d6f0dad2e63161e5d88",
+        "source": "https://djawaphoto.com/portfolio/blossom-reverie/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/05/sample_cv-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-blossom-reverie",
+        "sha256": "78bca5e9c360813431d28a0c6e8225c7000a515894e190c21a198c67102f6e86",
+        "source": "https://djawaphoto.com/portfolio/blossom-reverie/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/05/sample_09-3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-blossom-reverie",
+        "sha256": "9b98c966091ec0d8be73d0475ef517fee3560dcb01c1c5221847edc79733da9b",
+        "source": "https://djawaphoto.com/portfolio/blossom-reverie/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/05/sample_04-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-blossom-reverie",
+        "sha256": "bc4d25460af76b6ff164e7ac01ee7db461f1f5af9db7074fb5971fcf320dc835",
+        "source": "https://djawaphoto.com/portfolio/blossom-reverie/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/05/sample_03-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-blossom-reverie",
+        "sha256": "c1aee19fccc0998bbd712d48d93b149d733cfb74b482c7123d4b94b8dc7daa8b",
+        "source": "https://djawaphoto.com/portfolio/blossom-reverie/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/05/sample_02-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2021-mimmi",
+        "sha256": "37d68f4d763bd363c2d6e1eaf45d6455fbbc8d3d3b616e0faaa4a1f2fa5ab36e",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2021-mimmi/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2021/12/sample_04.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2021-mimmi",
+        "sha256": "44a4fc9bc4b786ba5dfc7599307ee8775a233fd86ded57fd99c8f2bc17b16507",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2021-mimmi/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2021/12/sample_05.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2021-mimmi",
+        "sha256": "6d3d2e9e3101ad62a232f8de3e4dd155c52d838505037d3073f165c0756b0c04",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2021-mimmi/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2021/12/sample_ss.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2021-mimmi",
+        "sha256": "75e6a47835bda55a6dc28b2e61e9dce9557aaa8a14f14d69e31060468718640e",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2021-mimmi/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2021/12/sample_06.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2021-mimmi",
+        "sha256": "877c1388f4e2c3448050d9f272f7c5339f245bb32d038880f523b94faff09eec",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2021-mimmi/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2021/12/sample_01.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2021-mimmi",
+        "sha256": "a005023e84bd41f916a86a886d25841fd41d2e3cbadcd5cf005c261307ed5d3a",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2021-mimmi/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2021/12/sample_03.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2021-mimmi",
+        "sha256": "b374b9800c724b228e1dfc0f40f2dea51e27542ddb212febd2d16cd3001ad6b6",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2021-mimmi/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2021/12/sample_cv.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2021-mimmi",
+        "sha256": "f1803892d628792d96d8a9303820555222d429914fae5b10ec7929401fe77e61",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2021-mimmi/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2021/12/sample_02.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2023-mimmi",
+        "sha256": "01493331d721bbf019b41279303b336488d0d2c1ee56594846242e96df30cb6b",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2023-mimmi/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_all.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2023-mimmi",
+        "sha256": "305b0dc1e43939b1271137dbec975d7921e9c59380467394e2475545192b8656",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2023-mimmi/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_01-27.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2023-mimmi",
+        "sha256": "a1c4a47bc57330452187e4c11e61ba4133c3abaa56a2c1292521c03fddafb94c",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2023-mimmi/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_03-27.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2023-mimmi",
+        "sha256": "aacdf253852921c20a1d5ba09bda1455e3c9fbd64ae04b8354a5e8559698b1b3",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2023-mimmi/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_04-25.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2023-mimmi",
+        "sha256": "e9ddaa0fd25f20538dc5a968785752c2fbaac3f039e899f3aee9242655ec55b8",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2023-mimmi/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_cv-22.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2023-mimmi",
+        "sha256": "ffe413aff9037e81707b6e1bbb2da75b94b74be90abb326546afe5af32fc814c",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2023-mimmi/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_02-26.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2024-mimmi-santa-on-the-street",
+        "sha256": "09bdbbc5a1e20cf0db7b1d42f478fed76a4805ed25bb1962acc3e842b67f89a7",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2024-mimmi-santa-on-the-street/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_cv2-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2024-mimmi-santa-on-the-street",
+        "sha256": "168302a92ce881fa6b49917de83bc92fb9cd8733766003e38514b863d88b2613",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2024-mimmi-santa-on-the-street/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_cv3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2024-mimmi-santa-on-the-street",
+        "sha256": "253e704e28235e861440f8323919340db236dabbbd6348ccc1af26a4e7d6a97f",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2024-mimmi-santa-on-the-street/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_07-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2024-mimmi-santa-on-the-street",
+        "sha256": "362a972020df0cca5acefdf10bd73c4b7cb61af224b14b193fa2e12bb6ce388b",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2024-mimmi-santa-on-the-street/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_04-5.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2024-mimmi-santa-on-the-street",
+        "sha256": "4367b57131d0941e9cfae6ee3475e62e2653ca0564a7361b5fbeb8d00d949818",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2024-mimmi-santa-on-the-street/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_cv1-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2024-mimmi-santa-on-the-street",
+        "sha256": "5e79bb0d3d5d716d32f0cfba1f8d87230ce42eef417548d240cf19b5e31d4614",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2024-mimmi-santa-on-the-street/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_03-5.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2024-mimmi-santa-on-the-street",
+        "sha256": "6e20864d3dedbd6150961869b07b65e3e5d6b1a1161f9c36f3a79c9ee1cfafb0",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2024-mimmi-santa-on-the-street/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_02-5.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2024-mimmi-santa-on-the-street",
+        "sha256": "bcae0de17c9bdca756c6eaf58944c3c7a17b0b78324341a511f7b0b2205bb53b",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2024-mimmi-santa-on-the-street/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_01-5.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2024-mimmi-santa-on-the-street",
+        "sha256": "d50b6e67931cbc232fa636d5171d39bdcacf3af0b51052096c2e1a73641712e5",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2024-mimmi-santa-on-the-street/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_06-5.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2024-mimmi-santa-on-the-street",
+        "sha256": "f37ab3c74c52583ebe23190597ec2981ca0db6ea463fdd10677c07df2003024b",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2024-mimmi-santa-on-the-street/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_05-5.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
+        "sha256": "0b39dd9057126785d147df90d7ab56ca9c8c6f2cb7f2c701054f72c9a0e0f5df",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_09-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
+        "sha256": "0fadc0878e18ad22cd513b4b28e94accf73391fb853bdb75176b54de66c3dcd2",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_05-5.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
+        "sha256": "117341d1ca7436d944cfaacb5ac8fe2619f1979d3a0a7c1ee87d5382ec35bf27",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_04-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
+        "sha256": "4540d75b495955bb44b428b84f900e5728c5653026a00fd2a43228b77bb2e265",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_01-5.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
+        "sha256": "4cfec5432a1c2d095aa63acd2086e18908dd10a59c88e4d5f46515b3f16cc11a",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_b02-3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
+        "sha256": "4ff0ffb1348ed3717bc498e66d592b9067e9ed6d1ee2ca1036da6eb5f40d25c4",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_b04-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
+        "sha256": "6bedafeb1d43a9b2eeed2beea1e9850899ee738db9bb961a35afb6a814df656c",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_07-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
+        "sha256": "9ad182c9622ca1a02e56938831ac795e3f6aec7d0cad998e26727fd4f786445b",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_02-5.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
+        "sha256": "b0822b949a3ed8fe1087adadf2c53023e459b68831affc3c2282b5f2dd2ef8c2",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_08-3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
+        "sha256": "b7431a14d006160e6aaea94b2293f6209a1eb52d0853a0f103cc8e765ddd08dd",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_03-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
+        "sha256": "b868234769976f800eb641a8cb187629a1e5c52da45a2b43fc32fd74df0e2b93",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_b01-3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
+        "sha256": "ca70bb122549dbad051a627938c41ea537aae6cebe0555a3193aa454438361da",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_b03-3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
+        "sha256": "f8c65513c88d5128d3ec0536dfcd03b25b7e41f986d2264f22b76705daafb6fa",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_cv-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
+        "sha256": "ff95754c16d088e31006d43e807e6b92141e34f2a21edd4e24039e58bd14c40f",
+        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_06-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-full-bloom-yamashiiro",
+        "sha256": "07b287a348c6511c12eeac0ccf660b5b773553162189a518cbc57f93481912be",
+        "source": "https://djawaphoto.com/portfolio/full-bloom-yamashiiro/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/04/sample_01.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-full-bloom-yamashiiro",
+        "sha256": "3ef71f67c9ca1d4e89575e0084e60828a4450322691258f62e64cefa84c01436",
+        "source": "https://djawaphoto.com/portfolio/full-bloom-yamashiiro/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/04/sample_ss.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-full-bloom-yamashiiro",
+        "sha256": "6d8ea89f33b03f4979e0f47850c345dbf74e668614dbbac3052d9fd7481aed2d",
+        "source": "https://djawaphoto.com/portfolio/full-bloom-yamashiiro/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/04/sample_04.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-full-bloom-yamashiiro",
+        "sha256": "8c4748c757d48a8c85d97fbad44f481d4a4270d6c85fbe62f1b73fe2a6c3c589",
+        "source": "https://djawaphoto.com/portfolio/full-bloom-yamashiiro/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/04/sample_05.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-full-bloom-yamashiiro",
+        "sha256": "8ded002135acbbbe7beea075c9da228359670fa1c1c7396a98e0ac0e26ec9e40",
+        "source": "https://djawaphoto.com/portfolio/full-bloom-yamashiiro/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/04/sample_03.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-full-bloom-yamashiiro",
+        "sha256": "a9be404c49c8aec6952ecb952f607300e3ac5beee5a196a148cdf650c31ffd5d",
+        "source": "https://djawaphoto.com/portfolio/full-bloom-yamashiiro/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/04/sample_06.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-full-bloom-yamashiiro",
+        "sha256": "b39e553f54fca0a142f9832ce2b0aa36910470a82b87c0a010911430acc046ff",
+        "source": "https://djawaphoto.com/portfolio/full-bloom-yamashiiro/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/04/sample_cv.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-full-bloom-yamashiiro",
+        "sha256": "de3e840ccdfe309463e1888d8fdd18c70f559fd6b4e49dc9c2a014544f3243f4",
+        "source": "https://djawaphoto.com/portfolio/full-bloom-yamashiiro/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/04/sample_02.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-grin-and-fire",
+        "sha256": "296a6d8dd024b528c3e63b3a6352590c7f2bd594abc9a5a1a95f18526d558428",
+        "source": "https://djawaphoto.com/portfolio/grin-and-fire/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/10/sample_02-3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-grin-and-fire",
+        "sha256": "5cb6e2b3e330800ad89120449ad8d1c7bac80f2c1a95bc82c99973839200fed7",
+        "source": "https://djawaphoto.com/portfolio/grin-and-fire/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/10/sample_03-3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-grin-and-fire",
+        "sha256": "6293f015395808655976a96d9d0721c410baefd7d5c7e3a8f195d37801a95ab3",
+        "source": "https://djawaphoto.com/portfolio/grin-and-fire/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/10/sample_01-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-grin-and-fire",
+        "sha256": "7e49509c9a4e2fa36a23de00ff0c24ae4cd801cbdcd1614304f8e22b78c1e34d",
+        "source": "https://djawaphoto.com/portfolio/grin-and-fire/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/10/sample_ss-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-grin-and-fire",
+        "sha256": "95b5d35d4368a0b6f3538dcb9b70d38b1c5b43d0e1d68a5e0224205ee37dda68",
+        "source": "https://djawaphoto.com/portfolio/grin-and-fire/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/10/sample_cv-3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-grin-and-fire",
+        "sha256": "b08d688011d57e975d3a9c218750b695758fa5896fc0b22d80e1caacdbfe0066",
+        "source": "https://djawaphoto.com/portfolio/grin-and-fire/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/10/sample_04-3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-grin-and-fire",
+        "sha256": "beb8fcd988e1c0a655c96931d487ddf713c0984a319848d882f821da3bf27943",
+        "source": "https://djawaphoto.com/portfolio/grin-and-fire/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/10/sample_06-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-grin-and-fire",
+        "sha256": "d1eab985d1e91886651f8274fb7306add4444251bdc8017674e3e2724e80e955",
+        "source": "https://djawaphoto.com/portfolio/grin-and-fire/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/10/sample_05-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-holstein-jobs",
+        "sha256": "02ec9c7533026aa8841a0fccbec28b2b39ef17788154f6d8132e9432172f354d",
+        "source": "https://djawaphoto.com/portfolio/holstein-jobs/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/11/sample_05-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-holstein-jobs",
+        "sha256": "05e9243308d86200c57dbc33432733e26e70eef211eb3d5043ed3e599788169a",
+        "source": "https://djawaphoto.com/portfolio/holstein-jobs/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/11/sample_01-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-holstein-jobs",
+        "sha256": "13269d43c2ae3891fec593a115610d1f21780cde48e0c35d0399aab6a68b558a",
+        "source": "https://djawaphoto.com/portfolio/holstein-jobs/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/11/sample_02-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-holstein-jobs",
+        "sha256": "219e76d12d06560b0e8c85ee20211f1d8307eae8643f7955043a663c55b080ca",
+        "source": "https://djawaphoto.com/portfolio/holstein-jobs/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/11/sample_ss-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-holstein-jobs",
+        "sha256": "3c56f794a77eda0edbf07a363206f52c5f2915cb237877ecc7ad3506f07a502f",
+        "source": "https://djawaphoto.com/portfolio/holstein-jobs/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/11/sample_04-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-holstein-jobs",
+        "sha256": "70585dadaafd7ad29aff09fb6171cdb906f5e7d4fb8636dda490568b10f72970",
+        "source": "https://djawaphoto.com/portfolio/holstein-jobs/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/11/sample_cvs-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-holstein-jobs",
+        "sha256": "b8892b5056d9d7cdc769dbb8f60343641dd91d3871a1962499aa3a3abacc6d96",
+        "source": "https://djawaphoto.com/portfolio/holstein-jobs/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/11/sample_06-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-holstein-jobs",
+        "sha256": "e3068abbcdff8b8e133c38c24c9e2ca447391a181c219df7b737727d4dcc5068",
+        "source": "https://djawaphoto.com/portfolio/holstein-jobs/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/11/sample_03-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-holstein-jobs",
+        "sha256": "f2d94de3f8bb476406638968ef1e4b7bde8cee0d42d8f83a91f5737ac5adfa5e",
+        "source": "https://djawaphoto.com/portfolio/holstein-jobs/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/11/sample_cv-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-1",
+        "sha256": "084770f01fdd620315289201a6ec6f9a3b7c25fa6ef206619d6bc6bec4b41a95",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-1/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/07/sample_05-5.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-1",
+        "sha256": "0f4abcebf09d4c486f2fc15f750594247a1a79000a4738764a6f230c925f527c",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-1/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/07/sample_02-6.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-1",
+        "sha256": "22d4ab1c4cbb3ecb6f88ce97fb98ecbdc106bbe95347d0d0bd7ace50a01bcd4e",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-1/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/07/sample_06-5.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-1",
+        "sha256": "3b451e80d42a7917d7fec654035d90e90ee92b2f84317b1b6ef33e6e28f59181",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-1/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/07/sample_04-6.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-1",
+        "sha256": "3c68a9f170427a3d57ddbf43290f8ef4ec5776143af80860ec2ed87b4b56ce1d",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-1/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/07/sample_07-5.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-1",
+        "sha256": "4182ea78d1925c3cd6e8c025f46f7ac328d19f7bfa5fc13faee7ac22575220e1",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-1/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/07/sample_cv1-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-1",
+        "sha256": "54edb9ec75d665ad7e0b38ff33bb1de3d81807d60ef189466d0ac206d2a3460e",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-1/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/07/sample_03-6.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-1",
+        "sha256": "63f31f8ae7b274748032a0acb716a2df943aea5171518b8ae23c60f6320aba4f",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-1/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/07/sample_12-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-1",
+        "sha256": "99dea91849d59d00c3baa9048a3a23536ce329b4c630d91802412255d046eca4",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-1/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/07/sample_cv2-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-1",
+        "sha256": "a49f6a9fce70b2ea6b91abbe1496b5a694ca75a9d862fede8907949dfba22679",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-1/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/07/sample_08-5.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-1",
+        "sha256": "afbdca2e19f571572962ba6e81b09839eb8520109997f951983640e9442e1182",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-1/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/07/sample_01-6.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-1",
+        "sha256": "c93cbbe2c55109b46106e67e01b18c517e49fb447783964f2207754b56176022",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-1/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/07/sample_10-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-1",
+        "sha256": "cae6d42740b2998bf54797a7da6da26da27f851274038ebf08336fdae23f4a4f",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-1/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/07/sample_09-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-1",
+        "sha256": "f86a3b386093e09b04cd85bd7fee58062f665ddb0a2ee2b4dc629d6f8f0bb089",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-1/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/07/sample_11-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-2",
+        "sha256": "03343f742a1b8264ce60a241a5407febe3ee17ca9673720c84ecce7fe6f60d6a",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/09/sample_12.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-2",
+        "sha256": "36777cc94dc040519f68eb7945dd23c1230f82833ac58f711c9708edb3950715",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/09/sample_10-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-2",
+        "sha256": "53a39824a3506bf8697705e40f91f7c488ef6fb17b1e23e0cd7dd3307cc71761",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/09/sample_04-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-2",
+        "sha256": "55518dfe49a92d9e2bed8e745777322b27fb08ba98d7628a1a2bb40e197f19d3",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/09/sample_11.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-2",
+        "sha256": "6f8b2c87b091f18f09dbfe173087b63ea0df627bbc6413e04a402d331ec1325f",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/09/sample_09-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-2",
+        "sha256": "7084e2f5ed3e851376f377c1c77fe72fa431bb117997d7a410f66f34f48bda80",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/09/sample_13.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-2",
+        "sha256": "838537ac36ff8dd49574833452007a0898b7551a05c8b55520b77b724ef90bc0",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/09/sample_01-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-2",
+        "sha256": "879992d9347adc17d49d0bf6f5914166b885eb7e89dd3414033a660e4c863cc7",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/09/sample_08-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-2",
+        "sha256": "92dcef9f06d5bffcbd31b0bbd56b694e39672cbee4939576aa2b0478367e23a0",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/09/sample_cv2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-2",
+        "sha256": "93d645fd3d725f17e65461a0f17656749bec20fba24bffcc146a09eb2c798b6e",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/09/sample_02-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-2",
+        "sha256": "b64f72aa699a68e1f1f08cc2416a5ac98a4fc6ee812b051eeb8153aff1aded0b",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/09/sample_03-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-2",
+        "sha256": "d1ac453d65bccae7e9d6d49f9a570289f73a4c9ec7c23e06377af6114ca6429f",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/09/sample_cv1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-2",
+        "sha256": "e3920f0cd3901edde8252968fd1e10db71b2999ac48fd2b6d41df07f98f54ab7",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/09/sample_05-3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-2",
+        "sha256": "e527400ea29c712b9527d3d79b6312fa20eb2da741af0b0a4a08a5c1a57adaf6",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/09/sample_07-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-2",
+        "sha256": "f083148e2e841b989fb351b15f10358c63db1acbe1c0c5b620e8f9c8aa342f0c",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/09/sample_cv3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-in-the-summer-sunshine-part-2",
+        "sha256": "ffa1c3541a55e06b5106971aeafe6d3a4064df00f43daec82dd4cdf398f6f91d",
+        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/09/sample_06-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-janus-scary-lantern-night",
+        "sha256": "44eaf42efabc88e7ff8ba38dcaef34f2f40c7fa01d2a62f6af94a73cc1446c6d",
+        "source": "https://djawaphoto.com/portfolio/janus-scary-lantern-night/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/10/sample_02.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-janus-scary-lantern-night",
+        "sha256": "707aebf77cb3f68bbc905620f1f111af3a3a1fbad10f83e121607cb5ce2bbe68",
+        "source": "https://djawaphoto.com/portfolio/janus-scary-lantern-night/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/10/sample_all.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-janus-scary-lantern-night",
+        "sha256": "72b368839a255159fb4f9e4c8a9cea79181cf64fd49bc7c8cfffe06af263c8cf",
+        "source": "https://djawaphoto.com/portfolio/janus-scary-lantern-night/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/10/sample_05.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-janus-scary-lantern-night",
+        "sha256": "b7258312d4295fcb7ac092d8db83ffce88fef2a32a33d5511c4421aa36dcf268",
+        "source": "https://djawaphoto.com/portfolio/janus-scary-lantern-night/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/10/sample_03.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-janus-scary-lantern-night",
+        "sha256": "cbe21ccfa968252afe62d29ad9c78e50de7e89b88ced7d6120e8fdc5db8a326e",
+        "source": "https://djawaphoto.com/portfolio/janus-scary-lantern-night/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/10/sample_04.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-janus-scary-lantern-night",
+        "sha256": "d9edeb402018e5515a1fb02ccce35f62d1853fd06e0514aedc268ba43470f88e",
+        "source": "https://djawaphoto.com/portfolio/janus-scary-lantern-night/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/10/sample_cv.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-janus-scary-lantern-night",
+        "sha256": "f7de42c1ad27e5c200362deb54cc2b6be0f2ce0d1cc3c9b014f4736ec78e261f",
+        "source": "https://djawaphoto.com/portfolio/janus-scary-lantern-night/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/10/sample_01.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-janus-scary-lantern-night-vol-2",
+        "sha256": "0522c9fc58b60f22a5b4e328eaec72823691c416e767b086d961f3f92a55cf7a",
+        "source": "https://djawaphoto.com/portfolio/janus-scary-lantern-night-vol-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_02-29.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-janus-scary-lantern-night-vol-2",
+        "sha256": "6d65a3b39d3055aaa0967d00513ddc0a451f887b18356a99ff7607246f3cf8b1",
+        "source": "https://djawaphoto.com/portfolio/janus-scary-lantern-night-vol-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_all-3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-janus-scary-lantern-night-vol-2",
+        "sha256": "6d9473504749500d5b540168a9b4280801dfc78295dac54be595cd271541e33a",
+        "source": "https://djawaphoto.com/portfolio/janus-scary-lantern-night-vol-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_01-30.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-janus-scary-lantern-night-vol-2",
+        "sha256": "cacac735af9e3fdcf2db7cce2e212d41d54229b88c4e740ff5ba372de22a177e",
+        "source": "https://djawaphoto.com/portfolio/janus-scary-lantern-night-vol-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_cv-25.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-janus-scary-lantern-night-vol-2",
+        "sha256": "dd099be44553d0fbdc41e74485029863e29e3103d2839ea7a6e3fa0b50a3e443",
+        "source": "https://djawaphoto.com/portfolio/janus-scary-lantern-night-vol-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_03-30.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-le-malin-listless-lapin",
+        "sha256": "063633e9e709b9546404cf85feb1ef3c08cc4c8ed0dfcb99944f862af987b9b6",
+        "source": "https://djawaphoto.com/portfolio/le-malin-listless-lapin/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/09/sample_04-8.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-le-malin-listless-lapin",
+        "sha256": "0bb44e599c43909aea9fb88d17b3cb7f890a80f43e8760be78b93e5b7407f464",
+        "source": "https://djawaphoto.com/portfolio/le-malin-listless-lapin/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/09/sample_03-8.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-le-malin-listless-lapin",
+        "sha256": "141624a15e29ef83c0e7bb015ed614947ffcf0ceb690bbcdde36cd4f3d44db03",
+        "source": "https://djawaphoto.com/portfolio/le-malin-listless-lapin/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/09/sample_11-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-le-malin-listless-lapin",
+        "sha256": "17be2a695d8c70180a9ae02f36b7c5589d9d07215312aba8a40dd736f8c6cae2",
+        "source": "https://djawaphoto.com/portfolio/le-malin-listless-lapin/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/09/sample_06-7.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-le-malin-listless-lapin",
+        "sha256": "1e840feed739a09c405bcd7d43bad67a0ddf9a7e9563d6cddecf130f6246db00",
+        "source": "https://djawaphoto.com/portfolio/le-malin-listless-lapin/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/09/sample_10-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-le-malin-listless-lapin",
+        "sha256": "4bae689dfa5f7ce92e048e84d4d05472ef9de14f0e458597f7958c94a79932a1",
+        "source": "https://djawaphoto.com/portfolio/le-malin-listless-lapin/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/09/sample_02-8.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-le-malin-listless-lapin",
+        "sha256": "6803d21c6c1ab749c9782fffc1432ba9bedb7c4846bece1a681655b945358637",
+        "source": "https://djawaphoto.com/portfolio/le-malin-listless-lapin/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/09/sample_05-7.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-le-malin-listless-lapin",
+        "sha256": "6d555c7b012b5b883c89446aa0f78de47a0578229bf7d7ff2bb05374c8a507e8",
+        "source": "https://djawaphoto.com/portfolio/le-malin-listless-lapin/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/09/sample_01-8.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-le-malin-listless-lapin",
+        "sha256": "a23a453b6be1d16376f6e6b4e349d1114a66c0507d9a0e6e01fb27632bcbf84a",
+        "source": "https://djawaphoto.com/portfolio/le-malin-listless-lapin/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/09/sample_03_2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-le-malin-listless-lapin",
+        "sha256": "c77df28d805f03dce1dab6983c9a805cd433c327f6845187458be970ff2ffa51",
+        "source": "https://djawaphoto.com/portfolio/le-malin-listless-lapin/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/09/sample_cv-8.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-le-malin-listless-lapin",
+        "sha256": "dab42df1074f0a843963211978f033aaa29df39a95a470802e6120142554b3b2",
+        "source": "https://djawaphoto.com/portfolio/le-malin-listless-lapin/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/09/sample_12.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-le-malin-listless-lapin",
+        "sha256": "f099714c9f181515414738c7c315634174baae1125cbe8b82ff69fb540bc8b3b",
+        "source": "https://djawaphoto.com/portfolio/le-malin-listless-lapin/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/09/sample_09-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-mademoiselle-mimmi",
+        "sha256": "3849f2f5826d68157d710756860488526baf428227d0d62e8df477341a3d02f1",
+        "source": "https://djawaphoto.com/portfolio/mademoiselle-mimmi/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/08/sample_03.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-mademoiselle-mimmi",
+        "sha256": "43df3f3271965d8a338c667797a0a6dd9694846bffbd5e22a7dce00ff6bdfb31",
+        "source": "https://djawaphoto.com/portfolio/mademoiselle-mimmi/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/08/sample_01.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-mademoiselle-mimmi",
+        "sha256": "494bcba2244b938af4b984de2fb84ba883328d8bcf5ae43fe58332c08b4098c1",
+        "source": "https://djawaphoto.com/portfolio/mademoiselle-mimmi/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/08/sample_cv2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-mademoiselle-mimmi",
+        "sha256": "87ff936cd4c38234a5258a7dbecaa2530260b267be0a4738ba2882d7ee409266",
+        "source": "https://djawaphoto.com/portfolio/mademoiselle-mimmi/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/08/sample_04.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-mademoiselle-mimmi",
+        "sha256": "b142c480cad825680193289c093c85f15d7a82f257710f2e7731e9c263466f75",
+        "source": "https://djawaphoto.com/portfolio/mademoiselle-mimmi/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/08/sample_cv.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-mademoiselle-mimmi",
+        "sha256": "b5acbf85df4bebf48d51afbc98e2f86ae30423a3709ca692233bbddc26203cd0",
+        "source": "https://djawaphoto.com/portfolio/mademoiselle-mimmi/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/08/sample_sm.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-mademoiselle-mimmi",
+        "sha256": "ea862755f47b441b825ea5d3b673b63aa18ba6761699588762a34cfffaf16fd1",
+        "source": "https://djawaphoto.com/portfolio/mademoiselle-mimmi/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/08/sample_ss.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-mademoiselle-mimmi",
+        "sha256": "f8e0847898dcf1beab6b1d8981dca8a8a5469e00ef7de9dd458007f1998efbec",
+        "source": "https://djawaphoto.com/portfolio/mademoiselle-mimmi/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/08/sample_02.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-maid-for-mayhem",
+        "sha256": "165e40048133ce4ab1450688ff6eea13509da393ec24411fc1283c25d2be1e36",
+        "source": "https://djawaphoto.com/portfolio/maid-for-mayhem/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/10/sample_07.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-maid-for-mayhem",
+        "sha256": "482aaa477caaa770de818a87ff2cc168c5662a6f6fc21f83d0be474e6ac49940",
+        "source": "https://djawaphoto.com/portfolio/maid-for-mayhem/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/10/sample_cv-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-maid-for-mayhem",
+        "sha256": "544e63a71d540d37d1c13062f5197778b6a8735e32c394009de6e1e731d462e0",
+        "source": "https://djawaphoto.com/portfolio/maid-for-mayhem/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/10/sample_04-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-maid-for-mayhem",
+        "sha256": "7eb7912d2bdc105b73541eebf225b285e35edfea6486e8d67ba20dfac6b65d42",
+        "source": "https://djawaphoto.com/portfolio/maid-for-mayhem/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/10/sample_02-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-maid-for-mayhem",
+        "sha256": "aa2b2020e11cfdc20d5acaf7aa4469bf2ff058d1d4739019172f9ba2700d0087",
+        "source": "https://djawaphoto.com/portfolio/maid-for-mayhem/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/10/sample_03-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-maid-for-mayhem",
+        "sha256": "aa603cd49b5d3e87d452a6bbbeb9647325654a33847944ad84ea7039aac9b8d9",
+        "source": "https://djawaphoto.com/portfolio/maid-for-mayhem/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/10/sample_05-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-maid-for-mayhem",
+        "sha256": "c83f393a484644f4fd553fa1d16dfa06c3070b539444eee5d1d6db367399bf8e",
+        "source": "https://djawaphoto.com/portfolio/maid-for-mayhem/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/10/sample_01-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-maid-for-mayhem",
+        "sha256": "ef195151423d9563790b21e960d8b489c2720ebae647523b4eb11fdcea6a75f8",
+        "source": "https://djawaphoto.com/portfolio/maid-for-mayhem/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/10/sample_06.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation",
+        "sha256": "170bf79f495613835771bb886cecd39c0772a3fc1fce03febaab2fe39542544d",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/08/sample_01-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation",
+        "sha256": "1b9529e1b195b623cf6f2f837b7a56b36d99a5ce367b7a6fe9e586df4ab28219",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/08/sample_07.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation",
+        "sha256": "3b0db9a2ce7c0134b7b56d54f827fb90fc0ff40943244019064bb19cb6184954",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/08/sample_05-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation",
+        "sha256": "731633dfa866dcf1f441fbbb971600d79743de5890d2858278c8638ffd1edf7f",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/08/sample_02-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation",
+        "sha256": "8b98d542e62ad1a4a28b55226428372d3077681ec52daeff19af501299ad584d",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/08/sample_cv.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation",
+        "sha256": "bd31f08acde009ebfdd6b27a272e4020a1fb18409c9d9840cf061df00d4b5cee",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/08/sample_03-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation",
+        "sha256": "c9a58a22ab846e16ad7703f6189bce00e6b7a1ec59464c6b171e4824f44068fc",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/08/sample_06.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation",
+        "sha256": "ee5d4f541dad6af714c5464d821dd28f19fb83c6710b7e0765e84cb0f29cd1b7",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/08/sample_04-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation",
+        "sha256": "f86565088e760b5efc31458cbfbf033fac1fe9818e1456a83440f7ad05ac108a",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/08/sample_08.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-2",
+        "sha256": "1d3059223cc7d54f9a97d79d680ad33de1da93b9f313af288c06b5db497b5cba",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/09/sample_04-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-2",
+        "sha256": "2ab4b2afa2b8afe50a4e54dde2b0159d7d6da46b929a15994ad85ec44df0a2f1",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/09/sample_06.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-2",
+        "sha256": "39f445407cc4dc4019a39eb645340a3ffc0318617cc458c754fcf35c823cc050",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/09/sample_03-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-2",
+        "sha256": "6e0c3a6747703371bd95d7443a70dd2377f26b487ee7fbd9a59a513f62210cce",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/09/sample_cv-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-2",
+        "sha256": "9420f463f5348298135debad8f65ddd02ab836512de68e97f2ab3fb8bb7824f4",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/09/sample_01-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-2",
+        "sha256": "b0beb95c4d398138be7eb77b8b6b69ea134307b0ee91c4cd6274a6132205508e",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/09/sample_05-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-2",
+        "sha256": "d5f2341fbd15a30c3964483930253b847642f879cb0cd668eda201a900b4be43",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/09/sample_07.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-2",
+        "sha256": "d7f414d99f9cc78bf9ad5ce1ac3543fd5c90d7e1b7076f8445edf312bff9e3dc",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-2/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/09/sample_02-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-3",
+        "sha256": "35e50faec4360f6865950360e92f6c5f2549d63d5aa7388ffccf6850b5dfce24",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-3/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_cv2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-3",
+        "sha256": "38f1abe9dce4f4b309a342104522781306129e663bfe21f2be965b8180109918",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-3/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_03.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-3",
+        "sha256": "663fbc5d3fdab62c750d81a9dee6553ffc3847b79a883bdfc2c7d56305db80b9",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-3/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_04.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-3",
+        "sha256": "777da0bba36b29db66a98da93c6af4edb923b9dff1fb65b416ba89fc8dfb2341",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-3/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_05.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-3",
+        "sha256": "832da4da906996a2106bd11587c8040479097e235feb1f6542a57d0072820c07",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-3/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_cv1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-3",
+        "sha256": "9d37435e7444b8d430ffd62bcd61ebba4d43ae5897e55e4c1f804ddce0fad898",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-3/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_01.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-3",
+        "sha256": "d50795ec1e374e89c078fdab86137dec89fbe15e22a40332b79cbf16429ba1e6",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-3/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_blur.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-3",
+        "sha256": "f8e88006a2c0a8eb0e5af24dff13ac97dddfd86f5c482d52009a1496044f2546",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-3/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_02.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-4",
+        "sha256": "08955a91bd103104549b48636b6aefcf4b1321cb427bca5d5d4907a3b0e11c54",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-4/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_04-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-4",
+        "sha256": "0e59d2b60a1855b0c0919837d4a9bba3a33cce883fb430885fc84421192e1194",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-4/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_cv.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-4",
+        "sha256": "c3bacf5ae2fe3f26654b03f4c41110f3013a6587232e59efdf0d9e7f27f2720e",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-4/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_01-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-4",
+        "sha256": "c618ebd07000745554b9870be2accf5144948610dd38811f692aa1f48e74c778",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-4/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_02-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-4",
+        "sha256": "cf60a394cca24d606d9b0c7ec0e88b057302471c078a093a511b7e7fc862c153",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-4/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_03-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-5",
+        "sha256": "67a49351b60fc43620fdbd221a5641f7a4b2d2dc113b4fab4c00aa669ce44a9d",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-5/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/07/sample_01-3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-5",
+        "sha256": "6aa59e200054436afafe9af4723336648be714af1307d268c0dac95c1888b752",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-5/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/07/sample_cv1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-5",
+        "sha256": "6e8e9a5be6450316cc874a57e6ac53082e2663c5ae409ac518f7a48c4fdf6310",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-5/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/07/sample_b02.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-5",
+        "sha256": "7839a15ee0c70150ade3c82db21cef28812d76cc7b55575e10c189ca7716d4d0",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-5/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/07/sample_b01.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-5",
+        "sha256": "79d99c3d96ae49dbf080fc9c202f0e766a27e8973e001b83f174e20567b5a093",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-5/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/07/sample_04-3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-5",
+        "sha256": "8141a693fbd6139ef990755fc506c976065fb8582277db9c63a0bcee03b1be85",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-5/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/07/sample_05-3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-5",
+        "sha256": "8d1f26ad18f52e59d6253a302a5375db89a840abcc8007adeb761fb1e4de9a37",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-5/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/07/sample_cv2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-5",
+        "sha256": "8e04bce9fe7802345856e411cd57dd12aa92c824436ccaf4ebcf5685db5bbc9e",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-5/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/07/sample_02-3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-5",
+        "sha256": "c977b9936173fbdedf725e020efc24b80df7fe18a876d7b4322901fdd87ee903",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-5/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/07/sample_cv3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-5",
+        "sha256": "d7613ec513f317a8c2d19aa800cdb7e1fbc0246b316ec71d8f0d0dcaa971dadb",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-5/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/07/sample_03-3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-my-summer-vacation-vol-5",
+        "sha256": "d8f80928ceae0a0f5326176633e62b29de3d367b569ff39c5f7431d16814e7b1",
+        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-5/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/07/sample_06-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-alice",
+        "sha256": "05e67dd0f8deb77128d1db21ad0b8ded5fd84084f3b619f04a7733487fc0e730",
+        "source": "https://djawaphoto.com/portfolio/nikke-alice/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/10/sample_05-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-alice",
+        "sha256": "1bc205404dabba135dbe36d7924a87df85104bbcc4ecbadc37e9fe6c3ff5445f",
+        "source": "https://djawaphoto.com/portfolio/nikke-alice/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/10/sample_02-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-alice",
+        "sha256": "4889389dc807b8647c7e5aafeb5601f7db471450f1f52926505e6429963c5ef0",
+        "source": "https://djawaphoto.com/portfolio/nikke-alice/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/10/sample_01-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-alice",
+        "sha256": "883d3317a9243e23df0ab7219b5edbc7c685395c62baa668de0414b00d43eac7",
+        "source": "https://djawaphoto.com/portfolio/nikke-alice/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/10/sample_03-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-alice",
+        "sha256": "9adaf45b5fc547dbc4a481b680e0adc614f093eea42d98eb56d029991b5e1308",
+        "source": "https://djawaphoto.com/portfolio/nikke-alice/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/10/sample_cv-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-alice",
+        "sha256": "9bb2f16ca6d4079b049dd61ceab4738419b9aa5cd378acc42415495e75e595d6",
+        "source": "https://djawaphoto.com/portfolio/nikke-alice/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/10/sample_06-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-alice",
+        "sha256": "ae15d969e3907f92b017db231f9fe09b297b469039104cf1c65043d1ee6092bf",
+        "source": "https://djawaphoto.com/portfolio/nikke-alice/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/10/sample_ss.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-alice",
+        "sha256": "ae6d85bbd90e46b494ff12a52a095af7bf6f9eac81c804abc63ba1b470552e60",
+        "source": "https://djawaphoto.com/portfolio/nikke-alice/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/10/sample_04-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-elegg",
+        "sha256": "0843063d01325a17cf47e03da8543504f927db9402c5edfe73326b5530f0f07e",
+        "source": "https://djawaphoto.com/portfolio/nikke-elegg/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/10/sample_09-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-elegg",
+        "sha256": "12591e360d673f5c57fbc95855629ca33f65d9c0e4ba313958cb970e133101a0",
+        "source": "https://djawaphoto.com/portfolio/nikke-elegg/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/10/sample_cv2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-elegg",
+        "sha256": "20736cf77ccb11a860badb7ed829768a7ea8f7880d4e935b351db056125598f7",
+        "source": "https://djawaphoto.com/portfolio/nikke-elegg/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/10/sample_06-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-elegg",
+        "sha256": "2a536dbe51b79e55e9ca0ede9735c185b0b9764c64d75aeb967a4ab99d5610d1",
+        "source": "https://djawaphoto.com/portfolio/nikke-elegg/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/10/sample_03s.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-elegg",
+        "sha256": "37e699af09dcfeebd5c001327bf113ec841a8c4208ad4349e72d8e4cfa9ad183",
+        "source": "https://djawaphoto.com/portfolio/nikke-elegg/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/10/sample_02-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-elegg",
+        "sha256": "479d6c120840c3bfe8ecf42a9594c99223d78008852cfd1cd5e566435de69b39",
+        "source": "https://djawaphoto.com/portfolio/nikke-elegg/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/10/sample_b03-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-elegg",
+        "sha256": "6245a52ccbaf28c3c5aa5bf678f962e338ec7e053ed5944b93673cada502fb08",
+        "source": "https://djawaphoto.com/portfolio/nikke-elegg/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/10/sample_07-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-elegg",
+        "sha256": "6649ae178a4710c63bd435cb3bf42df0ede865bf159f9df80dcf9eee18d15185",
+        "source": "https://djawaphoto.com/portfolio/nikke-elegg/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/10/sample_08-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-elegg",
+        "sha256": "7674bf482e5a7e1ee6269ca9a9219f4c640c3ffbb7e6e6fc40b1dface3aa7549",
+        "source": "https://djawaphoto.com/portfolio/nikke-elegg/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/10/sample_b01-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-elegg",
+        "sha256": "7f5f297faba43141868df7d5a6798c656f4cdf8f152f94ee411358978dcdef25",
+        "source": "https://djawaphoto.com/portfolio/nikke-elegg/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/10/sample_b02-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-elegg",
+        "sha256": "94ec503a0a87344de5a9f0cea68e099ff835b4fdb3cd4b1bf115125f7ab9b842",
+        "source": "https://djawaphoto.com/portfolio/nikke-elegg/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/10/sample_05-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-elegg",
+        "sha256": "9aba23752e2674047fad922938b6f5989495ca7fb804c8ac6a39df603d99417b",
+        "source": "https://djawaphoto.com/portfolio/nikke-elegg/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/10/sample_cv-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-elegg",
+        "sha256": "a038e49907b43033b51805c0bb65b0a75d2ae3f63870894de74f8ce306f0464b",
+        "source": "https://djawaphoto.com/portfolio/nikke-elegg/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/10/sample_03-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-elegg",
+        "sha256": "a93291b37bb2ab65e7b254cdd68f9a951ad6a7b40e16bd706cdbaa5486450156",
+        "source": "https://djawaphoto.com/portfolio/nikke-elegg/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/10/sample_04-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-elegg",
+        "sha256": "abd3d9adc99d925acec822aebe44dda3b7520feb392abc9774c9b4ac31e987c0",
+        "source": "https://djawaphoto.com/portfolio/nikke-elegg/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/10/sample_03ss.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-yuni",
+        "sha256": "1e76c77d2d7f2122d9addc71b8d48e3666c75f8a909e874b20011a3bc4972ab0",
+        "source": "https://djawaphoto.com/portfolio/nikke-yuni/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/07/sample_01-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-yuni",
+        "sha256": "2c8814b030eb7e4810f645b25db32f9a045b9ffe7c9f282b44043c05a1b6ef64",
+        "source": "https://djawaphoto.com/portfolio/nikke-yuni/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/07/sample_04-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-yuni",
+        "sha256": "47c1ce5ce0f9ca090c6dad90f6f0c8c1831869428ba33e3ed705a0524b9bb47e",
+        "source": "https://djawaphoto.com/portfolio/nikke-yuni/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/07/sample_blur-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-yuni",
+        "sha256": "82873f37d3f616da5bdca9d4d23e4c4fa303be16323be791ea5baef985916807",
+        "source": "https://djawaphoto.com/portfolio/nikke-yuni/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/07/sample_02-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-yuni",
+        "sha256": "b1606439282638ae56ad5fe68fb5fd8c6e4fc482eec75f2539aca2185c28ddda",
+        "source": "https://djawaphoto.com/portfolio/nikke-yuni/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/07/sample_03-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-yuni",
+        "sha256": "daa64916273a3f4de27408029461ccbbb96d02c7acb3c591e88a87880f5857bb",
+        "source": "https://djawaphoto.com/portfolio/nikke-yuni/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/07/sample_cv-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-nikke-yuni",
+        "sha256": "f78e1910c61407c8a9e98225239a3b659db9dafbbe8228d5d0251154a561dd3b",
+        "source": "https://djawaphoto.com/portfolio/nikke-yuni/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/07/sample_05-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-pop-kitty-party",
+        "sha256": "9bdc607c57355baaa7313230dc87066166ede80e4b97bf69758007d552827139",
+        "source": "https://djawaphoto.com/portfolio/pop-kitty-party/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/06/sample_cv1-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-pop-kitty-party",
+        "sha256": "ecce384877097200d3b253f70d1d1261c30aed92541589781d52d68e59f40513",
+        "source": "https://djawaphoto.com/portfolio/pop-kitty-party/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/06/sample_cv2-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rei-beyond-the-heart",
+        "sha256": "04fc50cbed1313edb808f1ff399d78e59669bf99efb4806736e6c4b175a09cd0",
+        "source": "https://djawaphoto.com/portfolio/rei-beyond-the-heart/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_07-3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rei-beyond-the-heart",
+        "sha256": "12ce04cc42b4b5939fd1265f76ca903a9e5e6dcdb579b38f3f2513b394bd2135",
+        "source": "https://djawaphoto.com/portfolio/rei-beyond-the-heart/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_06-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rei-beyond-the-heart",
+        "sha256": "44fa590a8c37ea054ab4771752d0e4f3e1fffd76bf155ef13fb11815a53e0ff6",
+        "source": "https://djawaphoto.com/portfolio/rei-beyond-the-heart/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_14-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rei-beyond-the-heart",
+        "sha256": "5d81c0beebc157a344595718f625e7c62ec0093bdbb3052baba6d6efca03b614",
+        "source": "https://djawaphoto.com/portfolio/rei-beyond-the-heart/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_cv1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rei-beyond-the-heart",
+        "sha256": "60aa58765fa818686e0012c664718b219ad38416b52bf62e3fc9a3b3d245e1e6",
+        "source": "https://djawaphoto.com/portfolio/rei-beyond-the-heart/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_12-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rei-beyond-the-heart",
+        "sha256": "8e65e2b0a91fc3aae9a0df078493561b2981e35d06e9427c023f58932e0e0f13",
+        "source": "https://djawaphoto.com/portfolio/rei-beyond-the-heart/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_05-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rei-beyond-the-heart",
+        "sha256": "9923386028967d44e87e92c8f2d155ca4374b258364fbb216f73a9e20c3b726f",
+        "source": "https://djawaphoto.com/portfolio/rei-beyond-the-heart/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_11-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rei-beyond-the-heart",
+        "sha256": "b2d762176194434fb93d6c52c5926fc4726cb502023cca4203f1aac93db55353",
+        "source": "https://djawaphoto.com/portfolio/rei-beyond-the-heart/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_08-3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rei-beyond-the-heart",
+        "sha256": "bc29ad07298a67d03acdba7b2712c2d8fe0b6ab2274ac68ff639a1611a71b5d8",
+        "source": "https://djawaphoto.com/portfolio/rei-beyond-the-heart/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_01-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rei-beyond-the-heart",
+        "sha256": "bc8ff6bb4baf19f990ce2179cf717217aacf1d9e6f69adb9815b5331da6e9747",
+        "source": "https://djawaphoto.com/portfolio/rei-beyond-the-heart/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_13-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rei-beyond-the-heart",
+        "sha256": "c23ff76a763ac4e140e609187720ae1847c61ac9edbf667f42234f9d87720c61",
+        "source": "https://djawaphoto.com/portfolio/rei-beyond-the-heart/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_15-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rei-beyond-the-heart",
+        "sha256": "e37ba6746658909c2528a73e86db12876e12090e56ea14bd38bccba108be80e1",
+        "source": "https://djawaphoto.com/portfolio/rei-beyond-the-heart/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_cv2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rei-beyond-the-heart",
+        "sha256": "e6b276b473c08df6a1ae292efdb75f52cbcd83d26e5378382e669e21c70205d1",
+        "source": "https://djawaphoto.com/portfolio/rei-beyond-the-heart/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_02-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rei-beyond-the-heart",
+        "sha256": "ebac032566a43bbb6056eaa3c47e790e90284c5566840ba3212dff59e12ef552",
+        "source": "https://djawaphoto.com/portfolio/rei-beyond-the-heart/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_03-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rei-beyond-the-heart",
+        "sha256": "f87bab2d3c8b5367472112e003b69bc02cc02e35abd817d0c1e4436614939291",
+        "source": "https://djawaphoto.com/portfolio/rei-beyond-the-heart/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_09-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rei-beyond-the-heart",
+        "sha256": "fdfaff360a80723f2f8a4d8da7cbed3c6380b8fd4531a32980117679858080c0",
+        "source": "https://djawaphoto.com/portfolio/rei-beyond-the-heart/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_04-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-retrospection",
+        "sha256": "013b208f9a2c00b89dcbf05951e2d64ad2609ebd9c36398e9f4b20ed7bd3aed2",
+        "source": "https://djawaphoto.com/portfolio/retrospection/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_bw_2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-retrospection",
+        "sha256": "24b21c325747a5358441be3fd20f1489bd7bc3d09f0b122ef2b1a22c66aa9384",
+        "source": "https://djawaphoto.com/portfolio/retrospection/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_bw_1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-retrospection",
+        "sha256": "369c70b906585097389927385a34c9715e47780547727c6c1228519657f78af6",
+        "source": "https://djawaphoto.com/portfolio/retrospection/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_color_3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-retrospection",
+        "sha256": "6e0e582e66e3b7f93aef359f23a7c57d501d398ee47d1a5c1beaabd793094af1",
+        "source": "https://djawaphoto.com/portfolio/retrospection/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_color_2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-retrospection",
+        "sha256": "993a4bc6fd168f2a5c540543bdd76576cf685661401149ea3e3f52fdc2ef4c0f",
+        "source": "https://djawaphoto.com/portfolio/retrospection/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_color_1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-retrospection",
+        "sha256": "cbc248764a67d63795df411f45e64e54fc7277e39bc2c35a6a0d198e010f0813",
+        "source": "https://djawaphoto.com/portfolio/retrospection/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_cv-12.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-retrospection",
+        "sha256": "f4e850d3c6756176e6c7ffdb0c2e278fa7cb6ed6303aa3d6baa0640e394f11ac",
+        "source": "https://djawaphoto.com/portfolio/retrospection/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_bw_3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rudy%c2%b2-codename-wolfgirl",
+        "sha256": "178118d944f39c5fb97a5ce986c2ba482c16da9bee9eb646b42bfa0747d86141",
+        "source": "https://djawaphoto.com/portfolio/rudy%c2%b2-codename-wolfgirl/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/07/sample_07.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rudy%c2%b2-codename-wolfgirl",
+        "sha256": "18b015ea5b05c7648487657479c39d32391c39ed8605f9bdf09d510cfff45a36",
+        "source": "https://djawaphoto.com/portfolio/rudy%c2%b2-codename-wolfgirl/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/07/sample_cv-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rudy%c2%b2-codename-wolfgirl",
+        "sha256": "2e60efc83b138886436510a5bd25422ae0dca576cfde19d09715bf075739572f",
+        "source": "https://djawaphoto.com/portfolio/rudy%c2%b2-codename-wolfgirl/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/07/sample_01-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rudy%c2%b2-codename-wolfgirl",
+        "sha256": "5a2bef6baad61b30ab1a906f33246f90cedc9eb13645b6a9487717856c3ae19b",
+        "source": "https://djawaphoto.com/portfolio/rudy%c2%b2-codename-wolfgirl/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/07/sample_04-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rudy%c2%b2-codename-wolfgirl",
+        "sha256": "5b2eb1ab9f742672ea8f177628ce2e77f83aa5378fc7ae6b299fb3f4405ec558",
+        "source": "https://djawaphoto.com/portfolio/rudy%c2%b2-codename-wolfgirl/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/07/sample_05-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rudy%c2%b2-codename-wolfgirl",
+        "sha256": "7f1b50f3846d69084b71fe4fe656375ea01179e125aeb39a20ece0d16d82ec69",
+        "source": "https://djawaphoto.com/portfolio/rudy%c2%b2-codename-wolfgirl/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/07/sample_02-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rudy%c2%b2-codename-wolfgirl",
+        "sha256": "9c64721c9d4029897bf329a171f44b71a9dad841c1e7b9694baa2b02c765e746",
+        "source": "https://djawaphoto.com/portfolio/rudy%c2%b2-codename-wolfgirl/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/07/sample_03-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rudy%c2%b2-codename-wolfgirl",
+        "sha256": "c95017a22330a657cf3e5532be8afa22e4531443dfa15583b1ec30d5fb8c5170",
+        "source": "https://djawaphoto.com/portfolio/rudy%c2%b2-codename-wolfgirl/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/07/sample_06-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rudy-the-wolf-of-midnight",
+        "sha256": "1d5e6fd8fec955ff6f6e85fc17adf127c119f1a1c48d6d05bd802381fa6a87ea",
+        "source": "https://djawaphoto.com/portfolio/rudy-the-wolf-of-midnight/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2021/02/sample_05.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rudy-the-wolf-of-midnight",
+        "sha256": "5eff54572e147fe172a994a29b8e7ab7d0c5559a4695471fd22794e77fa45eea",
+        "source": "https://djawaphoto.com/portfolio/rudy-the-wolf-of-midnight/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2021/02/sample_08.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rudy-the-wolf-of-midnight",
+        "sha256": "71002b0af0de66475ac2bc6281e92f2dfa792145764a5248cdc42429d51e90c3",
+        "source": "https://djawaphoto.com/portfolio/rudy-the-wolf-of-midnight/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2021/02/sample_01c.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rudy-the-wolf-of-midnight",
+        "sha256": "86af0f896cfb5dcd795311dfb1f31917c2760cb53ebe164effc96da82b839df2",
+        "source": "https://djawaphoto.com/portfolio/rudy-the-wolf-of-midnight/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2021/02/sample_02c.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rudy-the-wolf-of-midnight",
+        "sha256": "9c92a4f6ffe0588a84149e18c222ea036e8fcf91baee7e76282c5101b3a523b6",
+        "source": "https://djawaphoto.com/portfolio/rudy-the-wolf-of-midnight/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2021/02/sample_07.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rudy-the-wolf-of-midnight",
+        "sha256": "be4102d1b459d81596f15ab913f58c0edf0eb5f61053f062857b910c9835c1c7",
+        "source": "https://djawaphoto.com/portfolio/rudy-the-wolf-of-midnight/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2021/02/sample_04.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rudy-the-wolf-of-midnight",
+        "sha256": "d90ca1a2e54b6fee8ebce91e8e573217f8a35365778066e9a1da86233e9c9efd",
+        "source": "https://djawaphoto.com/portfolio/rudy-the-wolf-of-midnight/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2021/02/sample_03.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-rudy-the-wolf-of-midnight",
+        "sha256": "e1cfd874f31d97461df3027b7ae6c3dfa5b6d187408b594c3306383c65db21ae",
+        "source": "https://djawaphoto.com/portfolio/rudy-the-wolf-of-midnight/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2021/02/sample_06.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-twin-bunnies-affair",
+        "sha256": "1452367d4f707f6f665788ed652e8c5c83cc4a68ac6965b0428e287ada714313",
+        "source": "https://djawaphoto.com/portfolio/twin-bunnies-affair/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/05/sample_03-3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-twin-bunnies-affair",
+        "sha256": "1eaaa6883ea652015d0040303a07d6142e8625e0c1f53a33995d42aba8cd40d0",
+        "source": "https://djawaphoto.com/portfolio/twin-bunnies-affair/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/05/sample_cv-3.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-twin-bunnies-affair",
+        "sha256": "29abfac81339617336dea5accfdc6a6636c5778be077805ef99f962503177b10",
+        "source": "https://djawaphoto.com/portfolio/twin-bunnies-affair/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/05/sample_ss-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-twin-bunnies-affair",
+        "sha256": "4644e1fac356c2acadfcc5d5e6c0b4049113f748cc114389d3ebb27018a0684d",
+        "source": "https://djawaphoto.com/portfolio/twin-bunnies-affair/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/05/sample_05-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-twin-bunnies-affair",
+        "sha256": "5878e8ccefd213ee1a0757cb4f3e4c83d3cdce604660d9fa794eca0d7b5753d6",
+        "source": "https://djawaphoto.com/portfolio/twin-bunnies-affair/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/05/sample_02-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-twin-bunnies-affair",
+        "sha256": "6edbb195c7aba3b36ea60b80198eb3d971bcc8eaae2b91717d74e5031843ab7f",
+        "source": "https://djawaphoto.com/portfolio/twin-bunnies-affair/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/05/sample_04-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-twin-bunnies-affair",
+        "sha256": "7c5205991b1c68b82c746023945595ca22312599916ab361ebb244ed5700517b",
+        "source": "https://djawaphoto.com/portfolio/twin-bunnies-affair/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/05/sample_06-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-twin-bunnies-affair",
+        "sha256": "d946cbaa791c78c93101bdcf62405ea563139f8211795682244d809eda52e586",
+        "source": "https://djawaphoto.com/portfolio/twin-bunnies-affair/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/05/sample_01-4.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-your-fishe-gawr-gura",
+        "sha256": "00d5a98f4192522620f2147768dac9a90d25066a5eb6fa222f49623b2b88febd",
+        "source": "https://djawaphoto.com/portfolio/your-fishe-gawr-gura/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/03/sample_02-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-your-fishe-gawr-gura",
+        "sha256": "132146c6dd616d2e7430d0340119d64b4b1720ff0ceb65e22d397e93993a3d9c",
+        "source": "https://djawaphoto.com/portfolio/your-fishe-gawr-gura/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/03/sample_03-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-your-fishe-gawr-gura",
+        "sha256": "2624a057f00dddf8ac9da59f66ece92936c7da56404b6602a32da436b6ce1d42",
+        "source": "https://djawaphoto.com/portfolio/your-fishe-gawr-gura/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/03/sample_04-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-your-fishe-gawr-gura",
+        "sha256": "6341533c517b3b1f68a637e9262f9364594f26eb145245f12bb8e35a403f3ed5",
+        "source": "https://djawaphoto.com/portfolio/your-fishe-gawr-gura/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/03/sample_05-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-your-fishe-gawr-gura",
+        "sha256": "8107600b93fb2496d1accdb8f5e523aee8f5f0fcb97f5496071e527343715e57",
+        "source": "https://djawaphoto.com/portfolio/your-fishe-gawr-gura/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/03/sample_cvs-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-your-fishe-gawr-gura",
+        "sha256": "900906cd1795d4f25e3fa74a72c6e6b9f56dae05b76587bbe853fe74d555271d",
+        "source": "https://djawaphoto.com/portfolio/your-fishe-gawr-gura/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/03/sample_cv-1.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-your-fishe-gawr-gura",
+        "sha256": "975898d72f0472346c61eb70ef488b0f5f0f6867fec1a4deca605451abf168c7",
+        "source": "https://djawaphoto.com/portfolio/your-fishe-gawr-gura/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/03/sample_07.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-your-fishe-gawr-gura",
+        "sha256": "edcaf78fb6b337b279c43a52a9d0a5792e92849c485dcd325b203fd8e078e156",
+        "source": "https://djawaphoto.com/portfolio/your-fishe-gawr-gura/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/03/sample_06-2.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-your-panties",
+        "sha256": "54727d00e02ceae550f2f7536c0fd432183bd4e0cf90fce7218ee796a9543b2c",
+        "source": "https://djawaphoto.com/portfolio/your-panties/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/01/sample_02.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-your-panties",
+        "sha256": "677f6af219113d20c2302bb67724a53304b3ddb2ca09d92f1c2dbbb2829c5cd4",
+        "source": "https://djawaphoto.com/portfolio/your-panties/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/01/sample_07.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-your-panties",
+        "sha256": "80d1cb82f3180be9e95d03e21a9658e2b81f2aa041295ea888756d52792fafd6",
+        "source": "https://djawaphoto.com/portfolio/your-panties/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/01/sample_cv.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-your-panties",
+        "sha256": "bbbc0f65db7f6fa00f1cf6f4fbe38734c40d90f36ed3cffa67e4a6218bcec8ec",
+        "source": "https://djawaphoto.com/portfolio/your-panties/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/01/sample_04.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-your-panties",
+        "sha256": "bf7fb2f1374e89feb863c149787dbdfe0915468b17ca265977bfee93193f9310",
+        "source": "https://djawaphoto.com/portfolio/your-panties/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/01/sample_05.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-your-panties",
+        "sha256": "cfffbef29720b36fc47d2e90b1efa5e8af6fdbf509c6e35d7a148531586d482d",
+        "source": "https://djawaphoto.com/portfolio/your-panties/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/01/sample_01.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-your-panties",
+        "sha256": "f463e6545199a4b94f166ce0f49d5b2c6063e7c78b8f680e10eb635e3b472af6",
+        "source": "https://djawaphoto.com/portfolio/your-panties/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/01/sample_cvs.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-your-panties",
+        "sha256": "f63cf4e0decd154a6a735778340d14d3008124a2732c55f475c692d36f21487a",
+        "source": "https://djawaphoto.com/portfolio/your-panties/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/01/sample_03.jpg"
+      },
+      {
+        "model": "mimmi",
+        "album_id": "djawa-your-panties",
+        "sha256": "f9df431c076b2b564af6260f5ef11603f81d6a141d742464f90b00cd5aca05ba",
+        "source": "https://djawaphoto.com/portfolio/your-panties/",
+        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/01/sample_06.jpg"
+      }
+    ],
+    "yui": []
+  }
 }
