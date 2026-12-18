@@ -36,6 +36,18 @@ CHALLENGE=re.compile(r"verify (?:that )?you are human|verify you.re human|unusua
 def emit(label,value):
     print(label,json.dumps(value,ensure_ascii=False,separators=(",",":")),flush=True)
 
+def search_shape(html,engine):
+    soup=BeautifulSoup(html[:2_000_000],"html.parser")
+    visible=soup.get_text(" ",strip=True)
+    title=soup.title.get_text(" ",strip=True) if soup.title else ""
+    consent=bool(soup.select_one('form[action*="consent"],form[action*="privacy"],#consent-page') or
+        re.search(r"^(?:before you continue|privacy consent|consent required)",title,re.I) or
+        (re.search(r"before you continue|we need your consent",visible,re.I) and re.search(r"accept|agree|reject",visible,re.I)))
+    return {"title":title[:90],"html_bytes":len(html.encode()),"result_container":bool(soup.select_one("#b_results")),
+        "result_cards":len(soup.select("li.b_algo,.b_algo")),"result_anchors":len(soup.select("#b_results h2 a[href]")),
+        "forms":len(soup.select("form")),"consent":consent,
+        "script_only":not visible and bool(soup.select("script"))}
+
 def classify_search(status, html, engine, content_type):
     soup=BeautifulSoup(html[:2_000_000],"html.parser")
     visible=soup.get_text(" ",strip=True)
@@ -45,10 +57,15 @@ def classify_search(status, html, engine, content_type):
     if challenge:return "security_challenge",0
     if status!=200:return "http_non_200",0
     if "html" not in content_type.lower():return "not_html",0
+    shape=search_shape(html,engine)
+    if shape["consent"]:return "consent_screen",0
     hits=hits_from_html(html,engine)
     if hits:return "results",len(hits)
     if re.search(r"no results found|there are no results|no results for|did not match any",visible,re.I):
         return "explicit_no_results",0
+    if engine=="bing" and (shape["result_cards"] or shape["result_anchors"]):return "result_page_unparsed",0
+    if engine=="bing" and shape["result_container"]:return "empty_result_container",0
+    if shape["script_only"]:return "script_only_html",0
     return "unrecognized_html",0
 
 def test_sweep():
@@ -58,6 +75,8 @@ def test_sweep():
     assert classify_search(200,'<p>unrelated</p>','bing','text/html')==("unrecognized_html",0)
     assert classify_search(200,'<li class="b_algo"><h2><a href="https://djawaphoto.com/portfolio/fixture/">Work</a></h2></li>','bing','text/html')==("results",1)
     assert TERMINAL=={"known_sha","hidden_sha","same_frame","video_thumbnail"}
+    assert classify_search(200,'<title>Before you continue</title><form action="/consent"></form>','bing','text/html')==("consent_screen",0)
+    assert classify_search(200,'<div id="b_results"><div class="b_algo"><h2><a href="/opaque">Work</a></h2></div></div>','bing','text/html')==("result_page_unparsed",0)
     emit("FULL_SWEEP_FIXTURE",{"search_response_cases":5,"terminal_statuses":4})
 
 def search_audit(session, generated, model, unavailable):
@@ -66,7 +85,7 @@ def search_audit(session, generated, model, unavailable):
         for i,q in enumerate(generated[:4]):
             if engine in unavailable:break
             time.sleep(2)
-            code=None
+            code=None;shape={}
             try:
                 with session.get(endpoint,params={param:"site:djawaphoto.com "+q},headers=HEADERS,
                                  timeout=(8,15),allow_redirects=False,stream=True) as r:
@@ -75,13 +94,14 @@ def search_audit(session, generated, model, unavailable):
                     for chunk in r.iter_content(65536):
                         body.extend(chunk)
                         if len(body)>2_000_000:break
-                    kind,n=classify_search(code,body.decode(r.encoding or "utf-8",errors="replace"),
-                                           engine,r.headers.get("Content-Type",""))
+                    html=body.decode(r.encoding or "utf-8",errors="replace")
+                    kind,n=classify_search(code,html,engine,r.headers.get("Content-Type",""))
+                    shape=search_shape(html,engine)
             except requests.RequestException:
                 kind,n="network_error",0
-            entry={"model":model,"engine":engine,"query_number":i+1,"http":code,"response":kind,"parsed_results":n}
+            entry={"model":model,"engine":engine,"query_number":i+1,"http":code,"response":kind,"parsed_results":n,"shape":shape}
             emit("SEARCH_REQUEST",entry);tally[(engine,code,kind)]+=1
-            if kind in ("blocked","security_challenge"):
+            if kind in ("blocked","security_challenge","consent_screen"):
                 unavailable.add(engine);break
     emit("SEARCH_TOTAL",{"model":model,"generated":len(generated),"requests":sum(tally.values()),
         "breakdown":[{"engine":e,"http":h,"response":k,"count":v} for (e,h,k),v in tally.items()]})

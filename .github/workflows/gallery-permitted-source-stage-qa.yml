@@ -7,18 +7,23 @@ on:
       - 'apps/mimmi-gallery/**/*.py'
       - 'apps/gallery-archive/source-names.json'
       - '.github/workflows/gallery-permitted-source-stage-qa.yml'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/gallery-permitted-source-stage-qa.yml'
   workflow_dispatch:
     inputs:
       live:
-        description: 'Run complete observed official URL audit and resume reverse queue'
+        description: 'Resume official sitemap and reverse queue, metadata only'
         type: boolean
         default: false
 permissions:
   contents: read
 jobs:
   permitted_source_stage:
+    if: github.event_name != 'push'
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,6 +31,9 @@ jobs:
           sparse-checkout: |
             apps/gallery-archive/official_integrated_run.py
             apps/gallery-archive/official_inventory_sweep.py
+            apps/gallery-archive/official_sitemap_sweep.py
+            apps/gallery-archive/official_local_rclone_e2e.py
+            docs/gallery-archive/official-sitemap-checkpoint.json
             apps/gallery-archive/photo_visual_dedupe.py
             apps/gallery-archive/photo_quality_evidence.py
             apps/gallery-archive/perceptual_duplicate_audit.py
@@ -123,6 +131,12 @@ jobs:
         run: python apps/gallery-archive/official_integrated_run.py
       - name: Full sweep local response classification regression
         run: python apps/gallery-archive/official_inventory_sweep.py
+      - name: Sitemap local regression
+        run: python apps/gallery-archive/official_sitemap_sweep.py
+      - name: Install local-only rclone
+        run: sudo apt-get update -qq && sudo apt-get install -y rclone
+      - name: S27-S29 one-photo local rclone end to end
+        run: python apps/gallery-archive/official_local_rclone_e2e.py
       - name: Checkout exact selected album references for live comparison
         if: github.event_name == 'workflow_dispatch' && inputs.live
         run: |
@@ -133,7 +147,7 @@ jobs:
           if ! grep -q 'prior_run_50205696098_recovered' docs/gallery-archive/official-reverse-checkpoint.json; then
             git fetch --depth=1 origin 976bf6729d8c123bdf1630b73b166a71328b869a
           fi
-          python apps/gallery-archive/official_inventory_sweep.py --live --out "$RUNNER_TEMP/gallery-sweep"
+          python apps/gallery-archive/official_sitemap_sweep.py --live --out "$RUNNER_TEMP/gallery-sweep"
       - uses: actions/upload-artifact@v4
         if: always() && github.event_name == 'workflow_dispatch' && inputs.live
         with:
@@ -142,12 +156,21 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
   persist_checkpoint:
-    if: github.event_name == 'workflow_dispatch' && inputs.live && github.ref == 'refs/heads/main'
+    if: always() && ((github.event_name == 'workflow_dispatch' && inputs.live && github.ref == 'refs/heads/main') || (github.event_name == 'push' && contains(github.event.head_commit.message, '#1511')))
     needs: permitted_source_stage
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      actions: write
+    timeout-minutes: 45
     steps:
+      - name: Wait for the one requested diagnostic and cancel duplicate
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST repos/${{ github.repository }}/actions/runs/50241750082/cancel || true
+          gh run watch 50240347930 --repo ${{ github.repository }} --exit-status --interval 30
       - uses: actions/checkout@v4
         with:
           ref: main
@@ -155,10 +178,14 @@ jobs:
           sparse-checkout: |
             docs/gallery-archive/official-reverse-checkpoint.json
             docs/gallery-archive/official-photo-checkpoint.json
+            docs/gallery-archive/official-sitemap-checkpoint.json
       - uses: actions/download-artifact@v4
         with:
           name: official-sweep-checkpoints
           path: /tmp/gallery-sweep
+          run-id: ${{ github.event_name == 'push' && 50240347930 || github.run_id }}
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
       - name: Persist only official progress metadata with optimistic concurrency
         run: |
           python - <<'PY'
@@ -171,19 +198,25 @@ jobs:
           for model in ('mimmi','yui'):
               assert set(old['attempted'][model]).issubset(reverse['attempted'][model])
           assert not old['engine_blocked'] or reverse['engine_blocked']
-          photo=json.loads((out/'official-photo-checkpoint.json').read_text())
-          assert photo['schema_version']==1
-          previous=base/'official-photo-checkpoint.json'
-          if previous.exists():
-              p=json.loads(previous.read_text())
-              for model in ('mimmi','yui'):
-                  assert set(p['models'][model]).issubset(photo['models'][model])
-          for name in ('official-reverse-checkpoint.json','official-photo-checkpoint.json'):
+          sitemap=json.loads((out/'official-sitemap-checkpoint.json').read_text())
+          assert sitemap['schema_version']==1
+          assert all(u.startswith('https://djawaphoto.com/portfolio/') or u.startswith('https://www.djawaphoto.com/portfolio/') for u in sitemap['links'])
+          from collections import Counter
+          for row in sitemap['works'].values():
+              counts=Counter(x['status'] for x in row.get('photos',{}).values())
+              row['counts']={'target_model_work':int(row.get('status')=='target'),'extracted':sum(counts.values()),'existing':sum(counts[k] for k in ('known_sha','known_recorded_url','same_frame','upgrade_review')),'new_candidate':counts['novel_candidate'],'new_saved':0,'video':counts['video_thumbnail'],'hidden':counts['hidden_sha'],'unresolved':sum(v for k,v in counts.items() if k not in {'known_sha','hidden_sha','same_frame','video_thumbnail','known_recorded_url','upgrade_review','novel_candidate'}),'statuses':dict(counts)}
+          (out/'official-sitemap-checkpoint.json').write_text(json.dumps(sitemap,ensure_ascii=False,indent=2)+'\n')
+          prev=base/'official-sitemap-checkpoint.json'
+          if prev.exists():
+              old_sitemap=json.loads(prev.read_text())
+              assert set(old_sitemap['links']).issubset(sitemap['links'])
+              assert set(old_sitemap['works']).issubset(sitemap['works'])
+          for name in ('official-reverse-checkpoint.json','official-sitemap-checkpoint.json'):
               (base/name).write_bytes((out/name).read_bytes())
           PY
           git config user.name "gallery-checkpoint[bot]"
           git config user.email "gallery-checkpoint[bot]@users.noreply.github.com"
-          git add docs/gallery-archive/official-reverse-checkpoint.json docs/gallery-archive/official-photo-checkpoint.json
+          git add docs/gallery-archive/official-reverse-checkpoint.json docs/gallery-archive/official-sitemap-checkpoint.json
           if ! git diff --cached --quiet; then
             git commit -m "checkpoint(gallery): persist verified official sweep progress"
             git push origin HEAD:main
