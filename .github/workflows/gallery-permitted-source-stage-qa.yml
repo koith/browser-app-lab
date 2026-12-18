@@ -124,14 +124,22 @@ jobs:
       - name: Full sweep local response classification regression
         run: python apps/gallery-archive/official_inventory_sweep.py
       - name: Checkout exact selected album references for live comparison
-        if: (github.event_name == 'workflow_dispatch' && inputs.live) || github.head_ref == 'fix/gallery-permitted-full-candidate-checkpoint'
+        if: github.event_name == 'workflow_dispatch' && inputs.live
         run: |
           git sparse-checkout add apps/mimmi-gallery/stored-albums/djawa-janus-scary-lantern-night/ apps/yui-gallery/stored-albums/djawa-privaty-public-samples/
       - name: Explicit requested full candidate sweep
-        if: (github.event_name == 'workflow_dispatch' && inputs.live) || github.head_ref == 'fix/gallery-permitted-full-candidate-checkpoint'
+        if: github.event_name == 'workflow_dispatch' && inputs.live
         run: |
-          git fetch --depth=1 origin 976bf6729d8c123bdf1630b73b166a71328b869a
+          if ! grep -q 'prior_run_50205696098_recovered' docs/gallery-archive/official-reverse-checkpoint.json; then
+            git fetch --depth=1 origin 976bf6729d8c123bdf1630b73b166a71328b869a
+          fi
           python apps/gallery-archive/official_inventory_sweep.py --live --out "$RUNNER_TEMP/gallery-sweep"
+      - name: Explicit requested video thumbnail identity audit
+        if: github.head_ref == 'fix/gallery-permitted-full-candidate-checkpoint'
+        run: |
+          if [ -f docs/gallery-archive/official-photo-checkpoint.json ]; then
+            python apps/gallery-archive/official_inventory_sweep.py --video-audit --out "$RUNNER_TEMP/gallery-sweep"
+          fi
       - uses: actions/upload-artifact@v4
         if: always() && ((github.event_name == 'workflow_dispatch' && inputs.live) || github.head_ref == 'fix/gallery-permitted-full-candidate-checkpoint')
         with:
