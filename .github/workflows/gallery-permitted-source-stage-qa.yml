@@ -2,30 +2,36 @@ name: Gallery permitted source stage QA
 on:
   pull_request:
     paths:
-      - 'apps/gallery-archive/official_reverse_queue.py'
-      - 'apps/gallery-archive/official_result_visit.py'
-      - 'apps/gallery-archive/official_source_revisit.py'
-      - 'apps/gallery-archive/official_lead_ledger.py'
-      - 'apps/gallery-archive/official_resume.py'
-      - 'apps/gallery-archive/official_work_compare.py'
-      - 'apps/gallery-archive/official_missing_samples.py'
-      - 'apps/gallery-archive/official_quality_probe.py'
-      - 'apps/gallery-archive/official_watermark_probe.py'
-      - 'apps/gallery-archive/official_storage_link_probe.py'
-      - 'apps/gallery-archive/official_completion_probe.py'
-      - 'apps/gallery-archive/official_display_probe.py'
+      - 'apps/gallery-archive/**/*.py'
+      - 'apps/yui-gallery/**/*.py'
+      - 'apps/mimmi-gallery/**/*.py'
+      - 'apps/gallery-archive/source-names.json'
       - '.github/workflows/gallery-permitted-source-stage-qa.yml'
+  workflow_dispatch:
+    inputs:
+      live:
+        description: 'Run bounded permitted-source integration diagnostic'
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   permitted_source_stage:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            apps/gallery-archive/official_integrated_run.py
+            apps/gallery-archive/photo_visual_dedupe.py
+            apps/gallery-archive/photo_quality_evidence.py
+            apps/gallery-archive/perceptual_duplicate_audit.py
+            apps/gallery-archive/source_frontier.py
+            apps/gallery-archive/source-names.json
+            apps/mimmi-gallery/public-work-pages.json
+            apps/yui-gallery/public-work-pages.json
             apps/gallery-archive/official_reverse_queue.py
             apps/gallery-archive/official_result_visit.py
             apps/gallery-archive/official_source_revisit.py
@@ -99,5 +105,24 @@ jobs:
       - name: S28 local regression only
         run: python apps/gallery-archive/official_completion_probe.py
       - run: python -m playwright install --with-deps chromium webkit
-      - name: S29 native local and existing public display verification
-        run: python apps/gallery-archive/official_display_probe.py --live
+      - name: S17 local load more and infinite scroll
+        run: |
+          PYTHONPATH=apps/gallery-archive python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from official_dynamic_discovery import test_s17_local_dynamic
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True)
+              try: test_s17_local_dynamic(browser)
+              finally: browser.close()
+          PY
+      - name: S29 native local regression only
+        run: python apps/gallery-archive/official_display_probe.py
+      - name: Integrated source boundary local regression
+        run: python apps/gallery-archive/official_integrated_run.py
+      - name: Checkout exact selected album references for live comparison
+        if: github.event_name == 'workflow_dispatch' && inputs.live
+        run: |
+          git sparse-checkout add apps/mimmi-gallery/stored-albums/djawa-janus-scary-lantern-night/ apps/yui-gallery/stored-albums/djawa-privaty-public-samples/
+      - name: Explicit requested live integration
+        if: github.event_name == 'workflow_dispatch' && inputs.live
+        run: python apps/gallery-archive/official_integrated_run.py --live
