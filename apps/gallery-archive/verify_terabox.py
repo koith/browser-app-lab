@@ -45,7 +45,7 @@ def read_remote_via_copyto(row, remote, deadline_seconds=75, command=None):
     on TeraBox. This is a client I/O fallback, not a login/challenge bypass.
     """
     key,size,sha=row
-    if not 0<deadline_seconds<=75:raise ValueError('Invalid alternate read deadline')
+    if not 0<deadline_seconds<=1800:raise ValueError('Invalid alternate read deadline')
     with tempfile.TemporaryDirectory(prefix='archive-owner-copyto-') as tmp:
         destination=Path(tmp)/'original.readback'
         cmd=([str(item).replace('{dest}',str(destination)) for item in command]
@@ -124,7 +124,11 @@ def read_remote(row,remote,deadline_seconds=75,command=None):
     return key
 
 
-def read_remote_with_recovery(row,remote,deadline_seconds=75,command=None,copyto_command=None):
+def read_remote_with_recovery(row,remote,deadline_seconds=None,command=None,copyto_command=None):
+    # The owner account reads at ~78 KB/s: a fixed 75 s cap rejected any object
+    # above ~5 MB. Allow time proportional to the expected size (cap 30 min).
+    if deadline_seconds is None:
+        deadline_seconds=min(1800,75+max(int(row[1]),0)//40000)
     deadline=time.monotonic()+deadline_seconds
     try:return read_remote(row,remote,deadline_seconds,command)
     except ProviderReadChallenge as error:
@@ -142,7 +146,7 @@ def read_remote_with_recovery(row,remote,deadline_seconds=75,command=None,copyto
             remaining=deadline-time.monotonic()
             if remaining<=2:raise TimeoutError('Owner copyto SHA readback deadline exceeded')
             try:
-                return read_remote_via_copyto(row,remote,min(75,remaining),copyto_command)
+                return read_remote_via_copyto(row,remote,min(1800,remaining),copyto_command)
             except OwnerCopytoTransferSizeMismatch:
                 if attempt==2 or deadline-time.monotonic()<=4:
                     raise

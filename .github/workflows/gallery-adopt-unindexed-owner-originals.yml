@@ -12,6 +12,7 @@ on:
       - .github/workflows/gallery-adopt-unindexed-owner-originals.yml
       - apps/gallery-archive/adopt_unindexed_owner_originals.py
       - apps/gallery-archive/test_adopt_unindexed_owner_originals.py
+      - apps/gallery-archive/verify_terabox.py
 permissions:
   contents: read
 jobs:
@@ -29,7 +30,7 @@ jobs:
     needs: offline-test
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 340
     strategy:
       fail-fast: false
       max-parallel: 1
@@ -95,6 +96,8 @@ jobs:
             [ -n "$aid" ] || continue
             rclone copy "$ARCHIVE_REMOTE/previews/$aid" "$RUNNER_TEMP/existing-previews/$aid" --timeout 75s --retries 2 || true
           done < "$RUNNER_TEMP/albums.txt"
+      - name: Fetch the private skip ledger
+        run: rclone copyto "$ARCHIVE_REMOTE/metadata/adoption-skip-ledger.json" "$RUNNER_TEMP/skip-ledger.json" --timeout 75s --retries 2 2>/dev/null || true
       - name: Stage verified, non-duplicate originals
         id: stage
         run: |
@@ -106,7 +109,20 @@ jobs:
             --aliases "apps/$MODEL-gallery/album-aliases.json" \
             --folder-map "apps/$MODEL-gallery/adoption-folder-map.json" \
             $(python -c "import json;print('--only-uncataloged-folders' if json.load(open('apps/gallery-archive/verification/unindexed-adoption-request.json')).get('only_uncataloged_folders') else '')") \
+            --limit "$(python -c "import json;print(int(json.load(open('apps/gallery-archive/verification/unindexed-adoption-request.json')).get('limit',400)))")" \
+            $(python -c "import json;r=json.load(open('apps/gallery-archive/verification/unindexed-adoption-request.json'));print('--in-place-folders '+r['in_place_folders'] if r.get('in_place_folders') else '')") \
+            --skip-ledger "$RUNNER_TEMP/skip-ledger.json" \
             | tee "$RUNNER_TEMP/adopt.txt"
+          # Persist the skip ledger (paths judged duplicate/undecodable) so a throttled
+          # account never re-reads them. Counts only; the ledger stays in the private archive.
+          rclone copyto "$RUNNER_TEMP/skip-ledger.json" "$ARCHIVE_REMOTE/metadata/adoption-skip-ledger.json" --timeout 75s --retries 3 2>/dev/null || echo "::warning::skip ledger not saved"
+          python - <<'PY'
+          import json,os,re
+          t=os.environ['RUNNER_TEMP'];m=os.environ['MODEL']
+          line=[l for l in open(t+'/adopt.txt') if l.startswith('OWNER_UNINDEXED_ADOPTION_STAGE '+m+' ')][-1]
+          j=json.loads(line.split(' ',2)[2])
+          open(os.environ['GITHUB_ENV'],'a').write('ADOPT_DEFERRED='+str(int(j.get('deferred_to_next_run',0)))+'\n')
+          PY
           counts="$(sed -n "s/^OWNER_UNINDEXED_ADOPTION_STAGE $MODEL //p" "$RUNNER_TEMP/adopt.txt")"
           echo "::notice title=adopt-stage-$MODEL::$counts"
           python apps/gallery-archive/merge_incremental.py --model "$MODEL" --previous "$RUNNER_TEMP/owner-before.json" --stage "$RUNNER_TEMP/stage"
@@ -141,3 +157,8 @@ jobs:
           gh workflow run gallery-cloudflare-free-assets.yml --ref main -f max_new_per_model=0
           gh workflow run static.yml --ref main
           gh workflow run gallery-newly-stored-photo-qa.yml --ref main
+      - name: Continue with the next batch when photos were deferred
+        if: success() && env.ADOPT_DEFERRED != '' && env.ADOPT_DEFERRED != '0' && github.ref == 'refs/heads/main'
+        run: |
+          echo "::notice title=adopt-continue-$MODEL::deferred=$ADOPT_DEFERRED"
+          gh workflow run gallery-adopt-unindexed-owner-originals.yml --ref main

@@ -1,6 +1,8 @@
 {
   "schema_version": 1,
-  "purpose": "Adopt originals already in the owner archive but missing from its catalog. Change requested_at to run the next batch (max 400 per model per run).",
+  "purpose": "Adopt originals already in the owner archive but missing from its catalog. Change requested_at to run. Runs chain themselves while photos remain (limit per run). Owner-upload folders (in_place_folders) are catalogued where they are; duplicates go to a private skip ledger.",
   "only_uncataloged_folders": true,
-  "requested_at": "2026-12-15T08:20:00Z"
+  "requested_at": "2026-12-18T02:30:00Z",
+  "limit": 500,
+  "in_place_folders": "upload-[a-z0-9-]+"
 }
