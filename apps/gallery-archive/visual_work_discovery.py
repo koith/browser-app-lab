@@ -8,11 +8,13 @@ they are not downloaded, privately stored, or shown in the gallery.
 from __future__ import annotations
 
 import argparse
+import base64
+import binascii
 from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
-from urllib.parse import parse_qs, urlsplit, urlunsplit
+from urllib.parse import parse_qs, urljoin, urlsplit, urlunsplit
 
 import requests
 from bs4 import BeautifulSoup
@@ -110,9 +112,9 @@ def queries(lead):
             f'"沈惠星" "{name}"']
 
 
-def unwrap_link(link):
+def unwrap_link(link, depth=0):
     """Reject search UI, credentials, inaccessible asset/archive links."""
-    if not isinstance(link, str):
+    if not isinstance(link, str) or depth >= 4 or len(link) > 16384:
         return None
     if link.startswith('//'):
         link = 'https:' + link
@@ -123,7 +125,16 @@ def unwrap_link(link):
         if p.hostname in SEARCH_HOSTS:
             q = parse_qs(p.query)
             nested = (q.get('uddg') or q.get('url') or q.get('u') or [''])[0]
-            return unwrap_link(nested) if nested.startswith('https://') else None
+            # Bing's normal result href can include /ck/a?u=a1<base64url>.
+            # Decode its data locally, never follow the tracking URL.
+            if p.hostname in {"bing.com", "www.bing.com"} and p.path == "/ck/a" and nested.startswith("a1"):
+                encoded = nested[2:]
+                try:
+                    nested = base64.b64decode(encoded + "=" * (-len(encoded) % 4),
+                        altchars=b"-_", validate=True).decode("utf-8")
+                except (binascii.Error, UnicodeDecodeError, ValueError):
+                    return None
+            return unwrap_link(nested, depth + 1) if nested.startswith('https://') else None
         if re.search(r'\.(?:zip|rar|7z|pdf|exe)(?:$|\?)', p.path, re.I):
             return None
         if any(x in p.path.casefold() for x in ('/login', '/signin', '/captcha', '/challenge')):
@@ -135,14 +146,17 @@ def unwrap_link(link):
 
 def hits_from_html(html, engine):
     soup = BeautifulSoup(html[:2_000_000], 'html.parser')
-    css = 'li.b_algo h2 a[href]' if engine == 'bing' else 'a.result__a[href]'
+    css = '.b_algo h2 a[href]' if engine == 'bing' else 'a.result__a[href]'
     out, seen = [], set()
     for a in soup.select(css):
-        url = unwrap_link(a.get('href'))
+        href = a.get('href')
+        if engine == 'bing' and href.startswith('/ck/a?'):
+            href = urljoin('https://www.bing.com/', href)
+        url = unwrap_link(href)
         label = a.get_text(' ', strip=True)
         if url and url not in seen:
             seen.add(url)
-            parent = a.find_parent('li' if engine == 'bing' else 'div')
+            parent = a.find_parent(class_='b_algo') if engine == 'bing' else a.find_parent('div')
             summary = parent.get_text(' ', strip=True)[:350] if parent else label
             out.append({'url': url, 'title': label[:250], 'snippet': summary})
     return out
