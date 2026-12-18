@@ -77,6 +77,10 @@ def test_sweep():
     assert TERMINAL=={"known_sha","hidden_sha","same_frame","video_thumbnail"}
     assert classify_search(200,'<title>Before you continue</title><form action="/consent"></form>','bing','text/html')==("consent_screen",0)
     assert classify_search(200,'<div id="b_results"><div class="b_algo"><h2><a href="/opaque">Work</a></h2></div></div>','bing','text/html')==("result_page_unparsed",0)
+    with tempfile.TemporaryDirectory() as d:
+        html='<ol id="b_results">'+''.join(f'<li class="b_algo"><h2><a href="https://example.org/work/{i}">Work {i}</a></h2></li>' for i in range(10))+'</ol>'
+        assert save_bing_fixture(Path(d),html,200,"text/html",1)
+        assert json.loads((Path(d)/"bing-response-1.json").read_text())["response_sha256"]==hashlib.sha256(html.encode()).hexdigest()
     emit("FULL_SWEEP_FIXTURE",{"search_response_cases":5,"terminal_statuses":4})
 
 def save_bing_fixture(out, html, code, content_type, query_number):
@@ -94,8 +98,10 @@ def save_bing_fixture(out, html, code, content_type, query_number):
     restored=json.loads(path.read_text())
     shape=search_shape(restored["html"],"bing")
     kind,n=classify_search(code,restored["html"],"bing",content_type)
+    passed=shape["result_cards"]==10 and n==10
     emit("BING_CAPTURED_FIXTURE",{"file":path.name,"cards":shape["result_cards"],
-         "parsed_results":n,"response":kind,"ten_result_regression_pass":shape["result_cards"]==10 and n==10})
+         "parsed_results":n,"response":kind,"ten_result_regression_pass":passed})
+    return passed
 
 def search_audit(session, generated, model, unavailable, fixture_out=None):
     tally=Counter()
@@ -115,7 +121,7 @@ def search_audit(session, generated, model, unavailable, fixture_out=None):
                     html=body.decode(r.encoding or "utf-8",errors="replace")
                     kind,n=classify_search(code,html,engine,r.headers.get("Content-Type",""))
                     shape=search_shape(html,engine)
-                    if fixture_out is not None and engine=="bing" and kind=="results":
+                    if fixture_out is not None and engine=="bing" and kind in {"results","result_page_unparsed","empty_result_container"}:
                         save_bing_fixture(fixture_out,html,code,r.headers.get("Content-Type",""),i+1)
             except requests.RequestException:
                 kind,n="network_error",0
