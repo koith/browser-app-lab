@@ -79,7 +79,25 @@ def test_sweep():
     assert classify_search(200,'<div id="b_results"><div class="b_algo"><h2><a href="/opaque">Work</a></h2></div></div>','bing','text/html')==("result_page_unparsed",0)
     emit("FULL_SWEEP_FIXTURE",{"search_response_cases":5,"terminal_statuses":4})
 
-def search_audit(session, generated, model, unavailable):
+def save_bing_fixture(out, html, code, content_type, query_number):
+    # Preserve actual result markup, excluding unrelated scripts/forms and tracking state.
+    soup=BeautifulSoup(html,"html.parser")
+    container=soup.select_one("#b_results")
+    if code!=200 or container is None:return
+    for node in container.select("script,style,form,iframe"):node.decompose()
+    fixture={"schema_version":1,"engine":"bing","http":code,"content_type":content_type,
+             "run_id":os.getenv("GITHUB_RUN_ID"),"query_number":query_number,
+             "response_sha256":hashlib.sha256(html.encode()).hexdigest(),
+             "html":str(container)}
+    path=out/f"bing-response-{query_number}.json"
+    store(path,fixture)
+    restored=json.loads(path.read_text())
+    shape=search_shape(restored["html"],"bing")
+    kind,n=classify_search(code,restored["html"],"bing",content_type)
+    emit("BING_CAPTURED_FIXTURE",{"file":path.name,"cards":shape["result_cards"],
+         "parsed_results":n,"response":kind,"ten_result_regression_pass":shape["result_cards"]==10 and n==10})
+
+def search_audit(session, generated, model, unavailable, fixture_out=None):
     tally=Counter()
     for engine,(endpoint,param) in ENGINES.items():
         for i,q in enumerate(generated[:4]):
@@ -97,6 +115,8 @@ def search_audit(session, generated, model, unavailable):
                     html=body.decode(r.encoding or "utf-8",errors="replace")
                     kind,n=classify_search(code,html,engine,r.headers.get("Content-Type",""))
                     shape=search_shape(html,engine)
+                    if fixture_out is not None and engine=="bing" and kind=="results":
+                        save_bing_fixture(fixture_out,html,code,r.headers.get("Content-Type",""),i+1)
             except requests.RequestException:
                 kind,n="network_error",0
             entry={"model":model,"engine":engine,"query_number":i+1,"http":code,"response":kind,"parsed_results":n,"shape":shape}
