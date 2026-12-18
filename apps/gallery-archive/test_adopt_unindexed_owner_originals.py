@@ -104,5 +104,35 @@ class AdoptTests(unittest.TestCase):
         album = json.loads((self.stage / "metadata/catalog.json").read_text())["albums"][0]
         self.assertEqual((album["id"], album["title"], album["images"][0]["number"]), ("ghost-album", "Ghost Work", 1))
 
+    def test_owner_upload_folder_adopted_in_place_and_resumes_with_ledger(self):
+        files = {"originals/upload-cheer/z1-00001.jpg": photo(11), "originals/upload-cheer/z1-00002.jpg": photo(12),
+                 "originals/upload-cheer/z1-00003.jpg": self.existing, "originals/upload-cheer/z1-00004.jpg": photo(13)}
+        listing = [{"Path": k, "Size": len(v), "IsDir": False} for k, v in files.items()]
+        reads = []
+        def reader(path, size):
+            reads.append(path); return files[path]
+        ledger = {}
+        c = adopt.prepare("mimmi", self.catalog, listing, self.stage, reader, None, limit=1,
+                          only_uncataloged_folders=True, new_albums={"upload-cheer": "Cheer"},
+                          in_place_folders=r"upload-[a-z0-9-]+", skip_ledger=ledger)
+        rows = json.loads((self.stage / "metadata/catalog.json").read_text())["albums"][0]["images"]
+        self.assertEqual(rows[0]["key"], "originals/upload-cheer/z1-00001.jpg")   # no second copy
+        self.assertTrue(rows[0]["preview"].startswith("previews/upload-cheer/00001-"))
+        self.assertEqual(c["deferred_to_next_run"], 3)
+        # next run: album now catalogued, first file indexed; duplicate goes to ledger and is never re-read
+        cat2 = json.loads(json.dumps(self.catalog))
+        cat2["albums"].append({"id": "upload-cheer", "title": "Cheer", "images": rows})
+        reads.clear()
+        c2 = adopt.prepare("mimmi", cat2, listing, Path(tempfile.mkdtemp()), reader, None, limit=10,
+                           only_uncataloged_folders=True, in_place_folders=r"upload-[a-z0-9-]+", skip_ledger=ledger)
+        self.assertEqual(c2["staged_new_unique_photos"], 2)
+        self.assertEqual(ledger, {"originals/upload-cheer/z1-00003.jpg": "exact_sha_already_in_catalog"})
+        reads.clear()
+        cat3 = json.loads(json.dumps(cat2)); cat3["albums"][-1]["images"] += json.loads(
+            (sorted(Path(tempfile.gettempdir()).glob("*/metadata/catalog.json"), key=lambda p: p.stat().st_mtime)[-1]).read_text())["albums"][0]["images"]
+        adopt.prepare("mimmi", cat3, listing, Path(tempfile.mkdtemp()), reader, None, limit=10,
+                      only_uncataloged_folders=True, in_place_folders=r"upload-[a-z0-9-]+", skip_ledger=ledger)
+        self.assertEqual(reads, [])   # nothing left to read
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -58,8 +58,10 @@ def unindexed(listing: list, catalog: dict) -> list[dict]:
 def rclone_bytes(remote: str, path: str, size: int) -> bytes:
     """Exact bytes from the same private remote; 400141 JSON -> copyto."""
     src = remote.rstrip("/") + "/" + path
+    # The owner account is throttled (~78 KB/s); allow time proportional to size.
+    budget = 90 + max(size, 0) // 40_000
     proc = subprocess.run(["rclone", "cat", src, "--timeout=65s", "--retries=1"],
-                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=90, check=False)
+                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=budget, check=False)
     raw = proc.stdout
     if proc.returncode == 0 and (size < 0 or len(raw) == size):
         return raw
@@ -73,7 +75,7 @@ def rclone_bytes(remote: str, path: str, size: int) -> bytes:
                 dest = Path(tmp) / "x"
                 for _ in range(3):
                     p = subprocess.run(["rclone", "copyto", src, str(dest), "--timeout=65s", "--retries=1"],
-                                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=90, check=False)
+                                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=budget, check=False)
                     if p.returncode == 0 and dest.is_file() and (size < 0 or dest.stat().st_size == size):
                         return dest.read_bytes()
             raise Held("copyto_read_failed")
@@ -125,7 +127,15 @@ def resolve_alias(folder: str, aliases: dict, albums: dict) -> str | None:
 
 
 def prepare(model, catalog, listing, stage: Path, reader, existing_previews=None, limit=400,
-            aliases=None, only_uncataloged_folders=False, new_albums=None):
+            aliases=None, only_uncataloged_folders=False, new_albums=None,
+            in_place_folders=None, skip_ledger=None):
+    """in_place_folders: regex of owner-upload folders (e.g. ^upload-) whose files are
+    catalogued where they already are (no second copy) and keep being processed
+    after the album exists. skip_ledger: {path: reason} of files in those folders
+    already judged duplicate/undecodable, so a throttled account never re-reads them."""
+    import re as _re
+    in_place = _re.compile(in_place_folders) if in_place_folders else None
+    ledger = skip_ledger if skip_ledger is not None else {}
     if catalog.get("model") != model or catalog.get("schema_version") != 1:
         raise ValueError("Not the current owner catalog for this model")
     albums = {a["id"]: a for a in catalog["albums"]}
@@ -137,8 +147,11 @@ def prepare(model, catalog, listing, stage: Path, reader, existing_previews=None
     frames: dict[str, list] = {}
     candidates = unindexed(listing, catalog)
     aliases = aliases or {}
+    if in_place:
+        candidates = [r for r in candidates if r["path"] not in ledger]
     if only_uncataloged_folders:
-        candidates = [r for r in candidates if r["album"] not in albums]
+        candidates = [r for r in candidates
+                      if r["album"] not in albums or (in_place and in_place.fullmatch(r["album"]))]
     counts["unindexed_originals"] = len(candidates)
     held_folders = Counter()
     for row in candidates:
@@ -171,20 +184,28 @@ def prepare(model, catalog, listing, stage: Path, reader, existing_previews=None
             continue
         except Exception:
             counts["held_not_a_decodable_full_photo"] += 1
+            if in_place and in_place.fullmatch(row["album"]):
+                ledger[row["path"]] = "not_a_decodable_full_photo"
             continue
         if actual["sha256"] in seen:
             counts["skipped_exact_sha_already_in_catalog"] += 1
+            if in_place and in_place.fullmatch(row["album"]):
+                ledger[row["path"]] = "exact_sha_already_in_catalog"
             continue
         if aid not in frames:
             frames[aid] = [(dhash(g), g) for g in (_gray(b) for b in (existing_previews(aid) if existing_previews else []))]
         gray = _gray(preview)
         if same_frame(gray, frames[aid]):
             counts["skipped_reencoding_of_displayed_photo"] += 1
+            if in_place and in_place.fullmatch(row["album"]):
+                ledger[row["path"]] = "reencoding_of_displayed_photo"
             continue
         number = next_number[aid]
         ext = actual.pop("extension")
         name = f"{number:05d}-{actual['sha256'][:16]}"
-        out = {**actual, "number": number, "key": f"originals/{aid}/{name}.{ext}",
+        key = row["path"] if (in_place and in_place.fullmatch(row["album"]) and row["album"] == aid) \
+            else f"originals/{aid}/{name}.{ext}"
+        out = {**actual, "number": number, "key": key,
                "preview": f"previews/{aid}/{name}.webp",
                "preview_sha256": hashlib.sha256(preview).hexdigest(), "preview_bytes": len(preview),
                "numbering_provenance": "archive_append_order_not_publisher_number"}
@@ -222,6 +243,8 @@ def main():
     p.add_argument("--aliases", type=Path, help="apps/<model>-gallery/album-aliases.json")
     p.add_argument("--only-uncataloged-folders", action="store_true")
     p.add_argument("--folder-map", type=Path, help="adoption-folder-map.json: {aliases:{}, new_albums:{id:title}}")
+    p.add_argument("--in-place-folders", help="regex of owner-upload folders catalogued in place")
+    p.add_argument("--skip-ledger", type=Path, help="JSON {path: reason}; read and updated in place")
     a = p.parse_args()
     catalog = json.loads(a.catalog.read_text(encoding="utf-8"))
     keys = {p_["preview"] for al in catalog["albums"] for p_ in al["images"] if p_.get("preview")}
@@ -233,13 +256,19 @@ def main():
         return [f.read_bytes() for f in sorted((base / aid).glob("*")) if f"previews/{aid}/{f.name}" in keys]
 
     folder_map = json.loads(a.folder_map.read_text(encoding="utf-8")) if a.folder_map and a.folder_map.is_file() else {}
+    ledger = json.loads(a.skip_ledger.read_text(encoding="utf-8")).get("paths", {}) \
+        if a.skip_ledger and a.skip_ledger.is_file() else {}
     result = prepare(a.model, catalog, json.loads(a.listing.read_text(encoding="utf-8")), a.stage,
                      lambda path, size: rclone_bytes(a.remote, path, size), previews, a.limit,
                      {**(json.loads(a.aliases.read_text(encoding="utf-8")).get("aliases", {})
                          if a.aliases and a.aliases.is_file() else {}),
                       **folder_map.get("aliases", {})},
                      a.only_uncataloged_folders,
-                     folder_map.get("new_albums", {}))
+                     folder_map.get("new_albums", {}), a.in_place_folders, ledger)
+    if a.skip_ledger:
+        a.skip_ledger.write_text(json.dumps({"schema_version": 1, "paths": ledger}, ensure_ascii=False, sort_keys=True) + "\n",
+                                 encoding="utf-8")
+        result["skip_ledger_size"] = len(ledger)
     print("OWNER_UNINDEXED_ADOPTION_STAGE", a.model, json.dumps(result, sort_keys=True), flush=True)
 
 
