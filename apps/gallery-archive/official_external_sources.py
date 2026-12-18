@@ -194,10 +194,11 @@ def test_source_adapter():
     finally:server.shutdown();thread.join();server.server_close()
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--live",action="store_true");a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--live",action="store_true");p.add_argument("--site",action="append",default=[]);a=p.parse_args()
     test_source_adapter()
     if a.live:
         for site in SITES:
+            if a.site and site[0] not in a.site:continue
             with requests.Session() as session:
                 print("OFFICIAL_SOURCE_LIVE",json.dumps(audit(site,Client(session)),ensure_ascii=False),flush=True)
-        print("OFFICIAL_SOURCE_LIVE",json.dumps({"site":"chinokun_photo (X)","connection":"previously_blocked","works":None,"photo_candidates":None},ensure_ascii=False),flush=True)
+        if not a.site:print("OFFICIAL_SOURCE_LIVE",json.dumps({"site":"chinokun_photo (X)","connection":"previously_blocked","works":None,"photo_candidates":None},ensure_ascii=False),flush=True)
