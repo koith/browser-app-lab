@@ -25,6 +25,9 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             apps/gallery-archive/official_integrated_run.py
+            apps/gallery-archive/photo_visual_dedupe.py
+            apps/gallery-archive/photo_quality_evidence.py
+            apps/gallery-archive/perceptual_duplicate_audit.py
             apps/gallery-archive/source_frontier.py
             apps/gallery-archive/source-names.json
             apps/mimmi-gallery/public-work-pages.json
@@ -114,6 +117,12 @@ jobs:
           PY
       - name: S29 native local regression only
         run: python apps/gallery-archive/official_display_probe.py
+      - name: Integrated source boundary local regression
+        run: python apps/gallery-archive/official_integrated_run.py
+      - name: Checkout exact selected album references for live comparison
+        if: (github.event_name == 'workflow_dispatch' && inputs.live) || github.head_ref == 'fix/gallery-permitted-integrated-run'
+        run: |
+          git sparse-checkout add apps/mimmi-gallery/stored-albums/djawa-janus-scary-lantern-night/ apps/yui-gallery/stored-albums/djawa-privaty-public-samples/
       - name: Explicit requested live integration
         if: (github.event_name == 'workflow_dispatch' && inputs.live) || github.head_ref == 'fix/gallery-permitted-integrated-run'
-        run: python apps/gallery-archive/official_integrated_run.py
+        run: python apps/gallery-archive/official_integrated_run.py --live
