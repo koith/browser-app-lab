@@ -120,9 +120,9 @@ jobs:
       - name: Integrated source boundary local regression
         run: python apps/gallery-archive/official_integrated_run.py
       - name: Checkout exact selected album references for live comparison
-        if: (github.event_name == 'workflow_dispatch' && inputs.live) || github.head_ref == 'fix/gallery-permitted-integrated-run'
+        if: github.event_name == 'workflow_dispatch' && inputs.live
         run: |
           git sparse-checkout add apps/mimmi-gallery/stored-albums/djawa-janus-scary-lantern-night/ apps/yui-gallery/stored-albums/djawa-privaty-public-samples/
       - name: Explicit requested live integration
-        if: (github.event_name == 'workflow_dispatch' && inputs.live) || github.head_ref == 'fix/gallery-permitted-integrated-run'
+        if: github.event_name == 'workflow_dispatch' && inputs.live
         run: python apps/gallery-archive/official_integrated_run.py --live
