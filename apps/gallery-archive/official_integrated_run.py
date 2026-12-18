@@ -22,7 +22,8 @@ from official_resume import load_checkpoint, resume
 from official_result_visit import visit_results
 from official_lead_ledger import load as load_leads, merge_leads, store
 from official_work_compare import exact_work
-from official_missing_samples import missing_samples
+from photo_visual_dedupe import WorkVisualIndex, frame_vector, same_frame
+from official_dynamic_discovery import publisher_origin
 
 BASE = ROOT.parent
 DOC = BASE / "docs/gallery-archive"
@@ -33,10 +34,36 @@ BOUNDARY = {"http_401","http_403","http_429","access_boundary"}
 def emit(model, stage, incoming, outgoing, unit, **extra):
     print("INTEGRATED",json.dumps(dict(model=model,stage=stage,input=incoming,output=outgoing,unit=unit,**extra)),flush=True)
 
+def permitted_page_request(url,state):
+    if _publisher_page(url) or url==MIMMI_CATALOGUE:return True
+    if not publisher_origin(url):return False
+    p=urlsplit(url)
+    row=state["pages"].get(url,{})
+    if row.get("origin","").startswith("native:"):
+        for form in state["native_forms"].values():
+            action=urlsplit(form["action"])
+            args=parse_qs(p.query)
+            if (p.netloc==action.netloc and p.path==action.path and
+                set(args)=={form["field"]} and len(args[form["field"]])==1):
+                return True
+    return bool(row.get("catalogue") and p.path.startswith("/portfolio-cat/") and not p.query)
+
+def test_integrated_native_request():
+    state={"pages":{},"native_forms":{"x":{"action":"https://djawaphoto.com/","field":"s"}}}
+    url="https://djawaphoto.com/?s=Mimmi"
+    assert not permitted_page_request(url,state)
+    state["pages"][url]={"origin":"native:https://djawaphoto.com/portfolio-cat/mimmi/","catalogue":True}
+    assert permitted_page_request(url,state)
+    assert not permitted_page_request(url+"&password=x",state)
+    assert not permitted_page_request("https://evil.example/?s=Mimmi",state)
+    print("INTEGRATED_FIXTURE native_observed_GET 1 arbitrary_GET 0",flush=True)
+
 def campaign(model, session, browser, tmp, checkpoint, leads):
     base = ROOT / (model+"-gallery")
-    owner,official,public,excluded = [read(base/name) for name in
-        ("owner-index.json","official-previews.json","stored-albums.json","identity-exclusions.json")]
+    owner=read(base/'owner-index.json')
+    official=read(base/'official-previews.json',{})
+    public=read(base/'stored-albums.json')
+    excluded=read(base/'identity-exclusions.json')
     db = read(ROOT/"gallery-archive/source-names.json")
     hydrate_all_registered_works(db,model,BASE)
     aid = SCOPE[model]
@@ -62,7 +89,7 @@ def campaign(model, session, browser, tmp, checkpoint, leads):
     def fetch(sess,url,timeout=8):
         host=urlsplit(url).hostname
         is_search=host in SEARCH_HOSTS
-        if not (is_search or _publisher_page(url) or url==MIMMI_CATALOGUE):
+        if not (is_search or permitted_page_request(url,state)):
             attempts["outside_source_scope"]+=1
             return None,"unsafe"
         if host in blocked:
@@ -73,11 +100,17 @@ def campaign(model, session, browser, tmp, checkpoint, leads):
             url=p._replace(query=urlencode({param:"site:djawaphoto.com "+params[param][0]})).geturl()
         html,status=load_html(sess,url,timeout)
         attempts[("search:" if is_search else "page:")+status]+=1
+        if not is_search and state["pages"].get(url,{}).get("origin","").startswith("native:"):
+            attempts["native_http"]+=1
         if status in BOUNDARY:blocked.add(host)
         if html is not None and not is_search:cache[url]=html
         return html,status
     def hits(html, engine):
-        return [h for h in hits_from_html(html,engine) if _publisher_page(h.get("url"))]
+        raw=list(hits_from_html(html,engine))
+        attempts["raw_search_hits"]+=len(raw)
+        allowed=[h for h in raw if _publisher_page(h.get("url"))]
+        attempts["permitted_search_hits"]+=len(allowed)
+        return allowed
     report=run_frontier(db,model,state,registry=reg,reverse={},session=session,
         checkpoint=tmp/(model+"-frontier.json"),report_path=tmp/(model+"-report.json"),
         max_ops=9,seconds=90,fetch=fetch,hits=hits,pause=.2)
@@ -86,10 +119,10 @@ def campaign(model, session, browser, tmp, checkpoint, leads):
     emit(model,"S08",len(original),len(db["works"][key]),"name records")
     emit(model,"S09",len(query_rows),sum(v for k,v in attempts.items() if k.startswith("search:")),"terms -> search HTTP requests",
          statuses={k:v for k,v in attempts.items() if k.startswith("search:")})
-    emit(model,"S10",stats.get("search_requests",0),sum(r["origin"].startswith("search:") for r in state["pages"].values()),"search jobs -> permitted page leads")
+    emit(model,"S10",stats.get("search_requests",0),sum(r["origin"].startswith("search:") for r in state["pages"].values()),"search jobs -> permitted page leads",raw_hits=attempts["raw_search_hits"],permitted_hits=attempts["permitted_search_hits"])
     emit(model,"S11",len(reg["sources"]),sum(v for k,v in attempts.items() if k.startswith("page:")),"registered seeds -> all actual page requests",
          statuses={k:v for k,v in attempts.items() if k.startswith("page:")})
-    emit(model,"S12",len(state["native_forms"]),stats.get("native_search_jobs",0),"observed forms -> queued searches")
+    emit(model,"S12",len(state["native_forms"]),stats.get("native_search_jobs",0),"observed forms -> queued searches",actual_native_http=attempts["native_http"])
     emit(model,"S13-S14",len(cache),len(verified),"HTML pages -> exact-work frontier matches")
     emit(model,"S15-S16",len(cache),sum(not r["origin"].startswith(("registered:","name-ledger:","search:","native:")) for r in state["pages"].values()),"HTML pages -> observed link jobs")
     # Independent registered origin is an intentional parallel lane, not a
@@ -137,6 +170,14 @@ def campaign(model, session, browser, tmp, checkpoint, leads):
     # Bounded actual read, no inferred URL, redirects, or protected endpoint.
     # Existing URL is NOT counted as SHA-verified solely because it is recorded.
     decoded,new,download_status=0,{},Counter()
+    local=next((a for a in public["albums"] if a["id"]==aid),{"id":aid,"images":[]})
+    index=WorkVisualIndex(base,local)
+    same,upgrades,unverified,novel=0,0,0,0
+    vectors=[]
+    required={p["sha256"] for a in owner["albums"]+public["albums"] if a["id"]==aid
+              for p in a.get("images",[]) if p.get("sha256") and p["sha256"] not in hidden}
+    reference_sha={r["sha256"] for r,_,_ in index.entries}
+    complete_reference=bool(required) and required.issubset(reference_sha)
     for url in pending[:4]:
         if not _publisher_photo(url) or urlsplit(url).hostname in blocked:continue
         try:
@@ -154,11 +195,24 @@ def campaign(model, session, browser, tmp, checkpoint, leads):
                     if im.format not in {"JPEG","PNG","WEBP"}:continue
                     decoded+=1
                 sha=hashlib.sha256(raw).hexdigest()
-                if sha not in known|hidden:new[sha]=len(raw)
+                if sha not in known|hidden and sha not in new:
+                    new[sha]=len(raw)
+                    match=index.classify(raw)
+                    if match:
+                        same+=1
+                        upgrades+=int(match.get("needs_replacement_transaction",False))
+                    else:
+                        v=frame_vector(raw)
+                        if any(same_frame(v,old) is not None for old in vectors):same+=1
+                        elif not complete_reference:unverified+=1;vectors.append(v)
+                        else:novel+=1;vectors.append(v)
         except (requests.RequestException,OSError,ValueError):download_status["decode_or_network_error"]+=1
     emit(model,"S25",min(4,len(pending)),decoded,"bounded image attempts -> decoded",statuses=dict(download_status),new_sha_candidates=len(new),remaining_url_budget=max(0,len(pending)-4))
-    emit(model,"S26",len(new),0,"new SHA candidates -> quality/watermark approved",status="no independent same-frame or watermark proof; not a replacement decision")
-    emit(model,"S27",0,0,"eligible new rows -> production saved/readback",status="no production write from diagnostic")
+    emit(model,"S26",len(new),novel,"new SHA candidates -> distinct cuts with complete reference",
+         same_frame=same,quality_upgrade_candidates=upgrades,unverified_reference=unverified,
+         reference_required=len(required),reference_sha_verified=len(required&reference_sha),
+         status="watermark evidence gates replacement, not distinct additions")
+    emit(model,"S27",novel+upgrades,0,"eligible new rows or upgrades -> production saved/readback",status="no production write from diagnostic")
     emit(model,"S28",0,0,"new saved rows -> complete editions",status="not reached")
     emit(model,"S29",0,0,"new saved rows -> newly displayed",status="not reached")
     return leads
@@ -175,4 +229,7 @@ def main():
             store(tmp/"leads.json",leads);store(tmp/"reverse.json",checkpoint)
             print("INTEGRATED_CHECKPOINT_READBACK",json.dumps({"leads":len(load_leads(tmp/"leads.json")["leads"]),"attempted":sum(map(len,load_checkpoint(tmp/"reverse.json")["attempted"].values()))}),flush=True)
         finally:browser.close()
-if __name__=="__main__":main()
+if __name__=="__main__":
+    parser=argparse.ArgumentParser();parser.add_argument("--live",action="store_true");a=parser.parse_args()
+    test_integrated_native_request()
+    if a.live:main()
