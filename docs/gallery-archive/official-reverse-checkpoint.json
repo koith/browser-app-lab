@@ -13,6 +13,7 @@
       "168302a92ce881fa6b49917de83bc92fb9cd8733766003e38514b863d88b2613",
       "19747d0b4d37c703b2b93ea429ffd36832e2c9ce2b9bd61b84fe1f84c70b1238",
       "253e704e28235e861440f8323919340db236dabbbd6348ccc1af26a4e7d6a97f",
+      "296a6d8dd024b528c3e63b3a6352590c7f2bd594abc9a5a1a95f18526d558428",
       "305b0dc1e43939b1271137dbec975d7921e9c59380467394e2475545192b8656",
       "362a972020df0cca5acefdf10bd73c4b7cb61af224b14b193fa2e12bb6ce388b",
       "37d68f4d763bd363c2d6e1eaf45d6455fbbc8d3d3b616e0faaa4a1f2fa5ab36e",
@@ -25,7 +26,9 @@
       "48f11bdc9c31fe5fbd2e3835a80bc9acf8c998056ed79b2804c943d93b0a270c",
       "4cfec5432a1c2d095aa63acd2086e18908dd10a59c88e4d5f46515b3f16cc11a",
       "4ff0ffb1348ed3717bc498e66d592b9067e9ed6d1ee2ca1036da6eb5f40d25c4",
+      "5cb6e2b3e330800ad89120449ad8d1c7bac80f2c1a95bc82c99973839200fed7",
       "5e79bb0d3d5d716d32f0cfba1f8d87230ce42eef417548d240cf19b5e31d4614",
+      "6293f015395808655976a96d9d0721c410baefd7d5c7e3a8f195d37801a95ab3",
       "6bedafeb1d43a9b2eeed2beea1e9850899ee738db9bb961a35afb6a814df656c",
       "6d3d2e9e3101ad62a232f8de3e4dd155c52d838505037d3073f165c0756b0c04",
       "6d8ea89f33b03f4979e0f47850c345dbf74e668614dbbac3052d9fd7481aed2d",
@@ -146,7 +149,10 @@
       "https://djawaphoto.com/wp-content/uploads/2023/04/sample_03.jpg",
       "https://djawaphoto.com/wp-content/uploads/2023/04/sample_06.jpg",
       "https://djawaphoto.com/wp-content/uploads/2023/04/sample_cv.jpg",
-      "https://djawaphoto.com/wp-content/uploads/2023/04/sample_02.jpg"
+      "https://djawaphoto.com/wp-content/uploads/2023/04/sample_02.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/10/sample_02-3.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/10/sample_03-3.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/10/sample_01-2.jpg"
     ],
     "yui": []
   },
@@ -155,27 +161,6 @@
   ],
   "pending": {
     "mimmi": [
-      {
-        "model": "mimmi",
-        "album_id": "djawa-grin-and-fire",
-        "sha256": "296a6d8dd024b528c3e63b3a6352590c7f2bd594abc9a5a1a95f18526d558428",
-        "source": "https://djawaphoto.com/portfolio/grin-and-fire/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/10/sample_02-3.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-grin-and-fire",
-        "sha256": "5cb6e2b3e330800ad89120449ad8d1c7bac80f2c1a95bc82c99973839200fed7",
-        "source": "https://djawaphoto.com/portfolio/grin-and-fire/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/10/sample_03-3.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-grin-and-fire",
-        "sha256": "6293f015395808655976a96d9d0721c410baefd7d5c7e3a8f195d37801a95ab3",
-        "source": "https://djawaphoto.com/portfolio/grin-and-fire/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/10/sample_01-2.jpg"
-      },
       {
         "model": "mimmi",
         "album_id": "djawa-grin-and-fire",
