@@ -100,7 +100,7 @@ def run(out,seconds):
         unavailable=set(reverse.get("external_search_unavailable",[]))
         # One diagnostic batch only; stop on confirmed challenge/consent.
         if "bing" not in unavailable:
-            search_audit(session,["Mimmi DJAWA","Yui DJAWA"],"sitemap_diagnostic",unavailable)
+            search_audit(session,["Mimmi DJAWA","Yui DJAWA"],"sitemap_diagnostic",unavailable,fixture_out=out)
         reverse["external_search_unavailable"]=sorted(unavailable)
         for m in MODELS_LIST:
             base,owner,pub,off,exc,*_=data[m]
