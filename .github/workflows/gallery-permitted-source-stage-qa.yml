@@ -60,6 +60,7 @@ jobs:
             apps/gallery-archive/official_inventory_sweep.py
             apps/gallery-archive/official_sitemap_sweep.py
             apps/gallery-archive/official_reverse_drain.py
+            apps/gallery-archive/official_external_sources.py
             apps/gallery-archive/official_local_rclone_e2e.py
             docs/gallery-archive/official-sitemap-checkpoint.json
             apps/gallery-archive/photo_visual_dedupe.py
