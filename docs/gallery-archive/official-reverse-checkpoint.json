@@ -2,35 +2,78 @@
   "schema_version": 1,
   "attempted": {
     "mimmi": [
+      "01493331d721bbf019b41279303b336488d0d2c1ee56594846242e96df30cb6b",
       "061f8f582c42036a03f4efbd63147d0bc1e155e2b524c0e00c346a3682268cec",
+      "07b287a348c6511c12eeac0ccf660b5b773553162189a518cbc57f93481912be",
+      "09bdbbc5a1e20cf0db7b1d42f478fed76a4805ed25bb1962acc3e842b67f89a7",
+      "0b39dd9057126785d147df90d7ab56ca9c8c6f2cb7f2c701054f72c9a0e0f5df",
+      "0fadc0878e18ad22cd513b4b28e94accf73391fb853bdb75176b54de66c3dcd2",
+      "117341d1ca7436d944cfaacb5ac8fe2619f1979d3a0a7c1ee87d5382ec35bf27",
       "15be8810cc52b860bdbec0b31a7e0e62c5678fadcdcc41205b151d15dc3f0321",
+      "168302a92ce881fa6b49917de83bc92fb9cd8733766003e38514b863d88b2613",
       "19747d0b4d37c703b2b93ea429ffd36832e2c9ce2b9bd61b84fe1f84c70b1238",
+      "253e704e28235e861440f8323919340db236dabbbd6348ccc1af26a4e7d6a97f",
       "296a6d8dd024b528c3e63b3a6352590c7f2bd594abc9a5a1a95f18526d558428",
+      "305b0dc1e43939b1271137dbec975d7921e9c59380467394e2475545192b8656",
+      "362a972020df0cca5acefdf10bd73c4b7cb61af224b14b193fa2e12bb6ce388b",
       "37d68f4d763bd363c2d6e1eaf45d6455fbbc8d3d3b616e0faaa4a1f2fa5ab36e",
       "3c2d2a509e19a59085ed3e42d0abd2bcaec6e4412803f6aecd53d6dc27134c9d",
+      "3ef71f67c9ca1d4e89575e0084e60828a4450322691258f62e64cefa84c01436",
       "43488ae67d3607887d473be28da015cc99bbd48c9f31e0e3cf6bb051285bb2f0",
+      "4367b57131d0941e9cfae6ee3475e62e2653ca0564a7361b5fbeb8d00d949818",
       "44a4fc9bc4b786ba5dfc7599307ee8775a233fd86ded57fd99c8f2bc17b16507",
+      "4540d75b495955bb44b428b84f900e5728c5653026a00fd2a43228b77bb2e265",
       "48f11bdc9c31fe5fbd2e3835a80bc9acf8c998056ed79b2804c943d93b0a270c",
+      "4cfec5432a1c2d095aa63acd2086e18908dd10a59c88e4d5f46515b3f16cc11a",
+      "4ff0ffb1348ed3717bc498e66d592b9067e9ed6d1ee2ca1036da6eb5f40d25c4",
       "5cb6e2b3e330800ad89120449ad8d1c7bac80f2c1a95bc82c99973839200fed7",
+      "5e79bb0d3d5d716d32f0cfba1f8d87230ce42eef417548d240cf19b5e31d4614",
       "6293f015395808655976a96d9d0721c410baefd7d5c7e3a8f195d37801a95ab3",
+      "6bedafeb1d43a9b2eeed2beea1e9850899ee738db9bb961a35afb6a814df656c",
       "6d3d2e9e3101ad62a232f8de3e4dd155c52d838505037d3073f165c0756b0c04",
+      "6d8ea89f33b03f4979e0f47850c345dbf74e668614dbbac3052d9fd7481aed2d",
+      "6e20864d3dedbd6150961869b07b65e3e5d6b1a1161f9c36f3a79c9ee1cfafb0",
       "72c879e36676ca32b64df95622e0adb711d71fb257ffd3705fccf12203afa6ac",
       "736306781f17556c9acea77b341f04de1ce91e4442931c73657769de0cb65347",
+      "75e6a47835bda55a6dc28b2e61e9dce9557aaa8a14f14d69e31060468718640e",
       "76d25e458e119fb080d6476a9f39ee349e7ee1a0b67192dd26d17cb31bb2783e",
       "7777c0d308b349a0629a47175c8f1029b628e78fb2ba8d6f0dad2e63161e5d88",
       "78bca5e9c360813431d28a0c6e8225c7000a515894e190c21a198c67102f6e86",
+      "877c1388f4e2c3448050d9f272f7c5339f245bb32d038880f523b94faff09eec",
+      "8c4748c757d48a8c85d97fbad44f481d4a4270d6c85fbe62f1b73fe2a6c3c589",
       "8c5823bba899158605015d354871e214086b5bb4c8145cf04e4c263c9c620139",
+      "8ded002135acbbbe7beea075c9da228359670fa1c1c7396a98e0ac0e26ec9e40",
       "94008804f8703113f0620ef0f301ef270b3fbc7cdf0302accede15696d3b15d9",
+      "9ad182c9622ca1a02e56938831ac795e3f6aec7d0cad998e26727fd4f786445b",
       "9b98c966091ec0d8be73d0475ef517fee3560dcb01c1c5221847edc79733da9b",
+      "a005023e84bd41f916a86a886d25841fd41d2e3cbadcd5cf005c261307ed5d3a",
+      "a1c4a47bc57330452187e4c11e61ba4133c3abaa56a2c1292521c03fddafb94c",
       "a3a7dc88870ea3af50992568935c4d4d996024fbaf751ece21cd9f816a46192e",
+      "a9be404c49c8aec6952ecb952f607300e3ac5beee5a196a148cdf650c31ffd5d",
+      "aacdf253852921c20a1d5ba09bda1455e3c9fbd64ae04b8354a5e8559698b1b3",
       "ac53b2aed845aa122a71abeecdc401ad2f9c4257a143cae01b85dbd5c5df73e1",
+      "b0822b949a3ed8fe1087adadf2c53023e459b68831affc3c2282b5f2dd2ef8c2",
+      "b374b9800c724b228e1dfc0f40f2dea51e27542ddb212febd2d16cd3001ad6b6",
+      "b39e553f54fca0a142f9832ce2b0aa36910470a82b87c0a010911430acc046ff",
+      "b7431a14d006160e6aaea94b2293f6209a1eb52d0853a0f103cc8e765ddd08dd",
+      "b868234769976f800eb641a8cb187629a1e5c52da45a2b43fc32fd74df0e2b93",
       "bc4d25460af76b6ff164e7ac01ee7db461f1f5af9db7074fb5971fcf320dc835",
+      "bcae0de17c9bdca756c6eaf58944c3c7a17b0b78324341a511f7b0b2205bb53b",
       "bd197fcf8fb516da2e309f0dc5584a48c0b5cd0987abee7da010abf53e8396d2",
       "c1aee19fccc0998bbd712d48d93b149d733cfb74b482c7123d4b94b8dc7daa8b",
+      "ca70bb122549dbad051a627938c41ea537aae6cebe0555a3193aa454438361da",
+      "d50b6e67931cbc232fa636d5171d39bdcacf3af0b51052096c2e1a73641712e5",
       "d69cc42c1ad75accbe48edaae6229838b986d1ff2dd249c717267472f7285edd",
       "dd77ddf21696ce416d47013c9e6f4714ddf9639a4b298aa4caaaf68d8a381e83",
+      "de3e840ccdfe309463e1888d8fdd18c70f559fd6b4e49dc9c2a014544f3243f4",
       "e9c69a9f53c632c10b83ffddd312d9d08e42e79a823ab3be4a466681e1645d97",
-      "efef2df29f1dc132cf50909b0e0fd2d8751b957d068215e85671da0495029549"
+      "e9ddaa0fd25f20538dc5a968785752c2fbaac3f039e899f3aee9242655ec55b8",
+      "efef2df29f1dc132cf50909b0e0fd2d8751b957d068215e85671da0495029549",
+      "f1803892d628792d96d8a9303820555222d429914fae5b10ec7929401fe77e61",
+      "f37ab3c74c52583ebe23190597ec2981ca0db6ea463fdd10677c07df2003024b",
+      "f8c65513c88d5128d3ec0536dfcd03b25b7e41f986d2264f22b76705daafb6fa",
+      "ff95754c16d088e31006d43e807e6b92141e34f2a21edd4e24039e58bd14c40f",
+      "ffe413aff9037e81707b6e1bbb2da75b94b74be90abb326546afe5af32fc814c"
     ],
     "yui": []
   },
@@ -66,7 +109,50 @@
       "https://djawaphoto.com/wp-content/uploads/2021/12/sample_ss.jpg",
       "https://djawaphoto.com/wp-content/uploads/2024/10/sample_02-3.jpg",
       "https://djawaphoto.com/wp-content/uploads/2024/10/sample_03-3.jpg",
-      "https://djawaphoto.com/wp-content/uploads/2024/10/sample_01-2.jpg"
+      "https://djawaphoto.com/wp-content/uploads/2024/10/sample_01-2.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2021/12/sample_06.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2021/12/sample_01.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2021/12/sample_03.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2021/12/sample_cv.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2021/12/sample_02.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/08/sample_all.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/08/sample_01-27.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/08/sample_03-27.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/08/sample_04-25.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/08/sample_cv-22.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/08/sample_02-26.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/12/sample_cv2-1.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/12/sample_cv3.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/12/sample_07-4.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/12/sample_04-5.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/12/sample_cv1-1.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/12/sample_03-5.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/12/sample_02-5.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/12/sample_01-5.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/12/sample_06-5.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/12/sample_05-5.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_09-2.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_05-5.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_04-4.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_01-5.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_b02-3.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_b04-2.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_07-4.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_02-5.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_08-3.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_03-4.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_b01-3.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_b03-3.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_cv-4.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2025/12/sample_06-4.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2023/04/sample_01.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2023/04/sample_ss.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2023/04/sample_04.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2023/04/sample_05.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2023/04/sample_03.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2023/04/sample_06.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2023/04/sample_cv.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2023/04/sample_02.jpg"
     ],
     "yui": []
   },
@@ -75,307 +161,6 @@
   ],
   "pending": {
     "mimmi": [
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2021-mimmi",
-        "sha256": "75e6a47835bda55a6dc28b2e61e9dce9557aaa8a14f14d69e31060468718640e",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2021-mimmi/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2021/12/sample_06.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2021-mimmi",
-        "sha256": "877c1388f4e2c3448050d9f272f7c5339f245bb32d038880f523b94faff09eec",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2021-mimmi/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2021/12/sample_01.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2021-mimmi",
-        "sha256": "a005023e84bd41f916a86a886d25841fd41d2e3cbadcd5cf005c261307ed5d3a",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2021-mimmi/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2021/12/sample_03.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2021-mimmi",
-        "sha256": "b374b9800c724b228e1dfc0f40f2dea51e27542ddb212febd2d16cd3001ad6b6",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2021-mimmi/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2021/12/sample_cv.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2021-mimmi",
-        "sha256": "f1803892d628792d96d8a9303820555222d429914fae5b10ec7929401fe77e61",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2021-mimmi/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2021/12/sample_02.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2023-mimmi",
-        "sha256": "01493331d721bbf019b41279303b336488d0d2c1ee56594846242e96df30cb6b",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2023-mimmi/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_all.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2023-mimmi",
-        "sha256": "305b0dc1e43939b1271137dbec975d7921e9c59380467394e2475545192b8656",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2023-mimmi/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_01-27.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2023-mimmi",
-        "sha256": "a1c4a47bc57330452187e4c11e61ba4133c3abaa56a2c1292521c03fddafb94c",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2023-mimmi/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_03-27.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2023-mimmi",
-        "sha256": "aacdf253852921c20a1d5ba09bda1455e3c9fbd64ae04b8354a5e8559698b1b3",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2023-mimmi/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_04-25.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2023-mimmi",
-        "sha256": "e9ddaa0fd25f20538dc5a968785752c2fbaac3f039e899f3aee9242655ec55b8",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2023-mimmi/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_cv-22.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2023-mimmi",
-        "sha256": "ffe413aff9037e81707b6e1bbb2da75b94b74be90abb326546afe5af32fc814c",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2023-mimmi/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_02-26.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2024-mimmi-santa-on-the-street",
-        "sha256": "09bdbbc5a1e20cf0db7b1d42f478fed76a4805ed25bb1962acc3e842b67f89a7",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2024-mimmi-santa-on-the-street/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_cv2-1.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2024-mimmi-santa-on-the-street",
-        "sha256": "168302a92ce881fa6b49917de83bc92fb9cd8733766003e38514b863d88b2613",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2024-mimmi-santa-on-the-street/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_cv3.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2024-mimmi-santa-on-the-street",
-        "sha256": "253e704e28235e861440f8323919340db236dabbbd6348ccc1af26a4e7d6a97f",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2024-mimmi-santa-on-the-street/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_07-4.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2024-mimmi-santa-on-the-street",
-        "sha256": "362a972020df0cca5acefdf10bd73c4b7cb61af224b14b193fa2e12bb6ce388b",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2024-mimmi-santa-on-the-street/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_04-5.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2024-mimmi-santa-on-the-street",
-        "sha256": "4367b57131d0941e9cfae6ee3475e62e2653ca0564a7361b5fbeb8d00d949818",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2024-mimmi-santa-on-the-street/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_cv1-1.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2024-mimmi-santa-on-the-street",
-        "sha256": "5e79bb0d3d5d716d32f0cfba1f8d87230ce42eef417548d240cf19b5e31d4614",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2024-mimmi-santa-on-the-street/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_03-5.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2024-mimmi-santa-on-the-street",
-        "sha256": "6e20864d3dedbd6150961869b07b65e3e5d6b1a1161f9c36f3a79c9ee1cfafb0",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2024-mimmi-santa-on-the-street/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_02-5.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2024-mimmi-santa-on-the-street",
-        "sha256": "bcae0de17c9bdca756c6eaf58944c3c7a17b0b78324341a511f7b0b2205bb53b",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2024-mimmi-santa-on-the-street/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_01-5.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2024-mimmi-santa-on-the-street",
-        "sha256": "d50b6e67931cbc232fa636d5171d39bdcacf3af0b51052096c2e1a73641712e5",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2024-mimmi-santa-on-the-street/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_06-5.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2024-mimmi-santa-on-the-street",
-        "sha256": "f37ab3c74c52583ebe23190597ec2981ca0db6ea463fdd10677c07df2003024b",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2024-mimmi-santa-on-the-street/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_05-5.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
-        "sha256": "0b39dd9057126785d147df90d7ab56ca9c8c6f2cb7f2c701054f72c9a0e0f5df",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_09-2.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
-        "sha256": "0fadc0878e18ad22cd513b4b28e94accf73391fb853bdb75176b54de66c3dcd2",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_05-5.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
-        "sha256": "117341d1ca7436d944cfaacb5ac8fe2619f1979d3a0a7c1ee87d5382ec35bf27",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_04-4.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
-        "sha256": "4540d75b495955bb44b428b84f900e5728c5653026a00fd2a43228b77bb2e265",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_01-5.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
-        "sha256": "4cfec5432a1c2d095aa63acd2086e18908dd10a59c88e4d5f46515b3f16cc11a",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_b02-3.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
-        "sha256": "4ff0ffb1348ed3717bc498e66d592b9067e9ed6d1ee2ca1036da6eb5f40d25c4",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_b04-2.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
-        "sha256": "6bedafeb1d43a9b2eeed2beea1e9850899ee738db9bb961a35afb6a814df656c",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_07-4.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
-        "sha256": "9ad182c9622ca1a02e56938831ac795e3f6aec7d0cad998e26727fd4f786445b",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_02-5.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
-        "sha256": "b0822b949a3ed8fe1087adadf2c53023e459b68831affc3c2282b5f2dd2ef8c2",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_08-3.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
-        "sha256": "b7431a14d006160e6aaea94b2293f6209a1eb52d0853a0f103cc8e765ddd08dd",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_03-4.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
-        "sha256": "b868234769976f800eb641a8cb187629a1e5c52da45a2b43fc32fd74df0e2b93",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_b01-3.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
-        "sha256": "ca70bb122549dbad051a627938c41ea537aae6cebe0555a3193aa454438361da",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_b03-3.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
-        "sha256": "f8c65513c88d5128d3ec0536dfcd03b25b7e41f986d2264f22b76705daafb6fa",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_cv-4.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-christmas-special-2025-mimmi-the-christmas-witch",
-        "sha256": "ff95754c16d088e31006d43e807e6b92141e34f2a21edd4e24039e58bd14c40f",
-        "source": "https://djawaphoto.com/portfolio/christmas-special-2025-mimmi-the-christmas-witch/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/12/sample_06-4.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-full-bloom-yamashiiro",
-        "sha256": "07b287a348c6511c12eeac0ccf660b5b773553162189a518cbc57f93481912be",
-        "source": "https://djawaphoto.com/portfolio/full-bloom-yamashiiro/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/04/sample_01.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-full-bloom-yamashiiro",
-        "sha256": "3ef71f67c9ca1d4e89575e0084e60828a4450322691258f62e64cefa84c01436",
-        "source": "https://djawaphoto.com/portfolio/full-bloom-yamashiiro/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/04/sample_ss.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-full-bloom-yamashiiro",
-        "sha256": "6d8ea89f33b03f4979e0f47850c345dbf74e668614dbbac3052d9fd7481aed2d",
-        "source": "https://djawaphoto.com/portfolio/full-bloom-yamashiiro/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/04/sample_04.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-full-bloom-yamashiiro",
-        "sha256": "8c4748c757d48a8c85d97fbad44f481d4a4270d6c85fbe62f1b73fe2a6c3c589",
-        "source": "https://djawaphoto.com/portfolio/full-bloom-yamashiiro/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/04/sample_05.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-full-bloom-yamashiiro",
-        "sha256": "8ded002135acbbbe7beea075c9da228359670fa1c1c7396a98e0ac0e26ec9e40",
-        "source": "https://djawaphoto.com/portfolio/full-bloom-yamashiiro/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/04/sample_03.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-full-bloom-yamashiiro",
-        "sha256": "a9be404c49c8aec6952ecb952f607300e3ac5beee5a196a148cdf650c31ffd5d",
-        "source": "https://djawaphoto.com/portfolio/full-bloom-yamashiiro/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/04/sample_06.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-full-bloom-yamashiiro",
-        "sha256": "b39e553f54fca0a142f9832ce2b0aa36910470a82b87c0a010911430acc046ff",
-        "source": "https://djawaphoto.com/portfolio/full-bloom-yamashiiro/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/04/sample_cv.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-full-bloom-yamashiiro",
-        "sha256": "de3e840ccdfe309463e1888d8fdd18c70f559fd6b4e49dc9c2a014544f3243f4",
-        "source": "https://djawaphoto.com/portfolio/full-bloom-yamashiiro/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/04/sample_02.jpg"
-      },
       {
         "model": "mimmi",
         "album_id": "djawa-grin-and-fire",
@@ -1936,31 +1721,31 @@
     {
       "budget": 3,
       "processed": 3,
-      "results_found": 3,
+      "results_found": 0,
       "blocked": 0,
-      "remaining": 264,
+      "remaining": 261,
       "statuses": {
-        "leads_found": 3
+        "no_readable_public_matches": 3
       }
     },
     {
       "budget": 10,
       "processed": 10,
-      "results_found": 10,
+      "results_found": 0,
       "blocked": 0,
-      "remaining": 254,
+      "remaining": 251,
       "statuses": {
-        "leads_found": 10
+        "no_readable_public_matches": 10
       }
     },
     {
       "budget": 30,
       "processed": 30,
-      "results_found": 30,
+      "results_found": 0,
       "blocked": 0,
-      "remaining": 224,
+      "remaining": 221,
       "statuses": {
-        "leads_found": 30
+        "no_readable_public_matches": 30
       }
     }
   ]
