@@ -107,6 +107,23 @@ def run(out,seconds):
             if site[0] not in {"ArtGravia","CreamSoda"}:continue
             with requests.Session() as source_session:
                 report=audit(site,Client(source_session))
+                if site[0]=="ArtGravia":
+                    # Registry sources are not assumed to be publisher URLs.
+                    rows=[row for m in MODELS_LIST for row in registries[m]
+                          if "artgravia" in (row.get("id","")+" "+str(row.get("publisher",""))).lower()]
+                    report["registry_works"]=len(rows)
+                    report["registry_source_hosts"]=sorted({urlsplit(row.get("source") or "").hostname
+                        for row in rows if urlsplit(row.get("source") or "").hostname})
+                    if report["statuses"].get(site[4])=="http_404":
+                        root=urlsplit(site[4])
+                        origin=f"{root.scheme}://{root.netloc}/"
+                        client=Client(source_session)
+                        status,_=client.setup(origin)
+                        report["origin_robots"]=status
+                        if status=="ok":
+                            status,_=client.get(origin)
+                            report["origin_status"]=status
+                        # Homepage reachability is not a verified work connection.
                 source_reports.append(report)
                 emit("OFFICIAL_SOURCE_RECHECK",report)
         store(out/"official-source-recheck.json",{"run_id":os.getenv("GITHUB_RUN_ID"),"sites":source_reports})
