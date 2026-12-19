@@ -16,6 +16,7 @@ from official_work_compare import exact_work
 from official_reverse_queue import read, official_queue
 from official_resume import load_checkpoint
 from official_reverse_drain import staged_drain
+from official_external_sources import SITES, Client, audit
 from official_lead_ledger import store
 from source_alias_search import load_html
 from photo_visual_dedupe import WorkVisualIndex, frame_vector, same_frame
@@ -98,13 +99,22 @@ def run(out,seconds):
     reverse=load_checkpoint(DOC/"official-reverse-checkpoint.json")
     deadline=time.monotonic()+seconds
     with requests.Session() as session,sync_playwright() as pw:
+        queues={m:official_queue(m,data[m][1],data[m][3],data[m][2],data[m][4]) for m in MODELS_LIST}
+        staged_drain(reverse,queues,session,out/"official-reverse-checkpoint.json")
+        # First-party connection diagnostics only, no media fetches.
+        source_reports=[]
+        for site in SITES:
+            if site[0] not in {"ArtGravia","CreamSoda"}:continue
+            with requests.Session() as source_session:
+                report=audit(site,Client(source_session))
+                source_reports.append(report)
+                emit("OFFICIAL_SOURCE_RECHECK",report)
+        store(out/"official-source-recheck.json",{"run_id":os.getenv("GITHUB_RUN_ID"),"sites":source_reports})
         unavailable=set(reverse.get("external_search_unavailable",[]))
         # One diagnostic batch only; stop on confirmed challenge/consent.
         if "bing" not in unavailable:
             search_audit(session,["Mimmi DJAWA","Yui DJAWA"],"sitemap_diagnostic",unavailable,fixture_out=out)
         reverse["external_search_unavailable"]=sorted(unavailable)
-        queues={m:official_queue(m,data[m][1],data[m][3],data[m][2],data[m][4]) for m in MODELS_LIST}
-        staged_drain(reverse,queues,session,out/"official-reverse-checkpoint.json")
         info,links=sitemap_audit(session)
         state["links"]=sorted(set(state["links"])|links)
         state["sitemap"]=info
