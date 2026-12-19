@@ -5,10 +5,11 @@ from pathlib import Path
 import argparse,json,time,tempfile
 import requests
 from official_reverse_queue import ROOT,official_queue,read
-from official_resume import load_checkpoint,resume,initial
+from official_resume import load_checkpoint,resume,initial,BOUNDARY
 from official_lead_ledger import store
 
-def drain(state, queues, session, path, pause=time.sleep):
+def drain(state, queues, session, path, pause=time.sleep, budget=3):
+    if budget not in (3,10,30):raise ValueError('INVALID_STAGE_BUDGET')
     results={}
     attempted_urls=state.setdefault("attempted_urls",{})
     covered=state.setdefault("covered_duplicate_url_sha",{})
@@ -23,7 +24,7 @@ def drain(state, queues, session, path, pause=time.sleep):
         duplicates=covered.setdefault(model,[])
         before=len({r["sha256"] for r in queue}-known-set(duplicates))
         n=0;statuses=Counter()
-        while total<3 and not state["engine_blocked"]:
+        while total<budget and not state["engine_blocked"]:
             known=set(state["attempted"][model])
             pending=[r for r in queue if r["sha256"] not in known|set(duplicates)]
             if not pending:break
@@ -44,6 +45,43 @@ def drain(state, queues, session, path, pause=time.sleep):
                         "duplicate_url_covered":before-n-len(pending),"engine_blocked":state["engine_blocked"]}
     store(path,state)
     return results
+
+def staged_drain(state, queues, session, path, pause=time.sleep, runner=drain):
+    reports=[]
+    for budget in (3,10,30):
+        if state["engine_blocked"]:break
+        if reports:pause(4)
+        result=runner(state,queues,session,path,pause,budget=budget)
+        statuses=Counter()
+        for row in result.values():statuses.update(row["statuses"])
+        processed=sum(row["processed"] for row in result.values())
+        blocked=sum(statuses[k] for k in BOUNDARY)
+        report={"budget":budget,"processed":processed,"results_found":statuses["leads_found"],
+                "blocked":blocked,"remaining":sum(row["remaining"] for row in result.values()),
+                "statuses":dict(statuses)}
+        reports.append(report)
+        if blocked or state["engine_blocked"]:
+            state["reverse_budget"]=reports[-2]["budget"] if len(reports)>1 else 3
+        elif processed==budget and set(statuses)<= {"leads_found","no_readable_public_matches"}:
+            state["reverse_budget"]=budget
+        state["reverse_stage_reports"]=reports
+        store(path,state)
+        print("REVERSE_STAGE",json.dumps(report),flush=True)
+        if blocked or state["engine_blocked"] or processed!=budget or set(statuses)-{"leads_found","no_readable_public_matches"}:break
+    return reports
+
+def test_staged_drain():
+    with tempfile.TemporaryDirectory() as d:
+        for block_at,expected in [(None,[3,10,30]),(10,[3,10]),(30,[3,10,30])]:
+            state=initial()
+            def fake(s,q,session,path,pause,budget):
+                blocked=budget==block_at
+                s["engine_blocked"]=blocked
+                return {"mimmi":{"processed":1 if blocked else budget,"remaining":100,
+                         "statuses":{"http_429":1} if blocked else {"leads_found":budget}}}
+            reports=staged_drain(state,{},None,Path(d)/"stage.json",lambda _:None,fake)
+            assert [r["budget"] for r in reports]==expected
+            assert state["reverse_budget"]==(3 if block_at==10 else 10 if block_at==30 else 30)
 
 def test_reverse_drain():
     from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
@@ -79,6 +117,7 @@ def test_reverse_drain():
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--live",action="store_true");a=p.parse_args()
     test_reverse_drain()
+    test_staged_drain()
     if a.live:
         path=ROOT.parent/"docs/gallery-archive/official-reverse-checkpoint.json"
         state=load_checkpoint(path);queues={}
