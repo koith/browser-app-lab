@@ -59,6 +59,7 @@ jobs:
             apps/gallery-archive/official_integrated_run.py
             apps/gallery-archive/official_inventory_sweep.py
             apps/gallery-archive/official_sitemap_sweep.py
+            apps/gallery-archive/official_reverse_drain.py
             apps/gallery-archive/official_local_rclone_e2e.py
             docs/gallery-archive/official-sitemap-checkpoint.json
             apps/gallery-archive/photo_visual_dedupe.py
@@ -158,6 +159,8 @@ jobs:
         run: python apps/gallery-archive/official_integrated_run.py
       - name: Full sweep local response classification regression
         run: python apps/gallery-archive/official_inventory_sweep.py
+      - name: Staged reverse budget local regression
+        run: python apps/gallery-archive/official_reverse_drain.py
       - name: Sitemap local regression
         run: python apps/gallery-archive/official_sitemap_sweep.py
       - name: Install local-only rclone
