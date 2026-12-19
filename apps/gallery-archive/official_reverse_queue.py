@@ -64,12 +64,16 @@ def scan(queue, session, attempted=(), budget=512):
             raise ValueError("NON_OFFICIAL_SEED")
         result = yandex_query(session, row["public_image_url"])
         status = result["status"]
-        statuses[status] += 1
         queried.append(row["sha256"])
+        qualified = set()
         for link in result.get("links", []):
             # Original publisher work pages only; no mirror navigation.
             if _publisher_page(link.get("url")):
-                candidates.add(link["url"])
+                qualified.add(link["url"])
+        candidates.update(qualified)
+        if status == "leads_found" and not qualified:
+            status = "no_readable_public_matches"
+        statuses[status] += 1
         if status in {"http_401","http_403","http_429","captcha_not_bypassed"}:
             break
     return {"eligible_sha":len(queue), "search_queries":len(queried),
