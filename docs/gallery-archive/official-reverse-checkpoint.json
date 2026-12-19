@@ -22,6 +22,7 @@
       "362a972020df0cca5acefdf10bd73c4b7cb61af224b14b193fa2e12bb6ce388b",
       "37d68f4d763bd363c2d6e1eaf45d6455fbbc8d3d3b616e0faaa4a1f2fa5ab36e",
       "3c2d2a509e19a59085ed3e42d0abd2bcaec6e4412803f6aecd53d6dc27134c9d",
+      "3c56f794a77eda0edbf07a363206f52c5f2915cb237877ecc7ad3506f07a502f",
       "3ef71f67c9ca1d4e89575e0084e60828a4450322691258f62e64cefa84c01436",
       "43488ae67d3607887d473be28da015cc99bbd48c9f31e0e3cf6bb051285bb2f0",
       "4367b57131d0941e9cfae6ee3475e62e2653ca0564a7361b5fbeb8d00d949818",
@@ -37,6 +38,7 @@
       "6d3d2e9e3101ad62a232f8de3e4dd155c52d838505037d3073f165c0756b0c04",
       "6d8ea89f33b03f4979e0f47850c345dbf74e668614dbbac3052d9fd7481aed2d",
       "6e20864d3dedbd6150961869b07b65e3e5d6b1a1161f9c36f3a79c9ee1cfafb0",
+      "70585dadaafd7ad29aff09fb6171cdb906f5e7d4fb8636dda490568b10f72970",
       "72c879e36676ca32b64df95622e0adb711d71fb257ffd3705fccf12203afa6ac",
       "736306781f17556c9acea77b341f04de1ce91e4442931c73657769de0cb65347",
       "75e6a47835bda55a6dc28b2e61e9dce9557aaa8a14f14d69e31060468718640e",
@@ -64,6 +66,7 @@
       "b39e553f54fca0a142f9832ce2b0aa36910470a82b87c0a010911430acc046ff",
       "b7431a14d006160e6aaea94b2293f6209a1eb52d0853a0f103cc8e765ddd08dd",
       "b868234769976f800eb641a8cb187629a1e5c52da45a2b43fc32fd74df0e2b93",
+      "b8892b5056d9d7cdc769dbb8f60343641dd91d3871a1962499aa3a3abacc6d96",
       "bc4d25460af76b6ff164e7ac01ee7db461f1f5af9db7074fb5971fcf320dc835",
       "bcae0de17c9bdca756c6eaf58944c3c7a17b0b78324341a511f7b0b2205bb53b",
       "bd197fcf8fb516da2e309f0dc5584a48c0b5cd0987abee7da010abf53e8396d2",
@@ -170,7 +173,10 @@
       "https://djawaphoto.com/wp-content/uploads/2022/11/sample_05-2.jpg",
       "https://djawaphoto.com/wp-content/uploads/2022/11/sample_01-2.jpg",
       "https://djawaphoto.com/wp-content/uploads/2022/11/sample_02-2.jpg",
-      "https://djawaphoto.com/wp-content/uploads/2022/11/sample_ss-2.jpg"
+      "https://djawaphoto.com/wp-content/uploads/2022/11/sample_ss-2.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2022/11/sample_04-2.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2022/11/sample_cvs-1.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2022/11/sample_06-2.jpg"
     ],
     "yui": []
   },
@@ -179,27 +185,6 @@
   ],
   "pending": {
     "mimmi": [
-      {
-        "model": "mimmi",
-        "album_id": "djawa-holstein-jobs",
-        "sha256": "3c56f794a77eda0edbf07a363206f52c5f2915cb237877ecc7ad3506f07a502f",
-        "source": "https://djawaphoto.com/portfolio/holstein-jobs/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/11/sample_04-2.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-holstein-jobs",
-        "sha256": "70585dadaafd7ad29aff09fb6171cdb906f5e7d4fb8636dda490568b10f72970",
-        "source": "https://djawaphoto.com/portfolio/holstein-jobs/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/11/sample_cvs-1.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-holstein-jobs",
-        "sha256": "b8892b5056d9d7cdc769dbb8f60343641dd91d3871a1962499aa3a3abacc6d96",
-        "source": "https://djawaphoto.com/portfolio/holstein-jobs/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2022/11/sample_06-2.jpg"
-      },
       {
         "model": "mimmi",
         "album_id": "djawa-holstein-jobs",
