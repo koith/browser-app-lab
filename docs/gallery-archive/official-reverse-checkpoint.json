@@ -39,11 +39,13 @@
       "76d25e458e119fb080d6476a9f39ee349e7ee1a0b67192dd26d17cb31bb2783e",
       "7777c0d308b349a0629a47175c8f1029b628e78fb2ba8d6f0dad2e63161e5d88",
       "78bca5e9c360813431d28a0c6e8225c7000a515894e190c21a198c67102f6e86",
+      "7e49509c9a4e2fa36a23de00ff0c24ae4cd801cbdcd1614304f8e22b78c1e34d",
       "877c1388f4e2c3448050d9f272f7c5339f245bb32d038880f523b94faff09eec",
       "8c4748c757d48a8c85d97fbad44f481d4a4270d6c85fbe62f1b73fe2a6c3c589",
       "8c5823bba899158605015d354871e214086b5bb4c8145cf04e4c263c9c620139",
       "8ded002135acbbbe7beea075c9da228359670fa1c1c7396a98e0ac0e26ec9e40",
       "94008804f8703113f0620ef0f301ef270b3fbc7cdf0302accede15696d3b15d9",
+      "95b5d35d4368a0b6f3538dcb9b70d38b1c5b43d0e1d68a5e0224205ee37dda68",
       "9ad182c9622ca1a02e56938831ac795e3f6aec7d0cad998e26727fd4f786445b",
       "9b98c966091ec0d8be73d0475ef517fee3560dcb01c1c5221847edc79733da9b",
       "a005023e84bd41f916a86a886d25841fd41d2e3cbadcd5cf005c261307ed5d3a",
@@ -53,6 +55,7 @@
       "aacdf253852921c20a1d5ba09bda1455e3c9fbd64ae04b8354a5e8559698b1b3",
       "ac53b2aed845aa122a71abeecdc401ad2f9c4257a143cae01b85dbd5c5df73e1",
       "b0822b949a3ed8fe1087adadf2c53023e459b68831affc3c2282b5f2dd2ef8c2",
+      "b08d688011d57e975d3a9c218750b695758fa5896fc0b22d80e1caacdbfe0066",
       "b374b9800c724b228e1dfc0f40f2dea51e27542ddb212febd2d16cd3001ad6b6",
       "b39e553f54fca0a142f9832ce2b0aa36910470a82b87c0a010911430acc046ff",
       "b7431a14d006160e6aaea94b2293f6209a1eb52d0853a0f103cc8e765ddd08dd",
@@ -152,7 +155,10 @@
       "https://djawaphoto.com/wp-content/uploads/2023/04/sample_03.jpg",
       "https://djawaphoto.com/wp-content/uploads/2023/04/sample_06.jpg",
       "https://djawaphoto.com/wp-content/uploads/2023/04/sample_cv.jpg",
-      "https://djawaphoto.com/wp-content/uploads/2023/04/sample_02.jpg"
+      "https://djawaphoto.com/wp-content/uploads/2023/04/sample_02.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/10/sample_ss-1.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/10/sample_cv-3.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/10/sample_04-3.jpg"
     ],
     "yui": []
   },
@@ -161,27 +167,6 @@
   ],
   "pending": {
     "mimmi": [
-      {
-        "model": "mimmi",
-        "album_id": "djawa-grin-and-fire",
-        "sha256": "7e49509c9a4e2fa36a23de00ff0c24ae4cd801cbdcd1614304f8e22b78c1e34d",
-        "source": "https://djawaphoto.com/portfolio/grin-and-fire/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/10/sample_ss-1.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-grin-and-fire",
-        "sha256": "95b5d35d4368a0b6f3538dcb9b70d38b1c5b43d0e1d68a5e0224205ee37dda68",
-        "source": "https://djawaphoto.com/portfolio/grin-and-fire/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/10/sample_cv-3.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-grin-and-fire",
-        "sha256": "b08d688011d57e975d3a9c218750b695758fa5896fc0b22d80e1caacdbfe0066",
-        "source": "https://djawaphoto.com/portfolio/grin-and-fire/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/10/sample_04-3.jpg"
-      },
       {
         "model": "mimmi",
         "album_id": "djawa-grin-and-fire",
