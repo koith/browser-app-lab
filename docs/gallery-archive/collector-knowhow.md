@@ -124,3 +124,5 @@
 - 초기 연결 중 robots sitemap index의 하위 XML을 놓치는 경우와 보안 라이브러리 문자열만으로 뉴스 접근 실패를 오인할 수 있는 경우를 수정. `test_source_adapter`는 sitemap index 2 XML, 공개 본문에 스크립트만 존재하는 경우와 실제 보안 확인 화면을 구분한다. 실제 접근 제한은 그대로 중단한다.
 
 - **DJAWA 공식 출처 소진(2026-12-19, 후보 2,400 전부 판정)** — 현재 확인된 공식 사이트맵 범위: 동일 장면 2,022, 숨김 296, 기존 기록 URL 71, 동일 SHA 2, 영상 썸네일 9, 미판정 0, 신규 0. [실전 50338667863](https://github.com/koith/browser-app-lab/actions/runs/50338667863) 및 main 체크포인트 재조회 확인. 향후 새 작품은 별도 증분 확인.
+
+- 2026-12-19 ArtGravia 발행사 도메인 확인: 공식 YouTube 채널(@ARTGRAVIA)의 소개 링크는 artgravia.com. 별도 사업자 정보 페이지 artgravia.co.kr/contact 및 해외 인쇄본 상점 us.artgravia.co.kr/ARTGRAVIA 확인. 이 상점은 대상 모델의 웹 작품 목록으로 확인되지 않았으므로 작품 연결 성공으로 집계하지 않는다. 공식 SNS의 대상 작품 목록은 미확인.
