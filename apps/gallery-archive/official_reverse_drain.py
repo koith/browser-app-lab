@@ -39,6 +39,8 @@ def drain(state, queues, session, path, pause=time.sleep, budget=3):
             state.setdefault("reverse_official_leads",[])
             state["reverse_official_leads"]=sorted(set(state["reverse_official_leads"])|set(result["candidates"]))
             store(path,state)
+            if load_checkpoint(path).get("reverse_official_leads") != state["reverse_official_leads"]:
+                raise ValueError("REVERSE_LEAD_READBACK_MISMATCH")
         pending=[r for r in queue if r["sha256"] not in set(state["attempted"][model])|set(duplicates)]
         state.setdefault("pending",{})[model]=pending
         results[model]={"before":before,"processed":n,"remaining":len(pending),"statuses":dict(statuses),
@@ -94,8 +96,13 @@ def test_reverse_drain():
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             u=parse_qs(urlsplit(self.path).query)["url"][0];received.append(u)
-            self.send_response(403 if u.endswith("fixture-3.jpg") else 200);self.end_headers()
-            if not u.endswith("fixture-3.jpg"):self.wfile.write(b'<html><body>No matches</body></html>')
+            self.send_response(403 if u.endswith("fixture-3.jpg") else 200)
+            self.send_header("Content-Type","text/html");self.end_headers()
+            if u.endswith("fixture-0.jpg"):
+                self.wfile.write(b'<a href="https://djawaphoto.com/portfolio/fixture/">Official fixture</a>')
+            elif u.endswith("fixture-1.jpg"):
+                self.wfile.write(b'<a href="https://example.com/unrelated">Unrelated</a>')
+            elif not u.endswith("fixture-3.jpg"):self.wfile.write(b'<html><body>No matches</body></html>')
         def log_message(self,*args):pass
     server=ThreadingHTTPServer(("127.0.0.1",0),Handler);thread=Thread(target=server.serve_forever,daemon=True);thread.start()
     class Local(requests.Session):
@@ -106,6 +113,8 @@ def test_reverse_drain():
         with tempfile.TemporaryDirectory() as d, Local() as session:
             path=Path(d)/"state.json";queues={"mimmi":queue,"yui":[]}
             a=drain(initial(),queues,session,path,pauses.append)
+            assert a["mimmi"]["statuses"]=={"leads_found":1,"no_readable_public_matches":2}
+            assert load_checkpoint(path)["reverse_official_leads"]==[base+"/portfolio/fixture/"]
             b=drain(load_checkpoint(path),queues,session,path,pauses.append)
             c=drain(load_checkpoint(path),queues,session,path,pauses.append)
             assert [x["mimmi"]["processed"] for x in (a,b,c)]==[3,1,0]
