@@ -96,7 +96,8 @@ def test_reverse_drain():
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             u=parse_qs(urlsplit(self.path).query)["url"][0];received.append(u)
-            self.send_response(403 if u.endswith("fixture-3.jpg") else 200);self.end_headers()
+            self.send_response(403 if u.endswith("fixture-3.jpg") else 200)
+            self.send_header("Content-Type","text/html");self.end_headers()
             if u.endswith("fixture-0.jpg"):
                 self.wfile.write(b'<a href="https://djawaphoto.com/portfolio/fixture/">Official fixture</a>')
             elif u.endswith("fixture-1.jpg"):
