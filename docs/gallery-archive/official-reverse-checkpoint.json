@@ -70,6 +70,7 @@
       "a9be404c49c8aec6952ecb952f607300e3ac5beee5a196a148cdf650c31ffd5d",
       "aacdf253852921c20a1d5ba09bda1455e3c9fbd64ae04b8354a5e8559698b1b3",
       "ac53b2aed845aa122a71abeecdc401ad2f9c4257a143cae01b85dbd5c5df73e1",
+      "afbdca2e19f571572962ba6e81b09839eb8520109997f951983640e9442e1182",
       "b0822b949a3ed8fe1087adadf2c53023e459b68831affc3c2282b5f2dd2ef8c2",
       "b08d688011d57e975d3a9c218750b695758fa5896fc0b22d80e1caacdbfe0066",
       "b374b9800c724b228e1dfc0f40f2dea51e27542ddb212febd2d16cd3001ad6b6",
@@ -82,7 +83,9 @@
       "bd197fcf8fb516da2e309f0dc5584a48c0b5cd0987abee7da010abf53e8396d2",
       "beb8fcd988e1c0a655c96931d487ddf713c0984a319848d882f821da3bf27943",
       "c1aee19fccc0998bbd712d48d93b149d733cfb74b482c7123d4b94b8dc7daa8b",
+      "c93cbbe2c55109b46106e67e01b18c517e49fb447783964f2207754b56176022",
       "ca70bb122549dbad051a627938c41ea537aae6cebe0555a3193aa454438361da",
+      "cae6d42740b2998bf54797a7da6da26da27f851274038ebf08336fdae23f4a4f",
       "d1eab985d1e91886651f8274fb7306add4444251bdc8017674e3e2724e80e955",
       "d50b6e67931cbc232fa636d5171d39bdcacf3af0b51052096c2e1a73641712e5",
       "d69cc42c1ad75accbe48edaae6229838b986d1ff2dd249c717267472f7285edd",
@@ -200,7 +203,10 @@
       "https://djawaphoto.com/wp-content/uploads/2026/07/sample_03-6.jpg",
       "https://djawaphoto.com/wp-content/uploads/2026/07/sample_12-1.jpg",
       "https://djawaphoto.com/wp-content/uploads/2026/07/sample_cv2-2.jpg",
-      "https://djawaphoto.com/wp-content/uploads/2026/07/sample_08-5.jpg"
+      "https://djawaphoto.com/wp-content/uploads/2026/07/sample_08-5.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2026/07/sample_01-6.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2026/07/sample_10-4.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2026/07/sample_09-4.jpg"
     ],
     "yui": []
   },
@@ -209,27 +215,6 @@
   ],
   "pending": {
     "mimmi": [
-      {
-        "model": "mimmi",
-        "album_id": "djawa-in-the-summer-sunshine-part-1",
-        "sha256": "afbdca2e19f571572962ba6e81b09839eb8520109997f951983640e9442e1182",
-        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-1/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/07/sample_01-6.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-in-the-summer-sunshine-part-1",
-        "sha256": "c93cbbe2c55109b46106e67e01b18c517e49fb447783964f2207754b56176022",
-        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-1/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/07/sample_10-4.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-in-the-summer-sunshine-part-1",
-        "sha256": "cae6d42740b2998bf54797a7da6da26da27f851274038ebf08336fdae23f4a4f",
-        "source": "https://djawaphoto.com/portfolio/in-the-summer-sunshine-part-1/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2026/07/sample_09-4.jpg"
-      },
       {
         "model": "mimmi",
         "album_id": "djawa-in-the-summer-sunshine-part-1",
