@@ -80,9 +80,10 @@ def work_key(title,names):
     return ' '.join(value.split())
 
 
-def extract(html, model_names, portfolio=False):
+def extract(html, model_names, portfolio=False, confirmed_only=False):
     page = Markup(html)
-    rows = [text for tag,text in page.rows if tag in {'h1','h2','h3','li','tr','blockquote','p'}]
+    tags={'h1','h2','title'} if confirmed_only else {'h1','h2','h3','li','tr','blockquote','p'}
+    rows = [text for tag,text in page.rows if tag in tags]
     if portfolio:
         rows += [title for url,title,_ in page.links if '/portfolio/' in url]
     out = []
@@ -118,7 +119,7 @@ class Reader:
                 data=r.read(LIMIT+1)
                 if len(data)>LIMIT: self.status['oversized']+=1; return None
                 text=data.decode(r.headers.get_content_charset() or 'utf-8',errors='replace')
-                if html and re.search(r'<title>\s*(?:just a moment|access denied|security check|verify you are human|captcha)',text,re.I):
+                if html and (re.search(r'<title>\s*(?:just a moment|access denied|security check|verify you are human|captcha)',text,re.I) or re.search(r'<(?:form|iframe)\b[^>]*(?:challenge-form|captcha)',text,re.I) or any(re.search(r'성인\s*인증|본인인증|로그인이 필요|로그인 후 이용|age verification|sign in to continue',t,re.I) for _,t in Markup(text).rows)):
                     self.blocked.add(host); self.status['access_boundary']+=1; return None
                 self.status['ok']+=1
                 return text
@@ -203,7 +204,7 @@ def run(names, known, sources, reader, previous=None, budget=48):
                     html=reader.get(url,trusted[m])
                     if not html: continue
                     seen_hosts.add(host)
-                    for observed in extract(html,names[m]):
+                    for observed in extract(html,names[m],confirmed_only=True):
                         record(m,observed,url,'verified_public_page',confirmed=True)
         stages.append({'stage':depth,'new_candidates':len(set(candidates)-before),'search_attempts':requests,'search_requests':requests if before_http is None else reader.search_http-before_http,'new_domains':len(seen_hosts-before_hosts),'new_confirmed':len({k for k,v in candidates.items() if v['confirmed_sources']}-before_confirmed),'new_photos':0})
     confirmed={k for k,v in candidates.items() if v['confirmed_sources']}
@@ -220,6 +221,13 @@ def main():
             if path.exists(): known[m]+=[r['title'] for r in json.loads(path.read_text()).get('albums',[]) if r.get('title')]
     for key,rows in db['works'].items(): known[key.split(':')[0]] += [x['name'] for x in rows]
     sources=json.loads((ROOT/'global_source_registry.json').read_text())['sources']
+    # Existing independently recorded public publisher and press origins.
+    sources += [dict(model=m,tier=t,url=u,mode='reference') for m,t,u in (
+        ('mimmi','press','https://www.gosiweek.com/article/1065603550456241'),
+        ('mimmi','official','https://www.artgravia.com/'),
+        ('mimmi','official','https://www.cream-soda.co.kr/mimmi'),
+        ('yui','official','https://www.artgravia.com/'),
+    )]
     prev=json.loads(a.previous.read_text()) if a.previous and a.previous.exists() else None
     result=run(names,known,sources,Reader(),prev,a.budget)
     a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
