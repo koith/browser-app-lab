@@ -1303,10 +1303,11 @@
   "stages": [
     {
       "stage": 1,
-      "new_candidates": 83,
+      "new_candidates": 0,
       "search_attempts": 44,
       "search_requests": 0,
-      "new_domains": 16,
+      "internal_search_requests": 12,
+      "new_domains": 17,
       "new_confirmed": 0,
       "new_photos": 0
     },
@@ -1315,6 +1316,7 @@
       "new_candidates": 0,
       "search_attempts": 48,
       "search_requests": 0,
+      "internal_search_requests": 12,
       "new_domains": 0,
       "new_confirmed": 0,
       "new_photos": 0
@@ -1324,26 +1326,26 @@
       "new_candidates": 0,
       "search_attempts": 48,
       "search_requests": 0,
+      "internal_search_requests": 12,
       "new_domains": 0,
       "new_confirmed": 0,
       "new_photos": 0
     }
   ],
   "summary": {
-    "new_candidates": 83,
+    "new_candidates": 0,
     "new_confirmed": 0,
     "new_candidates_confirmed": 0,
     "new_photos": 0,
     "known_candidates": 83,
     "status": {
-      "ok": 36,
+      "ok": 74,
       "http_503": 1,
-      "http_403": 1,
       "http_301": 1,
       "access_boundary": 1,
       "http_404": 1,
       "network_error": 1,
-      "robots_denied": 140
+      "robots_denied": 1
     }
   }
 }
