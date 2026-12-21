@@ -1,6 +1,284 @@
 {
   "schema_version": 1,
   "candidates": {
+    "mimmi:artgravia:issue:137": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.001 Artgravia VOL.137[80P-169.5M]",
+      "publisher": "Artgravia",
+      "issue_number": "137",
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        },
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "001",
+      "normalized_title": "vol 137"
+    },
+    "mimmi:swimming lessons 8": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.015 DJAWA-Swimming Lessons #8[138P-2.29G]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        },
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        },
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "015",
+      "normalized_title": "swimming lessons 8"
+    },
+    "mimmi:naughty red hiring hood": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.018 DJAWA-Naughty Red Hiring Hood[125P-3.17G]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        },
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        },
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "018",
+      "normalized_title": "naughty red hiring hood"
+    },
+    "mimmi:tinnitus hi it s me": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.021 Tinnitus Hi, it’s me[33P-363.4M]",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "021",
+      "normalized_title": "tinnitus hi it s me"
+    },
+    "mimmi:melting marshmallows": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.022 Melting Marshmallows[41P-203.9M]",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "022",
+      "normalized_title": "melting marshmallows"
+    },
+    "mimmi:model student": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.023 Model Student[46P-190.7M]",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        },
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        },
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "023",
+      "normalized_title": "model student"
+    },
+    "mimmi:x innocent part 2 139p1v": {
+      "model": "mimmi",
+      "title": "NO.043 x Innocent Part 2 【139P1V】",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        },
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        },
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "043",
+      "normalized_title": "x innocent part 2 139p1v"
+    },
+    "mimmi:nicole": {
+      "model": "mimmi",
+      "title": "NO.042 Nicole 【54P】",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "042",
+      "normalized_title": "nicole"
+    },
+    "mimmi:x innocent 343p1v": {
+      "model": "mimmi",
+      "title": "NO.040 x Innocent 【343P1V】",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        },
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        },
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "040",
+      "normalized_title": "x innocent 343p1v"
+    },
+    "mimmi:tinnitus": {
+      "model": "mimmi",
+      "title": "NO.024 Tinnitus 【33P】",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        },
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "024",
+      "normalized_title": "tinnitus"
+    },
+    "mimmi:azur lane ijn atago takao i": {
+      "model": "mimmi",
+      "title": "NO.003 Azur Lane IJN Atago & Takao i 【120P】",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        },
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "003",
+      "normalized_title": "azur lane ijn atago takao i"
+    },
+    "mimmi:maruemon 마루에몽 maid mansion w2": {
+      "model": "mimmi",
+      "title": "NO.018 DJAWA Photo Maruemon (마루에몽) Maid Mansion W2 【122P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "018",
+      "normalized_title": "maruemon 마루에몽 maid mansion w2"
+    },
+    "mimmi:作品编号38 kitsune miko ver b": {
+      "model": "mimmi",
+      "title": "作品编号38：(밈미) DJAWA Photo Kitsune Miko Ver B",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": null,
+      "normalized_title": "作品编号38 kitsune miko ver b"
+    },
+    "mimmi:作品编号31 ceyatic pop kitty party": {
+      "model": "mimmi",
+      "title": "作品编号31：DJAWA Photo (밈미) × Ceyatic Pop Kitty Party",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": null,
+      "normalized_title": "作品编号31 ceyatic pop kitty party"
+    }
+  },
+  "rejected_candidates": {
     "mimmi:cosplay写真作品合集 持续更新": {
       "model": "mimmi",
       "title": "Mimmi(밈미) Cosplay写真作品合集(持续更新)",
@@ -13,13 +291,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": null,
+      "normalized_title": "cosplay 作品合集 持续更新",
+      "reason": "not_title"
     },
     "mimmi:no 051 djawa rei beyond the heart 97p 1 77gb": {
       "model": "mimmi",
       "title": "Mimmi NO.051 DJAWA Photo Mimmi Rei, Beyond the Heart [97P 1.77GB]",
       "publisher": "DJAWA",
-      "issue_number": "051",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -31,7 +312,10 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "051",
+      "normalized_title": "rei beyond the heart",
+      "reason": "existing_title"
     },
     "mimmi:昵称 出生地 韩国 职业 职业coser 平面模特 创作类型 cosplay 写真 活跃平台 djawa等摄影企划平台 更新情况 持续更新": {
       "model": "mimmi",
@@ -45,7 +329,10 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": null,
+      "normalized_title": "昵称 出生地 韩国 职业 职业coser 平面模特 创作类型 活跃平台 等摄影企划平台 更新情况 持续更新",
+      "reason": "not_title"
     },
     "mimmi:白色护士与黑兔造型写真图集预览": {
       "model": "mimmi",
@@ -59,7 +346,10 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": null,
+      "normalized_title": "白色护士与黑兔造型 图集预览",
+      "reason": "not_title"
     },
     "mimmi:抓住第一眼的 是 在白色护士装 黑色兔耳角色服和短发泳装自拍之间的反差 她是韩国 coser 平面模特 作品目录里能看到 djawa creamsoda nikke elegg mashu kitsune miko azur lane 等题材 这批图集预览适合先看服饰材质 角色道具和场景光线怎样改变写真气质": {
       "model": "mimmi",
@@ -73,7 +363,10 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": null,
+      "normalized_title": "抓住第一眼的 是 在白色护士装 黑色兔耳角色服和短发泳装自拍之间的反差 她是韩国 coser 平面模特 作品目录里能看到 nikke elegg mashu kitsune miko azur lane 等题材 这批图集预览适合先看服饰材质 角色道具和场景光线怎样改变 气质",
+      "reason": "not_title"
     },
     "mimmi:从资料上能确认的高价值信息 是 也写作 公开资料多把她归入韩国 coser 与平面模特语境 创作方向包含 cosplay 与居家私服图集 放到这篇视觉主题里 这些信息的作用不是扩展履历 而是帮助读者理解为什么她的作品目录会同时出现 djawa creamsoda 角色名和日常主题名": {
       "model": "mimmi",
@@ -87,13 +380,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": null,
+      "normalized_title": "从资料上能确认的高价值信息 是 也写作 公开资料多把她归入韩国 coser 与平面模特语境 创作方向包含 与居家私服图集 放到这篇视觉主题里 这些信息的作用不是扩展履历 而是帮助读者理解为什么她的作品目录会同时出现 角色名和日常主题名",
+      "reason": "not_title"
     },
     "mimmi:no 052 djawa asuna the maid 125p": {
       "model": "mimmi",
       "title": "NO.052 DJAWA Photo Mimmi Asuna the Maid 【125P】",
       "publisher": "DJAWA",
-      "issue_number": "052",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -109,13 +405,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "052",
+      "normalized_title": "asuna the maid",
+      "reason": "existing_title"
     },
     "mimmi:no 051 djawa rei beyond the heart 97p": {
       "model": "mimmi",
       "title": "NO.051 DJAWA Photo Mimmi Rei, Beyond the Heart 【97P】",
       "publisher": "DJAWA",
-      "issue_number": "051",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -131,13 +430,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "051",
+      "normalized_title": "rei beyond the heart",
+      "reason": "existing_title"
     },
     "mimmi:no 050 djawa nikke elegg 154p": {
       "model": "mimmi",
       "title": "NO.050 DJAWA Photo Mimmi Nikke Elegg 【154P】",
       "publisher": "DJAWA",
-      "issue_number": "050",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -153,13 +455,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "050",
+      "normalized_title": "nikke elegg",
+      "reason": "existing_title"
     },
     "mimmi:no 049 djawa my summer vacation vol 5 45p": {
       "model": "mimmi",
       "title": "NO.049 DJAWA Photo Mimmi My Summer Vacation Vol.5 【45P】",
       "publisher": "DJAWA",
-      "issue_number": "049",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -175,13 +480,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "049",
+      "normalized_title": "my summer vacation vol 5",
+      "reason": "existing_title"
     },
     "mimmi:no 046 djawa christmas special 2021 100p": {
       "model": "mimmi",
       "title": "NO.046 DJAWA Photo Mimmi Christmas Special 2021 【100P】",
       "publisher": "DJAWA",
-      "issue_number": "046",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -189,13 +497,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "046",
+      "normalized_title": "christmas special 2021",
+      "reason": "existing_title"
     },
     "mimmi:no 041 creamsoda mashu 2 72p": {
       "model": "mimmi",
       "title": "NO.041 CreamSoda Mimmi Mashu Mimmi 2 【72P】",
       "publisher": "CreamSoda",
-      "issue_number": "041",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -211,13 +522,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "041",
+      "normalized_title": "mashu 2",
+      "reason": "existing_title"
     },
     "mimmi:no 035 creamsoda vol 5 mash 2 72p": {
       "model": "mimmi",
       "title": "NO.035 CreamSoda Vol.5 Mash Mimmi 2 【72P】",
       "publisher": "CreamSoda",
-      "issue_number": "035",
+      "issue_number": "5",
       "date": null,
       "sources": [
         {
@@ -233,13 +547,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "035",
+      "normalized_title": "vol 5 mash 2",
+      "reason": "existing_issue"
     },
     "mimmi:no 033 creamsoda vol 3 mashu 59p": {
       "model": "mimmi",
       "title": "NO.033 CreamSoda Vol.3 Mashu Mimmi 【59P】",
       "publisher": "CreamSoda",
-      "issue_number": "033",
+      "issue_number": "3",
       "date": null,
       "sources": [
         {
@@ -255,13 +572,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "033",
+      "normalized_title": "vol 3 mashu",
+      "reason": "existing_issue"
     },
     "mimmi:no 032 creamsoda vol 2 neko 62p": {
       "model": "mimmi",
       "title": "NO.032 CreamSoda Vol.2 Neko Mimmi 【62P】",
       "publisher": "CreamSoda",
-      "issue_number": "032",
+      "issue_number": "2",
       "date": null,
       "sources": [
         {
@@ -277,13 +597,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "032",
+      "normalized_title": "vol 2 neko",
+      "reason": "existing_issue"
     },
     "mimmi:no 027 djawa your panties 386p": {
       "model": "mimmi",
       "title": "NO.027 DJAWA Photo Mimmi Your Panties 【386P】",
       "publisher": "DJAWA",
-      "issue_number": "027",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -299,13 +622,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "027",
+      "normalized_title": "your panties",
+      "reason": "existing_title"
     },
     "mimmi:no 026 djawa mademoiselle 169p": {
       "model": "mimmi",
       "title": "NO.026 DJAWA Photo Mimmi Mademoiselle Mimmi 【169P】",
       "publisher": "DJAWA",
-      "issue_number": "026",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -321,13 +647,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "026",
+      "normalized_title": "mademoiselle",
+      "reason": "existing_title"
     },
     "mimmi:no 025 djawa nikke alice 174p": {
       "model": "mimmi",
       "title": "NO.025 DJAWA Photo Mimmi Nikke Alice 【174P】",
       "publisher": "DJAWA",
-      "issue_number": "025",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -343,13 +672,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "025",
+      "normalized_title": "nikke alice",
+      "reason": "existing_title"
     },
     "mimmi:no 023 djawa christmas special 2022 91p": {
       "model": "mimmi",
       "title": "NO.023 DJAWA Photo Christmas Special 2022：Mimmi 【91P】",
       "publisher": "DJAWA",
-      "issue_number": "023",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -357,13 +689,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "023",
+      "normalized_title": "christmas special 2022",
+      "reason": "existing_title"
     },
     "mimmi:no 022 djawa knotting class 2 66p": {
       "model": "mimmi",
       "title": "NO.022 DJAWA Photo Mimmi Knotting Class #2 【66P】",
       "publisher": "DJAWA",
-      "issue_number": "022",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -379,13 +714,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "022",
+      "normalized_title": "knotting class 2",
+      "reason": "existing_title"
     },
     "mimmi:no 021 djawa cream cow milk full 164p": {
       "model": "mimmi",
       "title": "NO.021 DJAWA Photo Mimmi Cream Cow Milk +FULL 【164P】",
       "publisher": "DJAWA",
-      "issue_number": "021",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -401,13 +739,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "021",
+      "normalized_title": "cream cow milk",
+      "reason": "existing_title"
     },
     "mimmi:no 020 djawa rudy 2 codename wolfgirl 201p": {
       "model": "mimmi",
       "title": "NO.020 DJAWA Photo Mimmi Rudy 2 Codename Wolfgirl 【201P】",
       "publisher": "DJAWA",
-      "issue_number": "020",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -423,13 +764,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "020",
+      "normalized_title": "rudy 2 codename wolfgirl",
+      "reason": "existing_title"
     },
     "mimmi:no 019 djawa cream cow milk 106p": {
       "model": "mimmi",
       "title": "NO.019 DJAWA Photo Mimmi – Cream Cow Milk 【106P】",
       "publisher": "DJAWA",
-      "issue_number": "019",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -445,7 +789,10 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "019",
+      "normalized_title": "cream cow milk",
+      "reason": "existing_title"
     },
     "mimmi:当前最能代表 的几条线 是 djawa 的角色摄影 creamsoda 的甜感主题 游戏角色改编和居家私服图集 先看这几类 能比较快分辨她在服饰 道具 棚景和自拍之间的变化 而不容易被长目录里的相近题名绕散": {
       "model": "mimmi",
@@ -459,7 +806,10 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": null,
+      "normalized_title": "当前最能代表 的几条线 是 的角色摄影 的甜感主题 游戏角色改编和居家私服图集 先看这几类 能比较快分辨她在服饰 道具 棚景和自拍之间的变化 而不容易被长目录里的相近题名绕散",
+      "reason": "not_title"
     },
     "mimmi:白色护士装写真": {
       "model": "mimmi",
@@ -473,7 +823,10 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": null,
+      "normalized_title": "白色护士装",
+      "reason": "not_title"
     },
     "mimmi:后续新增作品时 最值得补充的是编号 作品名 题材来源和图片可见差异 护士装要写清帽饰 红色线条 椅面与道具 兔耳角色要记录头发颜色 亮面材质 桌面器物和背景陈设 自拍类图片则更需要说明镜头角度 场地明暗 发型与姿态 这样 的写真图集 cos 写真与作品目录能保持可读的视觉判断 而不是只停在标题堆叠": {
       "model": "mimmi",
@@ -487,7 +840,10 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": null,
+      "normalized_title": "后续新增作品时 最值得补充的是编号 作品名 题材来源和图片可见差异 护士装要写清帽饰 红色线条 椅面与道具 兔耳角色要记录头发颜色 亮面材质 桌面器物和背景陈设 自拍类图片则更需要说明镜头角度 场地明暗 发型与姿态 这样 的 图集 cos 与作品目录能保持可读的视觉判断 而不是只停在标题堆叠",
+      "reason": "not_title"
     },
     "mimmi:作品目录资料页 djawa 与 summer 写真题材整理": {
       "model": "mimmi",
@@ -501,13 +857,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": null,
+      "normalized_title": "作品目录资料页 与 summer 题材整理",
+      "reason": "not_title"
     },
     "mimmi:no 046 djawa christmas special 2021 s ver 100p": {
       "model": "mimmi",
       "title": "NO.046 DJAWA Photo Mimmi (밈미) Christmas Special 2021 (+S.ver) 【100P】",
       "publisher": "DJAWA",
-      "issue_number": "046",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -519,13 +878,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "046",
+      "normalized_title": "christmas special 2021",
+      "reason": "existing_title"
     },
     "mimmi:no 023 djawa christmas special 2022 super sonico 91p": {
       "model": "mimmi",
       "title": "NO.023 DJAWA Photo Christmas Special 2022:Mimmi (Super Sonico) 【91P】",
       "publisher": "DJAWA",
-      "issue_number": "023",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -537,7 +899,10 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "023",
+      "normalized_title": "christmas special 2022 super sonico",
+      "reason": "existing_title"
     },
     "mimmi:韩国coser写真图片合集": {
       "model": "mimmi",
@@ -551,7 +916,10 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": null,
+      "normalized_title": "韩国coser 图片合集",
+      "reason": "not_title"
     },
     "mimmi:在写真创作中 扮演 的最高境界 是让观众在看到作品时 彻底忘记模特本人 来自 韩国 的顶级创作者 正是这样一位拥有 千人千面 能力的 角色大师 她是一位以其 极端反差 的风格和 教科书级 的角色扮演能力而闻名的写真模特 她的作品 像一个个独立的平行宇宙 每一个宇宙里 都住着一个性格 身份 气质完全不同的 她": {
       "model": "mimmi",
@@ -565,7 +933,10 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": null,
+      "normalized_title": "在 创作中 扮演 的最高境界 是让观众在看到作品时 彻底忘记模特本人 来自 韩国 的顶级创作者 正是这样一位拥有 千人千面 能力的 角色大师 她是一位以其 极端反差 的风格和 教科书级 的角色扮演能力而闻名的 模特 她的作品 像一个个独立的平行宇宙 每一个宇宙里 都住着一个性格 身份 气质完全不同的 她",
+      "reason": "not_title"
     },
     "mimmi:写真作品推荐": {
       "model": "mimmi",
@@ -579,13 +950,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": null,
+      "normalized_title": "作品推荐",
+      "reason": "not_title"
     },
     "mimmi:no 029 white 136p 2 29g": {
       "model": "mimmi",
       "title": "Mimmi (??) -NO.029 White[136P-2.29G]",
       "publisher": null,
-      "issue_number": "029",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -593,27 +967,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
-    },
-    "mimmi:no 001 artgravia vol 137 80p 169 5m": {
-      "model": "mimmi",
-      "title": "Mimmi(??) – NO.001 Artgravia VOL.137[80P-169.5M]",
-      "publisher": "Artgravia",
-      "issue_number": "001",
-      "date": null,
-      "sources": [
-        {
-          "url": "https://www.eciyuancos.com/post/1860.html",
-          "tier": "third_party_catalogue"
-        }
-      ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "029",
+      "normalized_title": "white",
+      "reason": "existing_title"
     },
     "mimmi:no 002 djawa mochilero en violeta 61p 636m": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.002 DJAWA-Mochilero en Violeta[61P-636M]",
       "publisher": "DJAWA",
-      "issue_number": "002",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -621,13 +984,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "002",
+      "normalized_title": "mochilero en violeta",
+      "reason": "existing_title"
     },
     "mimmi:no 003 djawa the pet girl 51p 609 5m": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.003 DJAWA-The Pet Girl[51P-609.5M]",
       "publisher": "DJAWA",
-      "issue_number": "003",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -635,13 +1001,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "003",
+      "normalized_title": "the pet girl",
+      "reason": "existing_title"
     },
     "mimmi:no 004 creamsoda belt choker 48p 401m": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.004 CreamSoda-Belt choker[48P-401M]",
       "publisher": "CreamSoda",
-      "issue_number": "004",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -649,13 +1018,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "004",
+      "normalized_title": "belt choker",
+      "reason": "existing_title"
     },
     "mimmi:no 005 djawa girls frontline hk416 244p 4 41g": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.005 DJAWA-Girls’ Frontline HK416[244P-4.41G]",
       "publisher": "DJAWA",
-      "issue_number": "005",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -663,13 +1035,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "005",
+      "normalized_title": "girls frontline hk416",
+      "reason": "existing_title"
     },
     "mimmi:no 006 djawa azur lane ijn atago takao 122p 700 3m": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.006 DJAWA-Azur Lane IJN Atago & Takao[122P-700.3M]",
       "publisher": "DJAWA",
-      "issue_number": "006",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -677,13 +1052,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "006",
+      "normalized_title": "azur lane ijn atago takao",
+      "reason": "existing_title"
     },
     "mimmi:no 007 djawa st esther 136p 2 65g": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.007 DJAWA-St. Esther[136P-2.65G]",
       "publisher": "DJAWA",
-      "issue_number": "007",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -691,13 +1069,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "007",
+      "normalized_title": "st esther",
+      "reason": "existing_title"
     },
     "mimmi:no 008 djawa witch s witchcraft 151p 1 58g": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.008 DJAWA-Witch’s Witchcraft[151P-1.58G]",
       "publisher": "DJAWA",
-      "issue_number": "008",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -705,13 +1086,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "008",
+      "normalized_title": "witch s witchcraft",
+      "reason": "existing_title"
     },
     "mimmi:no 009 djawa cyberpunk girl 41p 521 7m": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.009 DJAWA-Cyberpunk Girl[41P-521.7M]",
       "publisher": "DJAWA",
-      "issue_number": "009",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -719,13 +1103,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "009",
+      "normalized_title": "cyberpunk girl",
+      "reason": "existing_title"
     },
     "mimmi:no 010 djawa rudy the wolf of midnight 230p 2 98g": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.010 DJAWA-Rudy The Wolf of Midnight[230P-2.98G]",
       "publisher": "DJAWA",
-      "issue_number": "010",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -733,13 +1120,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "010",
+      "normalized_title": "rudy the wolf of midnight",
+      "reason": "existing_title"
     },
     "mimmi:no 011 djawa rudy codename wolfgirl 201p 287 9m": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.011 DJAWA-Rudy Codename Wolfgirl[201P-287.9M]",
       "publisher": "DJAWA",
-      "issue_number": "011",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -747,13 +1137,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "011",
+      "normalized_title": "rudy codename wolfgirl",
+      "reason": "existing_title"
     },
     "mimmi:no 012 djawa march hare 84p 1 64g": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.012 DJAWA-March Hare[84P-1.64G]",
       "publisher": "DJAWA",
-      "issue_number": "012",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -761,13 +1154,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "012",
+      "normalized_title": "march hare",
+      "reason": "existing_title"
     },
     "mimmi:no 013 djawa realise loveliness 31p 355 2m": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.013 DJAWA-Realise Loveliness[31P-355.2M]",
       "publisher": "DJAWA",
-      "issue_number": "013",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -775,13 +1171,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "013",
+      "normalized_title": "realise loveliness",
+      "reason": "existing_title"
     },
     "mimmi:no 014 djawa kitsune miko 65p 557 1m": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.014 DJAWA-Kitsune Miko[65P-557.1M]",
       "publisher": "DJAWA",
-      "issue_number": "014",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -789,27 +1188,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
-    },
-    "mimmi:no 015 djawa swimming lessons 8 138p 2 29g": {
-      "model": "mimmi",
-      "title": "Mimmi(??) – NO.015 DJAWA-Swimming Lessons #8[138P-2.29G]",
-      "publisher": "DJAWA",
-      "issue_number": "015",
-      "date": null,
-      "sources": [
-        {
-          "url": "https://www.eciyuancos.com/post/1860.html",
-          "tier": "third_party_catalogue"
-        }
-      ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "014",
+      "normalized_title": "kitsune miko",
+      "reason": "ambiguous_edition"
     },
     "mimmi:no 016 djawa christmas special 2021 100p 2 34g": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.016 DJAWA-Christmas Special 2021[100P-2.34G]",
       "publisher": "DJAWA",
-      "issue_number": "016",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -817,13 +1205,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "016",
+      "normalized_title": "christmas special 2021",
+      "reason": "existing_title"
     },
     "mimmi:no 017 maruemon djawa maid mansion w2 122p 1 49g": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.017 &Maruemon????-DJAWA-Maid Mansion W2[122P-1.49G]",
       "publisher": "DJAWA",
-      "issue_number": "017",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -831,27 +1222,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
-    },
-    "mimmi:no 018 djawa naughty red hiring hood 125p 3 17g": {
-      "model": "mimmi",
-      "title": "Mimmi(??) – NO.018 DJAWA-Naughty Red Hiring Hood[125P-3.17G]",
-      "publisher": "DJAWA",
-      "issue_number": "018",
-      "date": null,
-      "sources": [
-        {
-          "url": "https://www.eciyuancos.com/post/1860.html",
-          "tier": "third_party_catalogue"
-        }
-      ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "017",
+      "normalized_title": "maruemon maid mansion w2",
+      "reason": "existing_title"
     },
     "mimmi:no 019 djawa cream cow milk 164p 810 8m": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.019 DJAWA-Cream Cow Milk[164P-810.8M]",
       "publisher": "DJAWA",
-      "issue_number": "019",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -859,13 +1239,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "019",
+      "normalized_title": "cream cow milk",
+      "reason": "existing_title"
     },
     "mimmi:no 020 djawa knotting class 2 66p 445 5m": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.020 DJAWA-Knotting Class #2[66P-445.5M]",
       "publisher": "DJAWA",
-      "issue_number": "020",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -873,55 +1256,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
-    },
-    "mimmi:no 021 tinnitus hi it s me 33p 363 4m": {
-      "model": "mimmi",
-      "title": "Mimmi(??) – NO.021 Tinnitus Hi, it’s me[33P-363.4M]",
-      "publisher": null,
-      "issue_number": "021",
-      "date": null,
-      "sources": [
-        {
-          "url": "https://www.eciyuancos.com/post/1860.html",
-          "tier": "third_party_catalogue"
-        }
-      ],
-      "confirmed_sources": []
-    },
-    "mimmi:no 022 melting marshmallows 41p 203 9m": {
-      "model": "mimmi",
-      "title": "Mimmi(??) – NO.022 Melting Marshmallows[41P-203.9M]",
-      "publisher": null,
-      "issue_number": "022",
-      "date": null,
-      "sources": [
-        {
-          "url": "https://www.eciyuancos.com/post/1860.html",
-          "tier": "third_party_catalogue"
-        }
-      ],
-      "confirmed_sources": []
-    },
-    "mimmi:no 023 model student 46p 190 7m": {
-      "model": "mimmi",
-      "title": "Mimmi(??) – NO.023 Model Student[46P-190.7M]",
-      "publisher": null,
-      "issue_number": "023",
-      "date": null,
-      "sources": [
-        {
-          "url": "https://www.eciyuancos.com/post/1860.html",
-          "tier": "third_party_catalogue"
-        }
-      ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "020",
+      "normalized_title": "knotting class 2",
+      "reason": "existing_title"
     },
     "mimmi:no 024 djawa christmas special 2022 91p 1 52g": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.024 DJAWA-Christmas Special 2022[91P-1.52G]",
       "publisher": "DJAWA",
-      "issue_number": "024",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -929,13 +1273,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "024",
+      "normalized_title": "christmas special 2022",
+      "reason": "existing_title"
     },
     "mimmi:no 036 azur lane tashkent 59p 1 41gb": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.036 Azur Lane Tashkent [59P/1.41GB]",
       "publisher": null,
-      "issue_number": "036",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -943,13 +1290,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "036",
+      "normalized_title": "azur lane tashkent",
+      "reason": "existing_title"
     },
     "mimmi:no 025 djawa your panties 325p 4 17g": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.025 [DJAWA] Your Panties [325P-4.17G]",
       "publisher": "DJAWA",
-      "issue_number": "025",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -957,13 +1307,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "025",
+      "normalized_title": "your panties",
+      "reason": "existing_title"
     },
     "mimmi:no 026 djawa mademoiselle full ver 51p 832 4m": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.026 [DJAWA] – Mademoiselle Mimmi + Full.Ver[51P-832.4M]",
       "publisher": "DJAWA",
-      "issue_number": "026",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -971,13 +1324,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "026",
+      "normalized_title": "mademoiselle",
+      "reason": "existing_title"
     },
     "mimmi:no 027 djawa your fishe gawr gura 173p 3 83gb": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.027 DJAWA Photo – Your Fishe Gawr Gura [173P/3.83GB]",
       "publisher": "DJAWA",
-      "issue_number": "027",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -985,13 +1341,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "027",
+      "normalized_title": "your fishe gawr gura",
+      "reason": "existing_title"
     },
     "mimmi:no 028 djawa nikke alice s ver 170p 3 28g": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.028 [DJAWA] Nikke Alice (+S.Ver)[170P-3.28G]",
       "publisher": "DJAWA",
-      "issue_number": "028",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -999,13 +1358,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "028",
+      "normalized_title": "nikke alice",
+      "reason": "existing_title"
     },
     "mimmi:no 030 djawa sukajan gal 177p 3 9g": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.030 DJAWA Photo – Sukajan Gal[177P-3.9G]",
       "publisher": "DJAWA",
-      "issue_number": "030",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -1013,13 +1375,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "030",
+      "normalized_title": "sukajan gal",
+      "reason": "existing_title"
     },
     "mimmi:no 031 djawa ceyatic pop kitty party 125p 1 52g": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.031 DJAWA Photo – Mimmi (??) × Ceyatic – Pop Kitty Party[125P-1.52G]",
       "publisher": "DJAWA",
-      "issue_number": "031",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -1027,13 +1392,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "031",
+      "normalized_title": "ceyatic pop kitty party",
+      "reason": "existing_title"
     },
     "mimmi:no 032 creamsoda vol 2 neko 62p 413 5m": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.032[CreamSoda] Vol.2 Neko Mimmi[62P-413.5M]",
       "publisher": "CreamSoda",
-      "issue_number": "032",
+      "issue_number": "2",
       "date": null,
       "sources": [
         {
@@ -1041,13 +1409,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "032",
+      "normalized_title": "vol 2 neko",
+      "reason": "existing_issue"
     },
     "mimmi:no 033 creamsoda vol 4 chic nerd maness nurse 63p 505 9m": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.033 [CreamSoda] Vol.4 Chic Nerd & Maness Nurse[63P-505.9M]",
       "publisher": "CreamSoda",
-      "issue_number": "033",
+      "issue_number": "4",
       "date": null,
       "sources": [
         {
@@ -1055,13 +1426,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "033",
+      "normalized_title": "vol 4 chic nerd maness nurse",
+      "reason": "existing_issue"
     },
     "mimmi:no 034 creamsoda vol 3 mashu 59p 432 2m": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.034 [CreamSoda]Vol.3 Mashu Mimmi[59P-432.2M]",
       "publisher": "CreamSoda",
-      "issue_number": "034",
+      "issue_number": "3",
       "date": null,
       "sources": [
         {
@@ -1069,13 +1443,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "034",
+      "normalized_title": "vol 3 mashu",
+      "reason": "existing_issue"
     },
     "mimmi:no 035 creamsoda vol 5 mash 2 72p 500mb": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.035 [CreamSoda] Vol.5 Mash Mimmi 2 [72P/500MB]",
       "publisher": "CreamSoda",
-      "issue_number": "035",
+      "issue_number": "5",
       "date": null,
       "sources": [
         {
@@ -1083,13 +1460,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "035",
+      "normalized_title": "vol 5 mash 2",
+      "reason": "existing_issue"
     },
     "mimmi:no 037 the pet 81p 967 9m": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.037 The Pet[81P-967.9M]",
       "publisher": null,
-      "issue_number": "037",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -1097,13 +1477,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "037",
+      "normalized_title": "the pet",
+      "reason": "existing_title"
     },
     "mimmi:no 038 djawa kitsune miko ver b 93p 807 4m": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.038 DJAWA Photo – Kitsune Miko Ver B[93P-807.4M]",
       "publisher": "DJAWA",
-      "issue_number": "038",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -1111,13 +1494,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "038",
+      "normalized_title": "kitsune miko ver b",
+      "reason": "existing_title"
     },
     "mimmi:no 039 vol 2 my small bird 135p 1 54g": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.039 – Vol.2 – My small bird[135P-1.54G]",
       "publisher": null,
-      "issue_number": "039",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -1125,13 +1511,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "039",
+      "normalized_title": "vol 2 my small bird",
+      "reason": "existing_title"
     },
     "mimmi:no 040 x innocent 343p 1v 1 48g": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.040 x Innocent [343P-1V-1.48G]",
       "publisher": null,
-      "issue_number": "040",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -1139,13 +1528,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "040",
+      "normalized_title": "x innocent",
+      "reason": "ambiguous_edition"
     },
     "mimmi:no 041 creamsoda mashu 2 72p 500mb": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.041 [CreamSoda] Mimmi – Mashu Mimmi 2[72P/500MB]",
       "publisher": "CreamSoda",
-      "issue_number": "041",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -1153,13 +1545,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "041",
+      "normalized_title": "mashu 2",
+      "reason": "existing_title"
     },
     "mimmi:no 042 nicole zenless zone zero 54p 352 1m": {
       "model": "mimmi",
       "title": "Mimmi 밈미– NO.042 Nicole (Zenless Zone Zero)[54P-352.1M]",
       "publisher": null,
-      "issue_number": "042",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -1167,13 +1562,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "042",
+      "normalized_title": "nicole zenless zone zero",
+      "reason": "existing_title"
     },
     "mimmi:no 043 djawa my summer vacation vol 5 45p 367mb": {
       "model": "mimmi",
       "title": "Mimmi(밈미) – NO.043 DJAWA Photo – Mimmi (밈미) – My Summer Vacation Vol.5[45P/367MB]",
       "publisher": "DJAWA",
-      "issue_number": "043",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -1181,13 +1579,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "043",
+      "normalized_title": "my summer vacation vol 5",
+      "reason": "existing_title"
     },
     "mimmi:no 044 djawa nikke elegg 152p 2 22gb": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.044 DJAWA Photo – Mimmi Nikke Elegg [152P-2.22GB]",
       "publisher": "DJAWA",
-      "issue_number": "044",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -1195,13 +1596,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "044",
+      "normalized_title": "nikke elegg",
+      "reason": "existing_title"
     },
     "mimmi:no 045 djawa rei beyond the heart 97p 1 77gb": {
       "model": "mimmi",
       "title": "Mimmi(??) – NO.045 DJAWA Photo – Mimmi – Rei, Beyond the Heart[97P/1.77GB]",
       "publisher": "DJAWA",
-      "issue_number": "045",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -1209,13 +1613,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "045",
+      "normalized_title": "rei beyond the heart",
+      "reason": "existing_title"
     },
     "mimmi:no 046 djawa asuna the maid 123p 1 40gb": {
       "model": "mimmi",
       "title": "Mimmi(밈미) – NO.046 DJAWA Photo – Mimmi Asuna the Maid [123P-1.40GB]",
       "publisher": "DJAWA",
-      "issue_number": "046",
+      "issue_number": null,
       "date": null,
       "sources": [
         {
@@ -1223,7 +1630,10 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "046",
+      "normalized_title": "asuna the maid",
+      "reason": "existing_title"
     },
     "mimmi:creamsoda mashu 2 71p": {
       "model": "mimmi",
@@ -1237,7 +1647,10 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": null,
+      "normalized_title": "mashu 2",
+      "reason": "existing_title"
     },
     "yui:djawa s 1st book": {
       "model": "yui",
@@ -1251,13 +1664,16 @@
           "tier": "official"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": null,
+      "normalized_title": "s 1st book",
+      "reason": "not_title"
     },
     "yui:no 012 artgravia vol 639 유이 118p 1 13gb": {
       "model": "yui",
       "title": "Yui ゆい NO.012 ArtGravia Vol.639 Yui (유이) [118P 1.13GB]",
       "publisher": "ArtGravia",
-      "issue_number": "012",
+      "issue_number": "639",
       "date": null,
       "sources": [
         {
@@ -1269,7 +1685,10 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "012",
+      "normalized_title": "vol 639",
+      "reason": "existing_issue"
     },
     "yui:coser写真合集 持续更新": {
       "model": "yui",
@@ -1283,13 +1702,16 @@
           "tier": "third_party_catalogue"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": null,
+      "normalized_title": "coser 合集 持续更新",
+      "reason": "not_title"
     },
     "yui:更新 no 012 artgravia vol 639": {
       "model": "yui",
       "title": "更新： Yui ゆい NO.012 ArtGravia Vol.639",
       "publisher": "ArtGravia",
-      "issue_number": "012",
+      "issue_number": "639",
       "date": null,
       "sources": [
         {
@@ -1297,14 +1719,2466 @@
           "tier": "reference_only"
         }
       ],
-      "confirmed_sources": []
+      "confirmed_sources": [],
+      "catalogue_row_number": "012",
+      "normalized_title": "更新 vol 639",
+      "reason": "not_title"
+    },
+    "mimmi:Mimmi NO.051 DJAWA Photo Mimmi Rei, Beyond the Heart [97P 1.77GB]": {
+      "model": "mimmi",
+      "title": "Mimmi NO.051 DJAWA Photo Mimmi Rei, Beyond the Heart [97P 1.77GB]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.simimiao.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "051",
+      "normalized_title": "rei beyond the heart",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.052 DJAWA Photo Mimmi Asuna the Maid 【125P】": {
+      "model": "mimmi",
+      "title": "NO.052 DJAWA Photo Mimmi Asuna the Maid 【125P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "052",
+      "normalized_title": "asuna the maid",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.051 DJAWA Photo Mimmi Rei, Beyond the Heart 【97P】": {
+      "model": "mimmi",
+      "title": "NO.051 DJAWA Photo Mimmi Rei, Beyond the Heart 【97P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "051",
+      "normalized_title": "rei beyond the heart",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.050 DJAWA Photo Mimmi Nikke Elegg 【154P】": {
+      "model": "mimmi",
+      "title": "NO.050 DJAWA Photo Mimmi Nikke Elegg 【154P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "050",
+      "normalized_title": "nikke elegg",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.049 DJAWA Photo Mimmi My Summer Vacation Vol.5 【45P】": {
+      "model": "mimmi",
+      "title": "NO.049 DJAWA Photo Mimmi My Summer Vacation Vol.5 【45P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "049",
+      "normalized_title": "my summer vacation vol 5",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.048 DJAWA Photo In The Summer Sunshine Part 1 【99P】": {
+      "model": "mimmi",
+      "title": "NO.048 DJAWA Photo In The Summer Sunshine Part 1 【99P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "048",
+      "normalized_title": "in the summer sunshine part 1",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.047 DJAWA Photo Rei, Beyond the Heart 【97P】": {
+      "model": "mimmi",
+      "title": "NO.047 DJAWA Photo Rei, Beyond the Heart 【97P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "047",
+      "normalized_title": "rei beyond the heart",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.046 DJAWA Photo Mimmi Christmas Special 2021 【100P】": {
+      "model": "mimmi",
+      "title": "NO.046 DJAWA Photo Mimmi Christmas Special 2021 【100P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "046",
+      "normalized_title": "christmas special 2021",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.045 DJAWA Photo My Summer Vacation Vol.5 【45P】": {
+      "model": "mimmi",
+      "title": "NO.045 DJAWA Photo My Summer Vacation Vol.5 【45P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "045",
+      "normalized_title": "my summer vacation vol 5",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.044 DJAWA Photo Nikke Elegg 【68P】": {
+      "model": "mimmi",
+      "title": "NO.044 DJAWA Photo Nikke Elegg 【68P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "044",
+      "normalized_title": "nikke elegg",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.041 CreamSoda Mimmi Mashu Mimmi 2 【72P】": {
+      "model": "mimmi",
+      "title": "NO.041 CreamSoda Mimmi Mashu Mimmi 2 【72P】",
+      "publisher": "CreamSoda",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "041",
+      "normalized_title": "mashu 2",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.039 Vol.2 My small bird 【135P】": {
+      "model": "mimmi",
+      "title": "NO.039 Vol.2 My small bird 【135P】",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "039",
+      "normalized_title": "vol 2 my small bird",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.038 DJAWA Photo Kitsune Miko Ver B 【93P】": {
+      "model": "mimmi",
+      "title": "NO.038 DJAWA Photo Kitsune Miko Ver B 【93P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "038",
+      "normalized_title": "kitsune miko ver b",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.037 The Pet 【81P】": {
+      "model": "mimmi",
+      "title": "NO.037 The Pet 【81P】",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "037",
+      "normalized_title": "the pet",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.036 White 【136P】": {
+      "model": "mimmi",
+      "title": "NO.036 White 【136P】",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "036",
+      "normalized_title": "white",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.035 CreamSoda Vol.5 Mash Mimmi 2 【72P】": {
+      "model": "mimmi",
+      "title": "NO.035 CreamSoda Vol.5 Mash Mimmi 2 【72P】",
+      "publisher": "CreamSoda",
+      "issue_number": "5",
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "035",
+      "normalized_title": "vol 5 mash 2",
+      "reason": "existing_issue"
+    },
+    "mimmi:NO.034 CreamSoda Vol.4 Chic Nerd & Maness Nurse 【63P】": {
+      "model": "mimmi",
+      "title": "NO.034 CreamSoda Vol.4 Chic Nerd & Maness Nurse 【63P】",
+      "publisher": "CreamSoda",
+      "issue_number": "4",
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "034",
+      "normalized_title": "vol 4 chic nerd maness nurse",
+      "reason": "existing_issue"
+    },
+    "mimmi:NO.033 CreamSoda Vol.3 Mashu Mimmi 【59P】": {
+      "model": "mimmi",
+      "title": "NO.033 CreamSoda Vol.3 Mashu Mimmi 【59P】",
+      "publisher": "CreamSoda",
+      "issue_number": "3",
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "033",
+      "normalized_title": "vol 3 mashu",
+      "reason": "existing_issue"
+    },
+    "mimmi:NO.032 CreamSoda Vol.2 Neko Mimmi 【62P】": {
+      "model": "mimmi",
+      "title": "NO.032 CreamSoda Vol.2 Neko Mimmi 【62P】",
+      "publisher": "CreamSoda",
+      "issue_number": "2",
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "032",
+      "normalized_title": "vol 2 neko",
+      "reason": "existing_issue"
+    },
+    "mimmi:NO.031 DJAWA Photo × Ceyatic Pop Kitty Party 【125P】": {
+      "model": "mimmi",
+      "title": "NO.031 DJAWA Photo × Ceyatic Pop Kitty Party 【125P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "031",
+      "normalized_title": "ceyatic pop kitty party",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.030 DJAWA Photo Sukajan Gal 【177P】": {
+      "model": "mimmi",
+      "title": "NO.030 DJAWA Photo Sukajan Gal 【177P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "030",
+      "normalized_title": "sukajan gal",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.029 DJAWA Photo Azur Lane Tashkent 【59P】": {
+      "model": "mimmi",
+      "title": "NO.029 DJAWA Photo Azur Lane Tashkent 【59P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "029",
+      "normalized_title": "azur lane tashkent",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.028 DJAWA Photo Your Fishe Gawr Gura 【119P】": {
+      "model": "mimmi",
+      "title": "NO.028 DJAWA Photo Your Fishe Gawr Gura 【119P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "028",
+      "normalized_title": "your fishe gawr gura",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.027 DJAWA Photo Mimmi Your Panties 【386P】": {
+      "model": "mimmi",
+      "title": "NO.027 DJAWA Photo Mimmi Your Panties 【386P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "027",
+      "normalized_title": "your panties",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.026 DJAWA Photo Mimmi Mademoiselle Mimmi 【169P】": {
+      "model": "mimmi",
+      "title": "NO.026 DJAWA Photo Mimmi Mademoiselle Mimmi 【169P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "026",
+      "normalized_title": "mademoiselle",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.025 DJAWA Photo Mimmi Nikke Alice 【174P】": {
+      "model": "mimmi",
+      "title": "NO.025 DJAWA Photo Mimmi Nikke Alice 【174P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "025",
+      "normalized_title": "nikke alice",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.023 DJAWA Photo Christmas Special 2022：Mimmi 【91P】": {
+      "model": "mimmi",
+      "title": "NO.023 DJAWA Photo Christmas Special 2022：Mimmi 【91P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "023",
+      "normalized_title": "christmas special 2022",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.022 DJAWA Photo Mimmi Knotting Class #2 【66P】": {
+      "model": "mimmi",
+      "title": "NO.022 DJAWA Photo Mimmi Knotting Class #2 【66P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "022",
+      "normalized_title": "knotting class 2",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.021 DJAWA Photo Mimmi Cream Cow Milk +FULL 【164P】": {
+      "model": "mimmi",
+      "title": "NO.021 DJAWA Photo Mimmi Cream Cow Milk +FULL 【164P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "021",
+      "normalized_title": "cream cow milk",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.020 DJAWA Photo Mimmi Rudy 2 Codename Wolfgirl 【201P】": {
+      "model": "mimmi",
+      "title": "NO.020 DJAWA Photo Mimmi Rudy 2 Codename Wolfgirl 【201P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "020",
+      "normalized_title": "rudy 2 codename wolfgirl",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.019 DJAWA Photo Mimmi – Cream Cow Milk 【106P】": {
+      "model": "mimmi",
+      "title": "NO.019 DJAWA Photo Mimmi – Cream Cow Milk 【106P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "019",
+      "normalized_title": "cream cow milk",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.018 DJAWA Photo Maruemon Maid Mansion W² 【122P】": {
+      "model": "mimmi",
+      "title": "NO.018 DJAWA Photo Maruemon Maid Mansion W² 【122P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "018",
+      "normalized_title": "maruemon maid mansion w2",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.016 Christmas Special 2021 【100P】": {
+      "model": "mimmi",
+      "title": "NO.016 Christmas Special 2021 【100P】",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "016",
+      "normalized_title": "christmas special 2021",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.015 Witch’s Witchcraft 【151P】": {
+      "model": "mimmi",
+      "title": "NO.015 Witch’s Witchcraft 【151P】",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "015",
+      "normalized_title": "witch s witchcraft",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.014 The Pet Girl": {
+      "model": "mimmi",
+      "title": "NO.014 The Pet Girl",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "014",
+      "normalized_title": "the pet girl",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.012 St Esther": {
+      "model": "mimmi",
+      "title": "NO.012 St Esther",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "012",
+      "normalized_title": "st esther",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.011 Rudy – The Wolf of Midnight": {
+      "model": "mimmi",
+      "title": "NO.011 Rudy – The Wolf of Midnight",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "011",
+      "normalized_title": "rudy the wolf of midnight",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.010 Realise Loveliness": {
+      "model": "mimmi",
+      "title": "NO.010 Realise Loveliness",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "010",
+      "normalized_title": "realise loveliness",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.008 Mochilero en Violeta": {
+      "model": "mimmi",
+      "title": "NO.008 Mochilero en Violeta",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "008",
+      "normalized_title": "mochilero en violeta",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.007 March Hare": {
+      "model": "mimmi",
+      "title": "NO.007 March Hare",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "007",
+      "normalized_title": "march hare",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.006 Kitsune Miko": {
+      "model": "mimmi",
+      "title": "NO.006 Kitsune Miko",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "006",
+      "normalized_title": "kitsune miko",
+      "reason": "ambiguous_edition"
+    },
+    "mimmi:NO.005 Girls’ Frontline HK416": {
+      "model": "mimmi",
+      "title": "NO.005 Girls’ Frontline HK416",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "005",
+      "normalized_title": "girls frontline hk416",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.004 Cyberpunk Girl": {
+      "model": "mimmi",
+      "title": "NO.004 Cyberpunk Girl",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "004",
+      "normalized_title": "cyberpunk girl",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.002 Belt choker": {
+      "model": "mimmi",
+      "title": "NO.002 Belt choker",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "002",
+      "normalized_title": "belt choker",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.049 DJAWA Photo Mimmi (밈미) My Summer Vacation Vol.5 【45P】": {
+      "model": "mimmi",
+      "title": "NO.049 DJAWA Photo Mimmi (밈미) My Summer Vacation Vol.5 【45P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "049",
+      "normalized_title": "my summer vacation vol 5",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.046 DJAWA Photo Mimmi (밈미) Christmas Special 2021 (+S.ver) 【100P】": {
+      "model": "mimmi",
+      "title": "NO.046 DJAWA Photo Mimmi (밈미) Christmas Special 2021 (+S.ver) 【100P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "046",
+      "normalized_title": "christmas special 2021",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.042 Nicole (Zenless Zone Zero) 【54P】": {
+      "model": "mimmi",
+      "title": "NO.042 Nicole (Zenless Zone Zero) 【54P】",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "042",
+      "normalized_title": "nicole zenless zone zero",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.039 (밈미) Vol.2 My small bird 【135P】": {
+      "model": "mimmi",
+      "title": "NO.039 (밈미) Vol.2 My small bird 【135P】",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "039",
+      "normalized_title": "vol 2 my small bird",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.038 (밈미) DJAWA Photo Kitsune Miko Ver B 【93P】": {
+      "model": "mimmi",
+      "title": "NO.038 (밈미) DJAWA Photo Kitsune Miko Ver B 【93P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "038",
+      "normalized_title": "kitsune miko ver b",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.037 (밈미) The Pet 【81P】": {
+      "model": "mimmi",
+      "title": "NO.037 (밈미) The Pet 【81P】",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "037",
+      "normalized_title": "the pet",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.036 (밈미) White 【136P】": {
+      "model": "mimmi",
+      "title": "NO.036 (밈미) White 【136P】",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "036",
+      "normalized_title": "white",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.035 CreamSoda (밈미) Vol.5 Mash Mimmi 2 【72P】": {
+      "model": "mimmi",
+      "title": "NO.035 CreamSoda (밈미) Vol.5 Mash Mimmi 2 【72P】",
+      "publisher": "CreamSoda",
+      "issue_number": "5",
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "035",
+      "normalized_title": "vol 5 mash 2",
+      "reason": "existing_issue"
+    },
+    "mimmi:NO.034 CreamSoda (밈미) Vol.4 Chic Nerd & Maness Nurse 【63P】": {
+      "model": "mimmi",
+      "title": "NO.034 CreamSoda (밈미) Vol.4 Chic Nerd & Maness Nurse 【63P】",
+      "publisher": "CreamSoda",
+      "issue_number": "4",
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "034",
+      "normalized_title": "vol 4 chic nerd maness nurse",
+      "reason": "existing_issue"
+    },
+    "mimmi:NO.033 CreamSoda (밈미) Vol.3 Mashu Mimmi 【59P】": {
+      "model": "mimmi",
+      "title": "NO.033 CreamSoda (밈미) Vol.3 Mashu Mimmi 【59P】",
+      "publisher": "CreamSoda",
+      "issue_number": "3",
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "033",
+      "normalized_title": "vol 3 mashu",
+      "reason": "existing_issue"
+    },
+    "mimmi:NO.032 CreamSoda (밈미) Vol.2 Neko Mimmi 【62P】": {
+      "model": "mimmi",
+      "title": "NO.032 CreamSoda (밈미) Vol.2 Neko Mimmi 【62P】",
+      "publisher": "CreamSoda",
+      "issue_number": "2",
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "032",
+      "normalized_title": "vol 2 neko",
+      "reason": "existing_issue"
+    },
+    "mimmi:NO.031 DJAWA Photo (밈미) × Ceyatic Pop Kitty Party 【125P】": {
+      "model": "mimmi",
+      "title": "NO.031 DJAWA Photo (밈미) × Ceyatic Pop Kitty Party 【125P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "031",
+      "normalized_title": "ceyatic pop kitty party",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.030 DJAWA Photo (밈미) Sukajan Gal 【177P】": {
+      "model": "mimmi",
+      "title": "NO.030 DJAWA Photo (밈미) Sukajan Gal 【177P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "030",
+      "normalized_title": "sukajan gal",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.027 DJAWA Photo Mimmi (밈미) Your Panties 【386P】": {
+      "model": "mimmi",
+      "title": "NO.027 DJAWA Photo Mimmi (밈미) Your Panties 【386P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "027",
+      "normalized_title": "your panties",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.026 DJAWA Photo Mimmi (밈미) Mademoiselle Mimmi 【169P】": {
+      "model": "mimmi",
+      "title": "NO.026 DJAWA Photo Mimmi (밈미) Mademoiselle Mimmi 【169P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "026",
+      "normalized_title": "mademoiselle",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.025 DJAWA Photo Mimmi (밈미) Nikke Alice 【174P】": {
+      "model": "mimmi",
+      "title": "NO.025 DJAWA Photo Mimmi (밈미) Nikke Alice 【174P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "025",
+      "normalized_title": "nikke alice",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.023 DJAWA Photo Christmas Special 2022:Mimmi (Super Sonico) 【91P】": {
+      "model": "mimmi",
+      "title": "NO.023 DJAWA Photo Christmas Special 2022:Mimmi (Super Sonico) 【91P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "023",
+      "normalized_title": "christmas special 2022 super sonico",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.022 DJAWA Photo Mimmi (밈미) Knotting Class #2 【66P】": {
+      "model": "mimmi",
+      "title": "NO.022 DJAWA Photo Mimmi (밈미) Knotting Class #2 【66P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "022",
+      "normalized_title": "knotting class 2",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.021 DJAWA Photo Mimmi (밈미) Cream Cow Milk +FULL 【164P】": {
+      "model": "mimmi",
+      "title": "NO.021 DJAWA Photo Mimmi (밈미) Cream Cow Milk +FULL 【164P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "021",
+      "normalized_title": "cream cow milk",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.020 DJAWA Photo Mimmi (밈미) Rudy 2 Codename Wolfgirl 【201P】": {
+      "model": "mimmi",
+      "title": "NO.020 DJAWA Photo Mimmi (밈미) Rudy 2 Codename Wolfgirl 【201P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "020",
+      "normalized_title": "rudy 2 codename wolfgirl",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.019 DJAWA Photo Mimmi (밈미) – Cream Cow Milk 【106P】": {
+      "model": "mimmi",
+      "title": "NO.019 DJAWA Photo Mimmi (밈미) – Cream Cow Milk 【106P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "019",
+      "normalized_title": "cream cow milk",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.016 [DJAWA]Christmas Special 2021 【100P】": {
+      "model": "mimmi",
+      "title": "NO.016 [DJAWA]Christmas Special 2021 【100P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "016",
+      "normalized_title": "christmas special 2021",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.015 [DJAWA]Witch's Witchcraft 【151P】": {
+      "model": "mimmi",
+      "title": "NO.015 [DJAWA]Witch's Witchcraft 【151P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "015",
+      "normalized_title": "witch s witchcraft",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.014 [DJAWA]The Pet Girl": {
+      "model": "mimmi",
+      "title": "NO.014 [DJAWA]The Pet Girl",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "014",
+      "normalized_title": "the pet girl",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.012 [DJAWA]St Esther": {
+      "model": "mimmi",
+      "title": "NO.012 [DJAWA]St Esther",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "012",
+      "normalized_title": "st esther",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.011 [DJAWA]Rudy – The Wolf of Midnight": {
+      "model": "mimmi",
+      "title": "NO.011 [DJAWA]Rudy – The Wolf of Midnight",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "011",
+      "normalized_title": "rudy the wolf of midnight",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.010 [DJAWA]Realise Loveliness": {
+      "model": "mimmi",
+      "title": "NO.010 [DJAWA]Realise Loveliness",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "010",
+      "normalized_title": "realise loveliness",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.008 [DJAWA]Mochilero en Violeta": {
+      "model": "mimmi",
+      "title": "NO.008 [DJAWA]Mochilero en Violeta",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "008",
+      "normalized_title": "mochilero en violeta",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.007 [DJAWA]March Hare": {
+      "model": "mimmi",
+      "title": "NO.007 [DJAWA]March Hare",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "007",
+      "normalized_title": "march hare",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.006 [DJAWA]Kitsune Miko (A ver)": {
+      "model": "mimmi",
+      "title": "NO.006 [DJAWA]Kitsune Miko (A ver)",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "006",
+      "normalized_title": "kitsune miko a ver",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.005 [DJAWA]Girls' Frontline HK416": {
+      "model": "mimmi",
+      "title": "NO.005 [DJAWA]Girls' Frontline HK416",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "005",
+      "normalized_title": "girls frontline hk416",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.004 [DJAWA]Cyberpunk Girl": {
+      "model": "mimmi",
+      "title": "NO.004 [DJAWA]Cyberpunk Girl",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "004",
+      "normalized_title": "cyberpunk girl",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.002 [CREAMSODA]Belt choker": {
+      "model": "mimmi",
+      "title": "NO.002 [CREAMSODA]Belt choker",
+      "publisher": "CREAMSODA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "002",
+      "normalized_title": "belt choker",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.023 DJAWA Photo Christmas Special 2022：Mimmi (Super Sonico) 【91P】": {
+      "model": "mimmi",
+      "title": "NO.023 DJAWA Photo Christmas Special 2022：Mimmi (Super Sonico) 【91P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "023",
+      "normalized_title": "christmas special 2022 super sonico",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.043 (밈미) x Innocent Part 2": {
+      "model": "mimmi",
+      "title": "NO.043 (밈미) x Innocent Part 2",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaoyingji.com/mimmi/",
+          "tier": "reference_only"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "043",
+      "normalized_title": "x innocent part 2",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.040 (밈미) x Innocent": {
+      "model": "mimmi",
+      "title": "NO.040 (밈미) x Innocent",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaoyingji.com/mimmi/",
+          "tier": "reference_only"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "040",
+      "normalized_title": "x innocent",
+      "reason": "ambiguous_edition"
+    },
+    "mimmi:NO.039 (밈미) Vol.2 My small bird": {
+      "model": "mimmi",
+      "title": "NO.039 (밈미) Vol.2 My small bird",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaoyingji.com/mimmi/",
+          "tier": "reference_only"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "039",
+      "normalized_title": "vol 2 my small bird",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.038 (밈미) DJAWA Photo Kitsune Miko Ver B": {
+      "model": "mimmi",
+      "title": "NO.038 (밈미) DJAWA Photo Kitsune Miko Ver B",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaoyingji.com/mimmi/",
+          "tier": "reference_only"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "038",
+      "normalized_title": "kitsune miko ver b",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.037 (밈미) The Pet": {
+      "model": "mimmi",
+      "title": "NO.037 (밈미) The Pet",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaoyingji.com/mimmi/",
+          "tier": "reference_only"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "037",
+      "normalized_title": "the pet",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.036 (밈미) White": {
+      "model": "mimmi",
+      "title": "NO.036 (밈미) White",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaoyingji.com/mimmi/",
+          "tier": "reference_only"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "036",
+      "normalized_title": "white",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.035 CreamSoda (밈미) Vol.5 Mash 2": {
+      "model": "mimmi",
+      "title": "NO.035 CreamSoda (밈미) Vol.5 Mash 2",
+      "publisher": "CreamSoda",
+      "issue_number": "5",
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaoyingji.com/mimmi/",
+          "tier": "reference_only"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "035",
+      "normalized_title": "vol 5 mash 2",
+      "reason": "existing_issue"
+    },
+    "mimmi:NO.034 CreamSoda (밈미) Vol.4 Chic Nerd & Maness Nurse": {
+      "model": "mimmi",
+      "title": "NO.034 CreamSoda (밈미) Vol.4 Chic Nerd & Maness Nurse",
+      "publisher": "CreamSoda",
+      "issue_number": "4",
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaoyingji.com/mimmi/",
+          "tier": "reference_only"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "034",
+      "normalized_title": "vol 4 chic nerd maness nurse",
+      "reason": "existing_issue"
+    },
+    "mimmi:NO.033 CreamSoda (밈미) Vol.3 Mashu": {
+      "model": "mimmi",
+      "title": "NO.033 CreamSoda (밈미) Vol.3 Mashu",
+      "publisher": "CreamSoda",
+      "issue_number": "3",
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaoyingji.com/mimmi/",
+          "tier": "reference_only"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "033",
+      "normalized_title": "vol 3 mashu",
+      "reason": "existing_issue"
+    },
+    "mimmi:NO.032 CreamSoda (밈미) Vol.2 Neko": {
+      "model": "mimmi",
+      "title": "NO.032 CreamSoda (밈미) Vol.2 Neko",
+      "publisher": "CreamSoda",
+      "issue_number": "2",
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaoyingji.com/mimmi/",
+          "tier": "reference_only"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "032",
+      "normalized_title": "vol 2 neko",
+      "reason": "existing_issue"
+    },
+    "mimmi:NO.031 DJAWA Photo (밈미) × Ceyatic Pop Kitty Party": {
+      "model": "mimmi",
+      "title": "NO.031 DJAWA Photo (밈미) × Ceyatic Pop Kitty Party",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaoyingji.com/mimmi/",
+          "tier": "reference_only"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "031",
+      "normalized_title": "ceyatic pop kitty party",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.030 DJAWA Photo (밈미) Sukajan Gal": {
+      "model": "mimmi",
+      "title": "NO.030 DJAWA Photo (밈미) Sukajan Gal",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaoyingji.com/mimmi/",
+          "tier": "reference_only"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "030",
+      "normalized_title": "sukajan gal",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.027 DJAWA Photo (밈미) Your Panties": {
+      "model": "mimmi",
+      "title": "NO.027 DJAWA Photo (밈미) Your Panties",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaoyingji.com/mimmi/",
+          "tier": "reference_only"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "027",
+      "normalized_title": "your panties",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.026 DJAWA Photo (밈미) Mademoiselle": {
+      "model": "mimmi",
+      "title": "NO.026 DJAWA Photo (밈미) Mademoiselle",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaoyingji.com/mimmi/",
+          "tier": "reference_only"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "026",
+      "normalized_title": "mademoiselle",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.025 DJAWA Photo (밈미) Nikke Alice": {
+      "model": "mimmi",
+      "title": "NO.025 DJAWA Photo (밈미) Nikke Alice",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaoyingji.com/mimmi/",
+          "tier": "reference_only"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "025",
+      "normalized_title": "nikke alice",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.022 DJAWA Photo (밈미) Knotting Class #2": {
+      "model": "mimmi",
+      "title": "NO.022 DJAWA Photo (밈미) Knotting Class #2",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaoyingji.com/mimmi/",
+          "tier": "reference_only"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "022",
+      "normalized_title": "knotting class 2",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.021 DJAWA Photo (밈미) Cream Cow Milk +FULL": {
+      "model": "mimmi",
+      "title": "NO.021 DJAWA Photo (밈미) Cream Cow Milk +FULL",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaoyingji.com/mimmi/",
+          "tier": "reference_only"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "021",
+      "normalized_title": "cream cow milk",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.020 DJAWA Photo (밈미) Rudy 2 Codename Wolfgirl": {
+      "model": "mimmi",
+      "title": "NO.020 DJAWA Photo (밈미) Rudy 2 Codename Wolfgirl",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaoyingji.com/mimmi/",
+          "tier": "reference_only"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "020",
+      "normalized_title": "rudy 2 codename wolfgirl",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.019 DJAWA Photo (밈미) – Cream Cow Milk": {
+      "model": "mimmi",
+      "title": "NO.019 DJAWA Photo (밈미) – Cream Cow Milk",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaoyingji.com/mimmi/",
+          "tier": "reference_only"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "019",
+      "normalized_title": "cream cow milk",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi (??) -NO.029 White[136P-2.29G]": {
+      "model": "mimmi",
+      "title": "Mimmi (??) -NO.029 White[136P-2.29G]",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "029",
+      "normalized_title": "white",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.002 DJAWA-Mochilero en Violeta[61P-636M]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.002 DJAWA-Mochilero en Violeta[61P-636M]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "002",
+      "normalized_title": "mochilero en violeta",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.003 DJAWA-The Pet Girl[51P-609.5M]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.003 DJAWA-The Pet Girl[51P-609.5M]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "003",
+      "normalized_title": "the pet girl",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.004 CreamSoda-Belt choker[48P-401M]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.004 CreamSoda-Belt choker[48P-401M]",
+      "publisher": "CreamSoda",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "004",
+      "normalized_title": "belt choker",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.005 DJAWA-Girls’ Frontline HK416[244P-4.41G]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.005 DJAWA-Girls’ Frontline HK416[244P-4.41G]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "005",
+      "normalized_title": "girls frontline hk416",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.006 DJAWA-Azur Lane IJN Atago & Takao[122P-700.3M]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.006 DJAWA-Azur Lane IJN Atago & Takao[122P-700.3M]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "006",
+      "normalized_title": "azur lane ijn atago takao",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.007 DJAWA-St. Esther[136P-2.65G]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.007 DJAWA-St. Esther[136P-2.65G]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "007",
+      "normalized_title": "st esther",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.008 DJAWA-Witch’s Witchcraft[151P-1.58G]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.008 DJAWA-Witch’s Witchcraft[151P-1.58G]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "008",
+      "normalized_title": "witch s witchcraft",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.009 DJAWA-Cyberpunk Girl[41P-521.7M]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.009 DJAWA-Cyberpunk Girl[41P-521.7M]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "009",
+      "normalized_title": "cyberpunk girl",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.010 DJAWA-Rudy The Wolf of Midnight[230P-2.98G]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.010 DJAWA-Rudy The Wolf of Midnight[230P-2.98G]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "010",
+      "normalized_title": "rudy the wolf of midnight",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.011 DJAWA-Rudy Codename Wolfgirl[201P-287.9M]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.011 DJAWA-Rudy Codename Wolfgirl[201P-287.9M]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "011",
+      "normalized_title": "rudy codename wolfgirl",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.012 DJAWA-March Hare[84P-1.64G]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.012 DJAWA-March Hare[84P-1.64G]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "012",
+      "normalized_title": "march hare",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.013 DJAWA-Realise Loveliness[31P-355.2M]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.013 DJAWA-Realise Loveliness[31P-355.2M]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "013",
+      "normalized_title": "realise loveliness",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.014 DJAWA-Kitsune Miko[65P-557.1M]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.014 DJAWA-Kitsune Miko[65P-557.1M]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "014",
+      "normalized_title": "kitsune miko",
+      "reason": "ambiguous_edition"
+    },
+    "mimmi:Mimmi(??) – NO.016 DJAWA-Christmas Special 2021[100P-2.34G]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.016 DJAWA-Christmas Special 2021[100P-2.34G]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "016",
+      "normalized_title": "christmas special 2021",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.017 &Maruemon????-DJAWA-Maid Mansion W2[122P-1.49G]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.017 &Maruemon????-DJAWA-Maid Mansion W2[122P-1.49G]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "017",
+      "normalized_title": "maruemon maid mansion w2",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.019 DJAWA-Cream Cow Milk[164P-810.8M]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.019 DJAWA-Cream Cow Milk[164P-810.8M]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "019",
+      "normalized_title": "cream cow milk",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.020 DJAWA-Knotting Class #2[66P-445.5M]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.020 DJAWA-Knotting Class #2[66P-445.5M]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "020",
+      "normalized_title": "knotting class 2",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.024 DJAWA-Christmas Special 2022[91P-1.52G]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.024 DJAWA-Christmas Special 2022[91P-1.52G]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "024",
+      "normalized_title": "christmas special 2022",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.036 Azur Lane Tashkent [59P/1.41GB]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.036 Azur Lane Tashkent [59P/1.41GB]",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "036",
+      "normalized_title": "azur lane tashkent",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.025 [DJAWA] Your Panties [325P-4.17G]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.025 [DJAWA] Your Panties [325P-4.17G]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "025",
+      "normalized_title": "your panties",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.026 [DJAWA] – Mademoiselle Mimmi + Full.Ver[51P-832.4M]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.026 [DJAWA] – Mademoiselle Mimmi + Full.Ver[51P-832.4M]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "026",
+      "normalized_title": "mademoiselle",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.027 DJAWA Photo – Your Fishe Gawr Gura [173P/3.83GB]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.027 DJAWA Photo – Your Fishe Gawr Gura [173P/3.83GB]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "027",
+      "normalized_title": "your fishe gawr gura",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.028 [DJAWA] Nikke Alice (+S.Ver)[170P-3.28G]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.028 [DJAWA] Nikke Alice (+S.Ver)[170P-3.28G]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "028",
+      "normalized_title": "nikke alice",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.030 DJAWA Photo – Sukajan Gal[177P-3.9G]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.030 DJAWA Photo – Sukajan Gal[177P-3.9G]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "030",
+      "normalized_title": "sukajan gal",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.031 DJAWA Photo – Mimmi (??) × Ceyatic – Pop Kitty Party[125P-1.52G]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.031 DJAWA Photo – Mimmi (??) × Ceyatic – Pop Kitty Party[125P-1.52G]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "031",
+      "normalized_title": "ceyatic pop kitty party",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.032[CreamSoda] Vol.2 Neko Mimmi[62P-413.5M]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.032[CreamSoda] Vol.2 Neko Mimmi[62P-413.5M]",
+      "publisher": "CreamSoda",
+      "issue_number": "2",
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "032",
+      "normalized_title": "vol 2 neko",
+      "reason": "existing_issue"
+    },
+    "mimmi:Mimmi(??) – NO.033 [CreamSoda] Vol.4 Chic Nerd & Maness Nurse[63P-505.9M]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.033 [CreamSoda] Vol.4 Chic Nerd & Maness Nurse[63P-505.9M]",
+      "publisher": "CreamSoda",
+      "issue_number": "4",
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "033",
+      "normalized_title": "vol 4 chic nerd maness nurse",
+      "reason": "existing_issue"
+    },
+    "mimmi:Mimmi(??) – NO.034 [CreamSoda]Vol.3 Mashu Mimmi[59P-432.2M]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.034 [CreamSoda]Vol.3 Mashu Mimmi[59P-432.2M]",
+      "publisher": "CreamSoda",
+      "issue_number": "3",
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "034",
+      "normalized_title": "vol 3 mashu",
+      "reason": "existing_issue"
+    },
+    "mimmi:Mimmi(??) – NO.035 [CreamSoda] Vol.5 Mash Mimmi 2 [72P/500MB]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.035 [CreamSoda] Vol.5 Mash Mimmi 2 [72P/500MB]",
+      "publisher": "CreamSoda",
+      "issue_number": "5",
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "035",
+      "normalized_title": "vol 5 mash 2",
+      "reason": "existing_issue"
+    },
+    "mimmi:Mimmi(??) – NO.037 The Pet[81P-967.9M]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.037 The Pet[81P-967.9M]",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "037",
+      "normalized_title": "the pet",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.038 DJAWA Photo – Kitsune Miko Ver B[93P-807.4M]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.038 DJAWA Photo – Kitsune Miko Ver B[93P-807.4M]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "038",
+      "normalized_title": "kitsune miko ver b",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.039 – Vol.2 – My small bird[135P-1.54G]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.039 – Vol.2 – My small bird[135P-1.54G]",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "039",
+      "normalized_title": "vol 2 my small bird",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.040 x Innocent [343P-1V-1.48G]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.040 x Innocent [343P-1V-1.48G]",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "040",
+      "normalized_title": "x innocent",
+      "reason": "ambiguous_edition"
+    },
+    "mimmi:Mimmi(??) – NO.041 [CreamSoda] Mimmi – Mashu Mimmi 2[72P/500MB]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.041 [CreamSoda] Mimmi – Mashu Mimmi 2[72P/500MB]",
+      "publisher": "CreamSoda",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "041",
+      "normalized_title": "mashu 2",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi 밈미– NO.042 Nicole (Zenless Zone Zero)[54P-352.1M]": {
+      "model": "mimmi",
+      "title": "Mimmi 밈미– NO.042 Nicole (Zenless Zone Zero)[54P-352.1M]",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "042",
+      "normalized_title": "nicole zenless zone zero",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(밈미) – NO.043 DJAWA Photo – Mimmi (밈미) – My Summer Vacation Vol.5[45P/367MB]": {
+      "model": "mimmi",
+      "title": "Mimmi(밈미) – NO.043 DJAWA Photo – Mimmi (밈미) – My Summer Vacation Vol.5[45P/367MB]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "043",
+      "normalized_title": "my summer vacation vol 5",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.044 DJAWA Photo – Mimmi Nikke Elegg [152P-2.22GB]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.044 DJAWA Photo – Mimmi Nikke Elegg [152P-2.22GB]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "044",
+      "normalized_title": "nikke elegg",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(??) – NO.045 DJAWA Photo – Mimmi – Rei, Beyond the Heart[97P/1.77GB]": {
+      "model": "mimmi",
+      "title": "Mimmi(??) – NO.045 DJAWA Photo – Mimmi – Rei, Beyond the Heart[97P/1.77GB]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "045",
+      "normalized_title": "rei beyond the heart",
+      "reason": "existing_title"
+    },
+    "mimmi:Mimmi(밈미) – NO.046 DJAWA Photo – Mimmi Asuna the Maid [123P-1.40GB]": {
+      "model": "mimmi",
+      "title": "Mimmi(밈미) – NO.046 DJAWA Photo – Mimmi Asuna the Maid [123P-1.40GB]",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.eciyuancos.com/post/1860.html",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "046",
+      "normalized_title": "asuna the maid",
+      "reason": "existing_title"
+    },
+    "mimmi:[CreamSoda] Mimmi (밈미) Vol.2 Neko Mimmi(62P)": {
+      "model": "mimmi",
+      "title": "[CreamSoda] Mimmi (밈미) Vol.2 Neko Mimmi(62P)",
+      "publisher": "CreamSoda",
+      "issue_number": "2",
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.xiutu.me/korea/creamsoda",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": null,
+      "normalized_title": "vol 2 neko",
+      "reason": "existing_issue"
+    },
+    "mimmi:[CreamSoda] Mimmi (밈미) Vol.3 Mashu Mimmi(59P)": {
+      "model": "mimmi",
+      "title": "[CreamSoda] Mimmi (밈미) Vol.3 Mashu Mimmi(59P)",
+      "publisher": "CreamSoda",
+      "issue_number": "3",
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.xiutu.me/korea/creamsoda",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": null,
+      "normalized_title": "vol 3 mashu",
+      "reason": "existing_issue"
+    },
+    "mimmi:[CreamSoda] Mimmi (밈미) – Vol.4 Chic Nerd & Maness Nurse(63P)": {
+      "model": "mimmi",
+      "title": "[CreamSoda] Mimmi (밈미) – Vol.4 Chic Nerd & Maness Nurse(63P)",
+      "publisher": "CreamSoda",
+      "issue_number": "4",
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.xiutu.me/korea/creamsoda",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": null,
+      "normalized_title": "vol 4 chic nerd maness nurse",
+      "reason": "existing_issue"
+    },
+    "mimmi:[CreamSoda] Mimmi (밈미) – Vol.5 Mash Mimmi 2(72P)": {
+      "model": "mimmi",
+      "title": "[CreamSoda] Mimmi (밈미) – Vol.5 Mash Mimmi 2(72P)",
+      "publisher": "CreamSoda",
+      "issue_number": "5",
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.xiutu.me/korea/creamsoda",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": null,
+      "normalized_title": "vol 5 mash 2",
+      "reason": "existing_issue"
+    },
+    "mimmi:Mimmi(밈미) – [CreamSoda] Mimmi – Mashu Mimmi 2(71P)": {
+      "model": "mimmi",
+      "title": "Mimmi(밈미) – [CreamSoda] Mimmi – Mashu Mimmi 2(71P)",
+      "publisher": "CreamSoda",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.xiutu.me/korea/creamsoda",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": null,
+      "normalized_title": "mashu 2",
+      "reason": "existing_title"
+    },
+    "mimmi:[CreamSoda] Mimmi – Belt choker 写真套图(46P)": {
+      "model": "mimmi",
+      "title": "[CreamSoda] Mimmi – Belt choker 写真套图(46P)",
+      "publisher": "CreamSoda",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.xiutu.me/korea/creamsoda",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": null,
+      "normalized_title": "belt choker",
+      "reason": "existing_title"
+    },
+    "yui:Yui ゆい NO.012 ArtGravia Vol.639 Yui (유이) [118P 1.13GB]": {
+      "model": "yui",
+      "title": "Yui ゆい NO.012 ArtGravia Vol.639 Yui (유이) [118P 1.13GB]",
+      "publisher": "ArtGravia",
+      "issue_number": "639",
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.chaotuji.com/yui/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "012",
+      "normalized_title": "vol 639",
+      "reason": "existing_issue"
     }
   },
+  "api_cache": {},
   "stages": [
     {
       "stage": 1,
-      "new_candidates": 0,
-      "search_attempts": 44,
+      "new_candidates": 8,
+      "search_attempts": 48,
       "search_requests": 0,
       "internal_search_requests": 12,
       "new_domains": 17,
@@ -1314,7 +4188,7 @@
     {
       "stage": 2,
       "new_candidates": 0,
-      "search_attempts": 48,
+      "search_attempts": 14,
       "search_requests": 0,
       "internal_search_requests": 12,
       "new_domains": 0,
@@ -1324,7 +4198,7 @@
     {
       "stage": 3,
       "new_candidates": 0,
-      "search_attempts": 48,
+      "search_attempts": 14,
       "search_requests": 0,
       "internal_search_requests": 12,
       "new_domains": 0,
@@ -1333,11 +4207,56 @@
     }
   ],
   "summary": {
-    "new_candidates": 0,
+    "new_candidates": 8,
     "new_confirmed": 0,
     "new_candidates_confirmed": 0,
     "new_photos": 0,
-    "known_candidates": 83,
+    "known_candidates": 14,
+    "by_model": {
+      "mimmi": {
+        "remaining_candidates": 14,
+        "confirmed": 0,
+        "new_photos": 0,
+        "alias_hits": {
+          "Mimmi": 105,
+          "밈미": 71,
+          "Mimmi_official": 0,
+          "Mimmissu17": 0
+        }
+      },
+      "yui": {
+        "remaining_candidates": 0,
+        "confirmed": 0,
+        "new_photos": 0,
+        "alias_hits": {
+          "심유이": 0,
+          "심혜성": 0,
+          "Yui Sim": 0,
+          "Yui": 2,
+          "ゆい": 2,
+          "沈慧圣": 0,
+          "super_yuisan": 0,
+          "沈惠星": 0
+        }
+      }
+    },
+    "refinement": {
+      "mimmi:not_title": 12,
+      "mimmi:existing_title": 201,
+      "mimmi:existing_issue": 31,
+      "mimmi:ambiguous_edition": 6,
+      "yui:not_title": 3,
+      "yui:existing_issue": 3
+    },
+    "api": {
+      "provider": null,
+      "enabled": false,
+      "reserved_for_run": 0,
+      "requests": 0,
+      "cache_hits": 0,
+      "failures": 0,
+      "cache_entries": 0
+    },
     "status": {
       "ok": 74,
       "http_503": 1,
