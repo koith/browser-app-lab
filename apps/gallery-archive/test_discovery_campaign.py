@@ -31,4 +31,17 @@ class DiscoveryTest(unittest.TestCase):
         self.assertEqual(extract('<li>Another Person photobook Vol. 17</li>',['Jane Example']),[])
         reader=Reader();self.assertIsNone(reader.get('https://publisher.example/photo.jpg',{'publisher.example'}))
 
+    def test_observed_get_form_only(self):
+        reader=Reader()
+        reader.register_forms('m','https://publisher.example/catalog', '<form method="get" action="/search"><input name="q" type="search"></form><form method="post" action="/private"><input name="q"></form><form action="https://other.example/search"><input name="q"></form>')
+        self.assertEqual(reader.forms_by_model['m'],[('https://publisher.example/search','q')])
+        seen=[]
+        def get(url,allowed):
+            seen.append(url);reader.status['ok']+=1
+            return '<a href="/works/wind">North Wind</a><a href="https://other.example/works/wind">North Wind</a>'
+        reader.get=get
+        self.assertEqual(reader.internal_search('m','North Wind'),[('https://publisher.example/works/wind','North Wind')])
+        self.assertEqual(reader.internal_http,1)
+        self.assertEqual(len(seen),1)
+
 if __name__=='__main__': unittest.main()
