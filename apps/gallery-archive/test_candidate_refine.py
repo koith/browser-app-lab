@@ -14,6 +14,13 @@ class RefineTest(unittest.TestCase):
         self.assertNotEqual(candidate_key('North Wind Vol.2',aliases),candidate_key('North Wind Vol.3',aliases))
         self.assertFalse(title_valid('Jane Example 写真作品合集(持续更新)',aliases))
         self.assertFalse(title_valid('Jane Example '+('explains this profile ' * 20),aliases))
+    def test_catalogue_suffix_noise(self):
+        ns=['Jane Example']; idx=index_known([{'title':'North Wind Part 2'},{'title':'South Wind (Summer)'},{'title':'East Wind Ver B'},{'title':'West Wind'}],ns)
+        self.assertEqual(classify('NO.043 North Wind Part 2 【139P1V】',ns,idx),'existing_title')
+        self.assertEqual(classify('NO.040 North Wind 【343P1V】',ns,idx),'ambiguous_edition')
+        self.assertEqual(classify('NO.042 South Wind 【54P】',ns,idx),'existing_title')
+        self.assertEqual(classify('作品编号38：DJAWA Photo Jane Example East Wind Ver B',ns,idx),'existing_title')
+        self.assertEqual(classify('NO.003 West Wind i 【120P】',ns,idx),'ambiguous_edition')
     def test_list_aliases_and_context(self):
         aliases=['Jane Example','ゆい','沈慧圣']
         self.assertEqual(len(model_queries(aliases)),12)

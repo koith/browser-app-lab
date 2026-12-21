@@ -34,7 +34,10 @@ def publisher_number(title, publisher=None, album_id=''):
 def title_key(title,names):
     t=unicodedata.normalize('NFKC',title).casefold()
     # Remove only catalogue decoration; retain series, part and edition.
-    t=re.sub(r'\bno\.\s*\d+\b',' ',t)
+    t=re.sub(r'\bno\.\s*\d+\b|作品编号\s*\d+\s*[:：]?',' ',t)
+    t=re.sub(r'[\[（(【]\s*\d+\s*p(?:\s*\d+\s*v)?[^\]）)】]*[\]）)】]',' ',t,flags=re.I)
+    t=re.sub(r'\b\d+p\d+v\b',' ',t,flags=re.I)
+    t=re.sub(r'(?<=[a-z])\s*\([가-힣]{2,12}\)',' ',t)
     t=re.sub(r'[\[（(【][^\]）)】]{0,100}(?:\d\s*(?:p\b|photos?\b|gb\b|mb\b|videos?\b)|ai\s*(?:enhanced|보정)|公開|공개)[^\]）)】]*[\]）)】]',' ',t,flags=re.I)
     t=re.sub(r'\b\d+\s*(?:p\b|photos?\b|videos?\b|gb\b|mb\b)',' ',t)
     t=re.sub(r'\b(?:ai\s*enhanced|page\s*\d+|full\s*\.?\s*ver|full|s\s*\.?\s*ver|photo\s*set|photograph)\b',' ',t)
@@ -67,6 +70,10 @@ def keys(title,names):
     out={k,k.replace('rudy 2 ','rudy2 '),k.replace('rudy2 ','rudy ')}-{''}
     holiday=re.match(r'^(christmas special 20\d{2})(?:\s+super sonico)?$',k)
     if holiday:out.add(holiday[1])
+    short=re.search(r'(?i)^(.+?)\s*\(([a-z][a-z0-9 &:-]{3,60})\)\s*$',str(title))
+    if short and not re.search(r'\b(?:part|vol|ver|photo|video|sample|preview)\b',short[2],re.I):
+        alias=title_key(short[1],names)
+        if len(alias)>=5:out.add(alias)
     return out
 
 def index_known(known,names):
@@ -90,6 +97,7 @@ def classify(title,names,index,publisher=None):
     # A bare series name is not proof of a missing edition when numbered
     # editions of the same title are already owned. Keep it for review.
     if any(re.fullmatch(re.escape(k)+r' (?:vol|part|ver) (?:\d+|[ab])',x) or re.fullmatch(re.escape(k)+r' [ab] ver',x) for x in titlekeys):return 'ambiguous_edition'
+    if k.endswith(' i') and k[:-2] in titlekeys:return 'ambiguous_edition'
     return 'candidate'
 
 def candidate_key(title,names,publisher=None):
@@ -100,7 +108,8 @@ def candidate_key(title,names,publisher=None):
 
 def clean_record(row,names):
     row=dict(row); title=row['title']; pn=publisher_number(title,row.get('publisher'))
-    row['catalogue_row_number']=row.get('issue_number') if re.search(r'(?i)\bno\.\s*\d+',title) else None
+    local=re.search(r'(?i)\bno\.\s*(\d+)|作品编号\s*(\d+)',title)
+    row['catalogue_row_number']=next((v for v in local.groups() if v),None) if local else None
     row['issue_number']=str(pn[1]) if pn else None
     row['normalized_title']=title_key(title,names)
     return row
