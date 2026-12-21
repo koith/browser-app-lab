@@ -12,6 +12,8 @@ from urllib.parse import urlencode, urlsplit, urljoin, parse_qs
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.error import HTTPError, URLError
 from urllib.robotparser import RobotFileParser
+from candidate_refine import classify,index_known,candidate_key,clean_record,title_valid,title_key
+from discovery_search_api import SearchAPI
 
 ROOT = Path(__file__).resolve().parent
 TERMS = ('화보', '写真', 'photobook', 'グラビア')
@@ -32,7 +34,7 @@ def identity(text, names):
     value = norm(text)
     # A short, ambiguous alias alone is not enough to attribute a work.
     return any(re.search(r'(?<!\w)' + re.escape(norm(n)) + r'(?!\w)', value)
-               if n.isascii() else norm(n) in value for n in names if len(norm(n)) >= 3)
+               if n.isascii() else norm(n) in value for n in names if len(norm(n)) >= 2)
 
 
 class Markup(HTMLParser):
@@ -89,7 +91,7 @@ def work_key(title,names):
     return ' '.join(value.split())
 
 
-def extract(html, model_names, portfolio=False, confirmed_only=False):
+def extract(html, model_names, portfolio=False, confirmed_only=False, dedicated=False):
     page = Markup(html)
     tags={'h1','h2','title'} if confirmed_only else {'h1','h2','h3','li','tr','blockquote','p'}
     rows = [text for tag,text in page.rows if tag in tags]
@@ -97,11 +99,12 @@ def extract(html, model_names, portfolio=False, confirmed_only=False):
         rows += [title for url,title,_ in page.links if '/portfolio/' in url]
     out = []
     for title in rows:
-        if not 6 <= len(title) <= 180 or not identity(title,model_names): continue
+        if not title_valid(title,model_names):continue
+        if not identity(title,model_names) and not (dedicated and not confirmed_only and re.search(r'(?i)\bno\.\s*\d+',title)):continue
         # Only explicit work-like evidence, not generic profiles or news prose.
         if not (metadata(title)['issue_number'] or re.search(r'(?i)photobook|写真|화보|グラビア|DJAWA|ArtGravia|Cream\s*Soda|MAXIM|CRAZY\s*GIANT',title)):
             continue
-        if len(work_key(title,model_names)) >= 5:
+        if len(title_key(title,model_names)) >= 3:
             out.append(title)
     return list(dict.fromkeys(out))
 
@@ -200,18 +203,38 @@ class Reader:
         return list(dict.fromkeys(results))[:10]
 
 
-def run(names, known, sources, reader, previous=None, budget=48):
-    candidates=dict((previous or {}).get('candidates',{})); initial=set(candidates)
-    known_keys={m:{work_key(t,names[m]) for t in titles} for m,titles in known.items()}
+def run(names, known, sources, reader, previous=None, budget=48, api=None):
+    prev=previous or {}
+    candidates={}; rejected=dict(prev.get('rejected_candidates',{})); refine_counts=Counter(); alias_hits={m:Counter() for m in names}
+    indices={m:index_known(known[m],names[m]) for m in names}
+    def add_row(row,old_id=None):
+        m=row['model'];title=row['title'];why=classify(title,names[m],indices[m],row.get('publisher'))
+        row=clean_record(row,names[m])
+        if why!='candidate':
+            key=old_id or m+':'+title
+            rejected[key]={**row,'reason':why}
+            refine_counts[m+':'+why]+=1
+            return
+        cid=m+':'+candidate_key(title,names[m],row.get('publisher'))
+        target=candidates.setdefault(cid,row)
+        for field in ('sources','confirmed_sources'):
+            for e in row.get(field,[]):
+                if e not in target.setdefault(field,[]):target[field].append(e)
+        if old_id is not None and target is not row:refine_counts[m+':duplicate']+=1
+    for old_id,row in prev.get('candidates',{}).items():add_row(row,old_id)
+    initial=set(candidates)
+    def lists(src,html):
+        m=src['model'];url=src['url']
+        dedicated=src.get('mode')=='numbered' and any(identity(t,names[m]) for tag,t in Markup(html).rows if tag in ('h1','title'))
+        titles=extract(html,names[m],src.get('mode')=='portfolio',dedicated=dedicated)
+        for alias in names[m]:
+            alias_hits[m][alias]+=sum(identity(t,[alias]) for t in titles)
+        return titles
+
     trusted={m:{urlsplit(s['url']).hostname for s in sources if s['model']==m and s['tier'] in TRUSTED} for m in names}
     stages=[]; queries_seen=set(); visited=set(); seen_hosts=set(); confirmed_before={k for k,v in candidates.items() if v.get('confirmed_sources')}
     def record(m,title,url,tier,confirmed=False):
-        key=work_key(title,names[m]); cid=m+':'+key
-        if len(key)<5 or key in known_keys.get(m,set()): return
-        row=candidates.setdefault(cid,{'model':m,'title':title,**metadata(title),'sources':[],'confirmed_sources':[]})
-        evidence={'url':url,'tier':tier}
-        if evidence not in row['sources']: row['sources'].append(evidence)
-        if confirmed and url not in row['confirmed_sources']: row['confirmed_sources'].append(url)
+        add_row({'model':m,'title':title,**metadata(title),'sources':[{'url':url,'tier':tier}],'confirmed_sources':[url] if confirmed else []})
     for depth in range(1,4):
         before=set(candidates); before_hosts=set(seen_hosts); requests=0
         before_confirmed={k for k,v in candidates.items() if v['confirmed_sources']}
@@ -224,7 +247,7 @@ def run(names, known, sources, reader, previous=None, budget=48):
                 if not html: continue
                 seen_hosts.add(host)
                 if src['tier'] in TRUSTED and hasattr(reader,'register_forms'): reader.register_forms(m,url,html)
-                for title in extract(html,names[m],src.get('mode')=='portfolio'):
+                for title in lists(src,html):
                     record(m,title,url,src['tier'])
             queues={m:model_queries(ns) for m,ns in names.items()}
         else:
@@ -241,7 +264,8 @@ def run(names, known, sources, reader, previous=None, budget=48):
                 q=queue.pop(0); qkey=(m,q)
                 if qkey in queries_seen: continue
                 queries_seen.add(qkey); requests+=1
-                hits=reader.search(q)
+                hits=api.search(q,trusted[m]) if api else []
+                if not hits:hits=reader.search(q)
                 if not hits and hasattr(reader,'internal_search') and reader.internal_http-before_internal<12:
                     hits=reader.internal_search(m,q)
                 for url,title in hits:
@@ -252,22 +276,28 @@ def run(names, known, sources, reader, previous=None, budget=48):
                     html=reader.get(url,trusted[m])
                     if not html: continue
                     seen_hosts.add(host)
-                    for observed in extract(html,names[m],confirmed_only=True):
+                    for observed in extract(html,[n for n in names[m] if len(norm(n))>=3 and n.casefold()!='yui'] or names[m],confirmed_only=True):
                         record(m,observed,url,'verified_public_page',confirmed=True)
         stages.append({'stage':depth,'new_candidates':len(set(candidates)-before),'search_attempts':requests,'search_requests':requests if before_http is None else reader.search_http-before_http,'internal_search_requests':getattr(reader,'internal_http',0)-before_internal,'new_domains':len(seen_hosts-before_hosts),'new_confirmed':len({k for k,v in candidates.items() if v['confirmed_sources']}-before_confirmed),'new_photos':0})
     confirmed={k for k,v in candidates.items() if v['confirmed_sources']}
-    return {'schema_version':1,'candidates':candidates,'stages':stages,'summary':{'new_candidates':len(set(candidates)-initial),'new_confirmed':len(confirmed-confirmed_before),'new_candidates_confirmed':len((set(candidates)-initial)&confirmed),'new_photos':0,'known_candidates':len(candidates),'status':dict(reader.status)}}
+    return {'schema_version':1,'candidates':candidates,'rejected_candidates':rejected,'api_cache':api.cache if api else prev.get('api_cache',{}),'stages':stages,'summary':{'new_candidates':len(set(candidates)-initial),'new_confirmed':len(confirmed-confirmed_before),'new_candidates_confirmed':len((set(candidates)-initial)&confirmed),'new_photos':0,'known_candidates':len(candidates),'by_model':{m:{'remaining_candidates':sum(v['model']==m for v in candidates.values()),'confirmed':sum(v['model']==m and bool(v['confirmed_sources']) for v in candidates.values()),'new_photos':0,'alias_hits':dict(alias_hits[m])} for m in names},'refinement':dict(refine_counts),'api':api.summary() if api else {},'status':dict(reader.status)}}
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--previous',type=Path);p.add_argument('--budget',type=int,default=48);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--previous',type=Path);p.add_argument('--budget',type=int,default=48);p.add_argument('--api-allowance',type=int,default=0);a=p.parse_args()
     db=json.loads((ROOT/'source-names.json').read_text());names={m:[x['name'] for x in rows] for m,rows in db['model_names'].items()}
+    names['yui']=list(dict.fromkeys(names.get('yui',[])+['심유이','심혜성','Yui Sim','ゆい','沈慧圣','沈惠星','super_yuisan']))
     known={m:[] for m in names}
     for m in names:
-        for file in ('stored-albums.json','public-work-pages.json','owner-index.json'):
-            path=ROOT.parent/f'{m}-gallery'/file
-            if path.exists(): known[m]+=[r['title'] for r in json.loads(path.read_text()).get('albums',[]) if r.get('title')]
-    for key,rows in db['works'].items(): known[key.split(':')[0]] += [x['name'] for x in rows]
+        folder=ROOT.parent/f'{m}-gallery'
+        for file in ('stored-albums.json','owner-index.json'):
+            path=folder/file
+            if path.exists():known[m]+=[r for r in json.loads(path.read_text()).get('albums',[]) if r.get('title') and r.get('images')]
+        ids={r['id'] for r in known[m] if r.get('id')}
+        path=folder/'public-work-pages.json'
+        if path.exists():known[m]+=[r for r in json.loads(path.read_text()).get('albums',[]) if r.get('id') in ids and r.get('title')]
+        for work,rows in db['works'].items():
+            if work.startswith(m+':') and work.split(':',1)[1] in ids:known[m]+=[{'title':x['name']} for x in rows]
     sources=json.loads((ROOT/'global_source_registry.json').read_text())['sources']
     # Existing independently recorded public publisher and press origins.
     sources += [dict(model=m,tier=t,url=u,mode='reference') for m,t,u in (
@@ -277,9 +307,10 @@ def main():
         ('yui','official','https://www.artgravia.com/'),
     )]
     prev=json.loads(a.previous.read_text()) if a.previous and a.previous.exists() else None
-    result=run(names,known,sources,Reader(),prev,a.budget)
+    result=run(names,known,sources,Reader(),prev,a.budget,SearchAPI(prev,a.api_allowance))
     a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     assert json.loads(a.out.read_text())==result
     print('DISCOVERY_RESULT',json.dumps({'stages':result['stages'],'summary':result['summary']},ensure_ascii=False),flush=True)
 
 if __name__=='__main__': main()
+
