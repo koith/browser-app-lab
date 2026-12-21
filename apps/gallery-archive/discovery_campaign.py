@@ -279,6 +279,17 @@ def run(names, known, sources, reader, previous=None, budget=48, api=None):
                     for observed in extract(html,[n for n in names[m] if len(norm(n))>=3 and n.casefold()!='yui'] or names[m],confirmed_only=True):
                         record(m,observed,url,'verified_public_page',confirmed=True)
         stages.append({'stage':depth,'new_candidates':len(set(candidates)-before),'search_attempts':requests,'search_requests':requests if before_http is None else reader.search_http-before_http,'internal_search_requests':getattr(reader,'internal_http',0)-before_internal,'new_domains':len(seen_hosts-before_hosts),'new_confirmed':len({k for k,v in candidates.items() if v['confirmed_sources']}-before_confirmed),'new_photos':0})
+    # A short catalogue heading can be an alias of one longer unresolved
+    # candidate. Do not count it as a second work; retain evidence for review.
+    for key,row in list(candidates.items()):
+        if row.get('confirmed_sources') or row.get('issue_number'):continue
+        k=row['normalized_title']
+        if len(k.split())!=1 or len(k)<5:continue
+        matches=[other for other,v in candidates.items() if other!=key and v['model']==row['model'] and v['normalized_title'].startswith(k+' ')]
+        if len(matches)==1:
+            rejected[key]={**row,'reason':'ambiguous_short_alias','possible_candidate':matches[0]}
+            refine_counts[row['model']+':ambiguous_short_alias']+=1
+            del candidates[key]
     confirmed={k for k,v in candidates.items() if v['confirmed_sources']}
     return {'schema_version':1,'candidates':candidates,'rejected_candidates':rejected,'api_cache':api.cache if api else prev.get('api_cache',{}),'stages':stages,'summary':{'new_candidates':len(set(candidates)-initial),'new_confirmed':len(confirmed-confirmed_before),'new_candidates_confirmed':len((set(candidates)-initial)&confirmed),'new_photos':0,'known_candidates':len(candidates),'by_model':{m:{'remaining_candidates':sum(v['model']==m for v in candidates.values()),'confirmed':sum(v['model']==m and bool(v['confirmed_sources']) for v in candidates.values()),'new_photos':0,'alias_hits':dict(alias_hits[m])} for m in names},'refinement':dict(refine_counts),'api':api.summary() if api else {},'status':dict(reader.status)}}
 
