@@ -358,6 +358,9 @@ jobs:
           sparse-checkout: |
             apps/gallery-archive/discovery_campaign.py
             apps/gallery-archive/test_discovery_campaign.py
+            apps/gallery-archive/candidate_refine.py
+            apps/gallery-archive/discovery_search_api.py
+            apps/gallery-archive/test_candidate_refine.py
             apps/gallery-archive/source-names.json
             apps/gallery-archive/global_source_registry.json
             apps/mimmi-gallery/public-work-pages.json
@@ -367,17 +370,36 @@ jobs:
             apps/yui-gallery/stored-albums.json
             apps/yui-gallery/owner-index.json
             docs/gallery-archive/discovery-candidates.json
+            docs/gallery-archive/discovery-api-quota.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Discovery without an existing album and three-round regression
-        run: cd apps/gallery-archive && python -m unittest -v test_discovery_campaign
-      - name: Public catalogue metadata discovery
+        run: cd apps/gallery-archive && python -m unittest -v test_discovery_campaign test_candidate_refine
+      - name: Reserve daily search API quota before network calls
         if: needs.request_gate.outputs.discovery == 'true' && github.ref == 'refs/heads/main'
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          DAILY_LIMIT: ${{ vars.GALLERY_SEARCH_API_DAILY_LIMIT || '20' }}
         run: |
           git fetch origin main
           git merge --ff-only origin/main
-          python apps/gallery-archive/discovery_campaign.py --previous docs/gallery-archive/discovery-candidates.json --out "$RUNNER_TEMP/discovery-candidates.json"
+          python apps/gallery-archive/discovery_search_api.py --quota docs/gallery-archive/discovery-api-quota.json --allowance "$RUNNER_TEMP/discovery-api-allowance" --limit "$DAILY_LIMIT"
+          git config user.name "gallery-checkpoint[bot]"
+          git config user.email "gallery-checkpoint[bot]@users.noreply.github.com"
+          git add docs/gallery-archive/discovery-api-quota.json
+          if ! git diff --cached --quiet; then
+            git commit -m "checkpoint(gallery): reserve daily catalogue search API budget"
+            git push origin HEAD:main
+          fi
+      - name: Public catalogue metadata discovery
+        if: needs.request_gate.outputs.discovery == 'true' && github.ref == 'refs/heads/main'
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+        run: |
+          python apps/gallery-archive/discovery_campaign.py --previous docs/gallery-archive/discovery-candidates.json --out "$RUNNER_TEMP/discovery-candidates.json" --api-allowance "$(cat "$RUNNER_TEMP/discovery-api-allowance")"
       - uses: actions/upload-artifact@v4
         if: needs.request_gate.outputs.discovery == 'true'
         with:
