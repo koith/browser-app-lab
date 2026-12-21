@@ -124,158 +124,6 @@
       "confirmed_sources": [],
       "catalogue_row_number": "023",
       "normalized_title": "model student"
-    },
-    "mimmi:x innocent part 2 139p1v": {
-      "model": "mimmi",
-      "title": "NO.043 x Innocent Part 2 【139P1V】",
-      "publisher": null,
-      "issue_number": null,
-      "date": null,
-      "sources": [
-        {
-          "url": "https://www.cosmiao.info/mimmi/",
-          "tier": "third_party_catalogue"
-        },
-        {
-          "url": "https://www.miaohuaying.com/mimmi/",
-          "tier": "third_party_catalogue"
-        },
-        {
-          "url": "https://www.miaojishe.com/mimmi/",
-          "tier": "third_party_catalogue"
-        }
-      ],
-      "confirmed_sources": [],
-      "catalogue_row_number": "043",
-      "normalized_title": "x innocent part 2 139p1v"
-    },
-    "mimmi:nicole": {
-      "model": "mimmi",
-      "title": "NO.042 Nicole 【54P】",
-      "publisher": null,
-      "issue_number": null,
-      "date": null,
-      "sources": [
-        {
-          "url": "https://www.cosmiao.info/mimmi/",
-          "tier": "third_party_catalogue"
-        }
-      ],
-      "confirmed_sources": [],
-      "catalogue_row_number": "042",
-      "normalized_title": "nicole"
-    },
-    "mimmi:x innocent 343p1v": {
-      "model": "mimmi",
-      "title": "NO.040 x Innocent 【343P1V】",
-      "publisher": null,
-      "issue_number": null,
-      "date": null,
-      "sources": [
-        {
-          "url": "https://www.cosmiao.info/mimmi/",
-          "tier": "third_party_catalogue"
-        },
-        {
-          "url": "https://www.miaohuaying.com/mimmi/",
-          "tier": "third_party_catalogue"
-        },
-        {
-          "url": "https://www.miaojishe.com/mimmi/",
-          "tier": "third_party_catalogue"
-        }
-      ],
-      "confirmed_sources": [],
-      "catalogue_row_number": "040",
-      "normalized_title": "x innocent 343p1v"
-    },
-    "mimmi:tinnitus": {
-      "model": "mimmi",
-      "title": "NO.024 Tinnitus 【33P】",
-      "publisher": null,
-      "issue_number": null,
-      "date": null,
-      "sources": [
-        {
-          "url": "https://www.cosmiao.info/mimmi/",
-          "tier": "third_party_catalogue"
-        },
-        {
-          "url": "https://www.miaohuaying.com/mimmi/",
-          "tier": "third_party_catalogue"
-        }
-      ],
-      "confirmed_sources": [],
-      "catalogue_row_number": "024",
-      "normalized_title": "tinnitus"
-    },
-    "mimmi:azur lane ijn atago takao i": {
-      "model": "mimmi",
-      "title": "NO.003 Azur Lane IJN Atago & Takao i 【120P】",
-      "publisher": null,
-      "issue_number": null,
-      "date": null,
-      "sources": [
-        {
-          "url": "https://www.cosmiao.info/mimmi/",
-          "tier": "third_party_catalogue"
-        },
-        {
-          "url": "https://www.miaohuaying.com/mimmi/",
-          "tier": "third_party_catalogue"
-        }
-      ],
-      "confirmed_sources": [],
-      "catalogue_row_number": "003",
-      "normalized_title": "azur lane ijn atago takao i"
-    },
-    "mimmi:maruemon 마루에몽 maid mansion w2": {
-      "model": "mimmi",
-      "title": "NO.018 DJAWA Photo Maruemon (마루에몽) Maid Mansion W2 【122P】",
-      "publisher": "DJAWA",
-      "issue_number": null,
-      "date": null,
-      "sources": [
-        {
-          "url": "https://www.miaohuaying.com/mimmi/",
-          "tier": "third_party_catalogue"
-        }
-      ],
-      "confirmed_sources": [],
-      "catalogue_row_number": "018",
-      "normalized_title": "maruemon 마루에몽 maid mansion w2"
-    },
-    "mimmi:作品编号38 kitsune miko ver b": {
-      "model": "mimmi",
-      "title": "作品编号38：(밈미) DJAWA Photo Kitsune Miko Ver B",
-      "publisher": "DJAWA",
-      "issue_number": null,
-      "date": null,
-      "sources": [
-        {
-          "url": "https://www.miaojishe.com/mimmi/",
-          "tier": "third_party_catalogue"
-        }
-      ],
-      "confirmed_sources": [],
-      "catalogue_row_number": null,
-      "normalized_title": "作品编号38 kitsune miko ver b"
-    },
-    "mimmi:作品编号31 ceyatic pop kitty party": {
-      "model": "mimmi",
-      "title": "作品编号31：DJAWA Photo (밈미) × Ceyatic Pop Kitty Party",
-      "publisher": "DJAWA",
-      "issue_number": null,
-      "date": null,
-      "sources": [
-        {
-          "url": "https://www.miaojishe.com/mimmi/",
-          "tier": "third_party_catalogue"
-        }
-      ],
-      "confirmed_sources": [],
-      "catalogue_row_number": null,
-      "normalized_title": "作品编号31 ceyatic pop kitty party"
     }
   },
   "rejected_candidates": {
@@ -4171,13 +4019,344 @@
       "catalogue_row_number": "012",
       "normalized_title": "vol 639",
       "reason": "existing_issue"
+    },
+    "mimmi:x innocent part 2 139p1v": {
+      "model": "mimmi",
+      "title": "NO.043 x Innocent Part 2 【139P1V】",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        },
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        },
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "043",
+      "normalized_title": "x innocent part 2",
+      "reason": "existing_title"
+    },
+    "mimmi:nicole": {
+      "model": "mimmi",
+      "title": "NO.042 Nicole 【54P】",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "042",
+      "normalized_title": "nicole",
+      "reason": "existing_title"
+    },
+    "mimmi:x innocent 343p1v": {
+      "model": "mimmi",
+      "title": "NO.040 x Innocent 【343P1V】",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        },
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        },
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "040",
+      "normalized_title": "x innocent",
+      "reason": "ambiguous_edition"
+    },
+    "mimmi:azur lane ijn atago takao i": {
+      "model": "mimmi",
+      "title": "NO.003 Azur Lane IJN Atago & Takao i 【120P】",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        },
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "003",
+      "normalized_title": "azur lane ijn atago takao i",
+      "reason": "ambiguous_edition"
+    },
+    "mimmi:maruemon 마루에몽 maid mansion w2": {
+      "model": "mimmi",
+      "title": "NO.018 DJAWA Photo Maruemon (마루에몽) Maid Mansion W2 【122P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "018",
+      "normalized_title": "maruemon maid mansion w2",
+      "reason": "existing_title"
+    },
+    "mimmi:作品编号38 kitsune miko ver b": {
+      "model": "mimmi",
+      "title": "作品编号38：(밈미) DJAWA Photo Kitsune Miko Ver B",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "38",
+      "normalized_title": "kitsune miko ver b",
+      "reason": "existing_title"
+    },
+    "mimmi:作品编号31 ceyatic pop kitty party": {
+      "model": "mimmi",
+      "title": "作品编号31：DJAWA Photo (밈미) × Ceyatic Pop Kitty Party",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "31",
+      "normalized_title": "ceyatic pop kitty party",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.043 x Innocent Part 2 【139P1V】": {
+      "model": "mimmi",
+      "title": "NO.043 x Innocent Part 2 【139P1V】",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "043",
+      "normalized_title": "x innocent part 2",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.042 Nicole 【54P】": {
+      "model": "mimmi",
+      "title": "NO.042 Nicole 【54P】",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "042",
+      "normalized_title": "nicole",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.040 x Innocent 【343P1V】": {
+      "model": "mimmi",
+      "title": "NO.040 x Innocent 【343P1V】",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "040",
+      "normalized_title": "x innocent",
+      "reason": "ambiguous_edition"
+    },
+    "mimmi:NO.003 Azur Lane IJN Atago & Takao i 【120P】": {
+      "model": "mimmi",
+      "title": "NO.003 Azur Lane IJN Atago & Takao i 【120P】",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "003",
+      "normalized_title": "azur lane ijn atago takao i",
+      "reason": "ambiguous_edition"
+    },
+    "mimmi:NO.043 (밈미) x Innocent Part 2 【139P1V】": {
+      "model": "mimmi",
+      "title": "NO.043 (밈미) x Innocent Part 2 【139P1V】",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "043",
+      "normalized_title": "x innocent part 2",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.040 (밈미) x Innocent 【343P1V】": {
+      "model": "mimmi",
+      "title": "NO.040 (밈미) x Innocent 【343P1V】",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "040",
+      "normalized_title": "x innocent",
+      "reason": "ambiguous_edition"
+    },
+    "mimmi:NO.018 DJAWA Photo Maruemon (마루에몽) Maid Mansion W2 【122P】": {
+      "model": "mimmi",
+      "title": "NO.018 DJAWA Photo Maruemon (마루에몽) Maid Mansion W2 【122P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "018",
+      "normalized_title": "maruemon maid mansion w2",
+      "reason": "existing_title"
+    },
+    "mimmi:NO.003 [DJAWA]Azur Lane IJN Atago & Takao i 【120P】": {
+      "model": "mimmi",
+      "title": "NO.003 [DJAWA]Azur Lane IJN Atago & Takao i 【120P】",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "003",
+      "normalized_title": "azur lane ijn atago takao i",
+      "reason": "ambiguous_edition"
+    },
+    "mimmi:作品编号38：(밈미) DJAWA Photo Kitsune Miko Ver B": {
+      "model": "mimmi",
+      "title": "作品编号38：(밈미) DJAWA Photo Kitsune Miko Ver B",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "38",
+      "normalized_title": "kitsune miko ver b",
+      "reason": "existing_title"
+    },
+    "mimmi:作品编号31：DJAWA Photo (밈미) × Ceyatic Pop Kitty Party": {
+      "model": "mimmi",
+      "title": "作品编号31：DJAWA Photo (밈미) × Ceyatic Pop Kitty Party",
+      "publisher": "DJAWA",
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.miaojishe.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "31",
+      "normalized_title": "ceyatic pop kitty party",
+      "reason": "existing_title"
+    },
+    "mimmi:tinnitus": {
+      "model": "mimmi",
+      "title": "NO.024 Tinnitus 【33P】",
+      "publisher": null,
+      "issue_number": null,
+      "date": null,
+      "sources": [
+        {
+          "url": "https://www.cosmiao.info/mimmi/",
+          "tier": "third_party_catalogue"
+        },
+        {
+          "url": "https://www.miaohuaying.com/mimmi/",
+          "tier": "third_party_catalogue"
+        }
+      ],
+      "confirmed_sources": [],
+      "catalogue_row_number": "024",
+      "normalized_title": "tinnitus",
+      "reason": "ambiguous_short_alias",
+      "possible_candidate": "mimmi:tinnitus hi it s me"
     }
   },
   "api_cache": {},
   "stages": [
     {
       "stage": 1,
-      "new_candidates": 8,
+      "new_candidates": 0,
       "search_attempts": 48,
       "search_requests": 0,
       "internal_search_requests": 12,
@@ -4188,7 +4367,7 @@
     {
       "stage": 2,
       "new_candidates": 0,
-      "search_attempts": 14,
+      "search_attempts": 7,
       "search_requests": 0,
       "internal_search_requests": 12,
       "new_domains": 0,
@@ -4198,23 +4377,23 @@
     {
       "stage": 3,
       "new_candidates": 0,
-      "search_attempts": 14,
+      "search_attempts": 7,
       "search_requests": 0,
-      "internal_search_requests": 12,
+      "internal_search_requests": 8,
       "new_domains": 0,
       "new_confirmed": 0,
       "new_photos": 0
     }
   ],
   "summary": {
-    "new_candidates": 8,
+    "new_candidates": 0,
     "new_confirmed": 0,
     "new_candidates_confirmed": 0,
     "new_photos": 0,
-    "known_candidates": 14,
+    "known_candidates": 6,
     "by_model": {
       "mimmi": {
-        "remaining_candidates": 14,
+        "remaining_candidates": 6,
         "confirmed": 0,
         "new_photos": 0,
         "alias_hits": {
@@ -4241,12 +4420,11 @@
       }
     },
     "refinement": {
-      "mimmi:not_title": 12,
-      "mimmi:existing_title": 201,
-      "mimmi:existing_issue": 31,
-      "mimmi:ambiguous_edition": 6,
-      "yui:not_title": 3,
-      "yui:existing_issue": 3
+      "mimmi:existing_title": 161,
+      "mimmi:ambiguous_edition": 11,
+      "mimmi:existing_issue": 24,
+      "yui:existing_issue": 2,
+      "mimmi:ambiguous_short_alias": 1
     },
     "api": {
       "provider": null,
@@ -4258,13 +4436,14 @@
       "cache_entries": 0
     },
     "status": {
-      "ok": 74,
+      "ok": 69,
       "http_503": 1,
       "http_301": 1,
       "access_boundary": 1,
       "http_404": 1,
       "network_error": 1,
-      "robots_denied": 1
+      "robots_denied": 1,
+      "http_403": 1
     }
   }
 }
