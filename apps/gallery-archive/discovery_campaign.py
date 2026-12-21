@@ -41,12 +41,21 @@ class Markup(HTMLParser):
         self.stack = []
         self.rows = []
         self.links = []
+        self.forms = []
+        self.form = None
         self.feed(html)
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag=='form': self.form={'attrs':attrs,'controls':[],'unsafe':False}
+        if self.form is not None:
+            if any(k in attrs for k in ('formaction','formmethod','onsubmit')): self.form['unsafe']=True
+            if tag in ('input','select','textarea') and attrs.get('name') and 'disabled' not in attrs:
+                self.form['controls'].append((tag,attrs))
         if tag not in {'img','meta','link','input','br','hr','source','wbr','area','embed','param','col','base'}:
             self.stack.append([tag, attrs, []])
     def handle_endtag(self, tag):
+        if tag=='form' and self.form is not None:
+            self.forms.append(self.form); self.form=None
         idx = next((i for i in range(len(self.stack)-1,-1,-1) if self.stack[i][0] == tag), None)
         if idx is None: return
         while len(self.stack)>idx:
@@ -108,6 +117,9 @@ class Reader:
         self.blocked=set()
         self.status=Counter()
         self.search_http=0
+        self.internal_http=0
+        self.forms_by_model={}
+        self.search_denied=False
     def raw(self,url,html=True):
         host=urlsplit(url).hostname
         if host in self.blocked: return None
@@ -141,9 +153,40 @@ class Reader:
         if not self.robots[p.hostname].can_fetch(AGENT,url): self.status['robots_denied']+=1; return None
         time.sleep(1)
         return self.raw(url)
+    def register_forms(self,model,url,html):
+        for f in Markup(html).forms:
+            attrs=f['attrs']; controls=f['controls']
+            if f['unsafe'] or attrs.get('method','get').lower()!='get' or len(controls)!=1: continue
+            tag,control=controls[0]; name=control['name']; kind=control.get('type','text').lower()
+            if tag!='input' or kind not in ('text','search') or not re.fullmatch(r'[\w-]{1,40}',name): continue
+            if kind!='search' and name.lower() not in ('q','s','search','query','keyword','keywords'): continue
+            action=urljoin(url,attrs.get('action') or url); p=urlsplit(action)
+            if p.scheme!='https' or p.hostname!=urlsplit(url).hostname or p.query or p.username or p.password: continue
+            pair=(action,name)
+            rows=self.forms_by_model.setdefault(model,[])
+            if pair not in rows: rows.append(pair)
+    def internal_search(self,model,query):
+        results=[]
+        for action,name in self.forms_by_model.get(model,[])[:2]:
+            url=action+'?'+urlencode({name:query}); host=urlsplit(url).hostname
+            before=self.status.copy()
+            html=self.get(url,{host})
+            # Count only a request sent, not a preflight denial.
+            delta=self.status-before
+            if any(k not in ('robots_denied',) for k in delta): self.internal_http+=1
+            if not html: continue
+            for href,title,_ in Markup(html).links:
+                link=urljoin(action,href); p=urlsplit(link)
+                if p.scheme=='https' and p.hostname==host and p.path not in ('/',urlsplit(action).path):
+                    if any(t in norm(title) for t in norm(query).split() if len(t)>=4): results.append((link,title))
+        return list(dict.fromkeys(results))[:10]
     def search(self,query):
+        if self.search_denied: return []
+        before=self.status['robots_denied']
         html=self.get('https://www.bing.com/search?'+urlencode({'q':query}),{'www.bing.com'})
-        if not html: return []
+        if not html:
+            if self.status['robots_denied']>before: self.search_denied=True
+            return []
         results=[]
         for href,title,in_heading in Markup(html).links:
             if not in_heading: continue
@@ -173,12 +216,14 @@ def run(names, known, sources, reader, previous=None, budget=48):
         before=set(candidates); before_hosts=set(seen_hosts); requests=0
         before_confirmed={k for k,v in candidates.items() if v['confirmed_sources']}
         before_http=getattr(reader,'search_http',None)
+        before_internal=getattr(reader,'internal_http',0)
         if depth==1:
             for src in sources:
                 m=src['model']; url=src['url']; host=urlsplit(url).hostname
                 html=reader.get(url,{host}); visited.add(url)
                 if not html: continue
                 seen_hosts.add(host)
+                if src['tier'] in TRUSTED and hasattr(reader,'register_forms'): reader.register_forms(m,url,html)
                 for title in extract(html,names[m],src.get('mode')=='portfolio'):
                     record(m,title,url,src['tier'])
             queues={m:model_queries(ns) for m,ns in names.items()}
@@ -196,7 +241,10 @@ def run(names, known, sources, reader, previous=None, budget=48):
                 q=queue.pop(0); qkey=(m,q)
                 if qkey in queries_seen: continue
                 queries_seen.add(qkey); requests+=1
-                for url,title in reader.search(q):
+                hits=reader.search(q)
+                if not hits and hasattr(reader,'internal_search') and reader.internal_http-before_internal<12:
+                    hits=reader.internal_search(m,q)
+                for url,title in hits:
                     host=urlsplit(url).hostname
                     if host not in trusted[m]: continue
                     if url in visited: continue
@@ -206,7 +254,7 @@ def run(names, known, sources, reader, previous=None, budget=48):
                     seen_hosts.add(host)
                     for observed in extract(html,names[m],confirmed_only=True):
                         record(m,observed,url,'verified_public_page',confirmed=True)
-        stages.append({'stage':depth,'new_candidates':len(set(candidates)-before),'search_attempts':requests,'search_requests':requests if before_http is None else reader.search_http-before_http,'new_domains':len(seen_hosts-before_hosts),'new_confirmed':len({k for k,v in candidates.items() if v['confirmed_sources']}-before_confirmed),'new_photos':0})
+        stages.append({'stage':depth,'new_candidates':len(set(candidates)-before),'search_attempts':requests,'search_requests':requests if before_http is None else reader.search_http-before_http,'internal_search_requests':getattr(reader,'internal_http',0)-before_internal,'new_domains':len(seen_hosts-before_hosts),'new_confirmed':len({k for k,v in candidates.items() if v['confirmed_sources']}-before_confirmed),'new_photos':0})
     confirmed={k for k,v in candidates.items() if v['confirmed_sources']}
     return {'schema_version':1,'candidates':candidates,'stages':stages,'summary':{'new_candidates':len(set(candidates)-initial),'new_confirmed':len(confirmed-confirmed_before),'new_candidates_confirmed':len((set(candidates)-initial)&confirmed),'new_photos':0,'known_candidates':len(candidates),'status':dict(reader.status)}}
 
