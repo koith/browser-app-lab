@@ -27,6 +27,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       live: ${{ steps.request.outputs.live }}
+      discovery: ${{ steps.request.outputs.discovery }}
     steps:
       - uses: actions/checkout@v4
         if: github.event_name == 'push'
@@ -40,11 +41,16 @@ jobs:
           BEFORE: ${{ github.event.before }}
         run: |
           echo "live=false" >> "$GITHUB_OUTPUT"
+          echo "discovery=false" >> "$GITHUB_OUTPUT"
           if [ "$EVENT" != push ]; then exit 0; fi
           git fetch --depth=1 origin "$BEFORE"
           if git diff --name-only "$BEFORE" HEAD -- 'apps/gallery-archive/verification/permitted-source-run-request.json' | grep -Fxq 'apps/gallery-archive/verification/permitted-source-run-request.json'; then
             python -c 'import json; from datetime import datetime; d=json.load(open("apps/gallery-archive/verification/permitted-source-run-request.json")); assert datetime.fromisoformat(d["requested_at"].replace("Z","+00:00")).tzinfo is not None'
-            echo "live=true" >> "$GITHUB_OUTPUT"
+            if python -c 'import json,sys; sys.exit(json.load(open("apps/gallery-archive/verification/permitted-source-run-request.json")).get("mode")!="discovery")'; then
+              echo "discovery=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "live=true" >> "$GITHUB_OUTPUT"
+            fi
           fi
   permitted_source_stage:
     needs: request_gate
@@ -332,5 +338,60 @@ jobs:
           git add docs/gallery-archive/official-reverse-checkpoint.json
           if ! git diff --cached --quiet; then
             git commit -m "checkpoint(gallery): continue official reverse queue"
+            git push origin HEAD:main
+          fi
+
+  discovery_stage:
+    needs: request_gate
+    if: github.event_name == 'pull_request' || needs.request_gate.outputs.discovery == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    concurrency:
+      group: gallery-discovery-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            apps/gallery-archive/discovery_campaign.py
+            apps/gallery-archive/test_discovery_campaign.py
+            apps/gallery-archive/source-names.json
+            apps/gallery-archive/global_source_registry.json
+            apps/mimmi-gallery/public-work-pages.json
+            apps/mimmi-gallery/stored-albums.json
+            apps/mimmi-gallery/owner-index.json
+            apps/yui-gallery/public-work-pages.json
+            apps/yui-gallery/stored-albums.json
+            apps/yui-gallery/owner-index.json
+            docs/gallery-archive/discovery-candidates.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Discovery without an existing album and three-round regression
+        run: cd apps/gallery-archive && python -m unittest -v test_discovery_campaign
+      - name: Public catalogue metadata discovery
+        if: needs.request_gate.outputs.discovery == 'true' && github.ref == 'refs/heads/main'
+        run: |
+          git fetch origin main
+          git merge --ff-only origin/main
+          python apps/gallery-archive/discovery_campaign.py --previous docs/gallery-archive/discovery-candidates.json --out "$RUNNER_TEMP/discovery-candidates.json"
+      - uses: actions/upload-artifact@v4
+        if: needs.request_gate.outputs.discovery == 'true'
+        with:
+          name: discovery-candidates
+          path: ${{ runner.temp }}/discovery-candidates.json
+      - name: Persist discovery metadata, not photographs
+        if: needs.request_gate.outputs.discovery == 'true' && github.ref == 'refs/heads/main'
+        run: |
+          cp "$RUNNER_TEMP/discovery-candidates.json" docs/gallery-archive/discovery-candidates.json
+          git config user.name "gallery-checkpoint[bot]"
+          git config user.email "gallery-checkpoint[bot]@users.noreply.github.com"
+          git add docs/gallery-archive/discovery-candidates.json
+          if ! git diff --cached --quiet; then
+            git commit -m "checkpoint(gallery): persist public catalogue discovery"
+            git pull --rebase origin main
             git push origin HEAD:main
           fi

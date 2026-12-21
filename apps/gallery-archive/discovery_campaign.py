@@ -1,0 +1,237 @@
+"""Bounded public catalogue metadata discovery. Never loads images or archives."""
+import argparse
+import base64
+import json
+import re
+import time
+import unicodedata
+from collections import Counter
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlencode, urlsplit, urljoin, parse_qs
+from urllib.request import Request, build_opener, HTTPRedirectHandler
+from urllib.error import HTTPError, URLError
+from urllib.robotparser import RobotFileParser
+
+ROOT = Path(__file__).resolve().parent
+TERMS = ('화보', '写真', 'photobook', 'グラビア')
+AGENT = 'PublicCatalogueMetadata/1.0'
+LIMIT = 2_000_000
+TRUSTED = {'official', 'public_profile', 'press'}
+
+
+def norm(text):
+    return ' '.join(re.findall(r'\w+', unicodedata.normalize('NFKC', text).casefold()))
+
+
+def model_queries(names):
+    return list(dict.fromkeys(f'"{name}" {word}' for word in TERMS for name in names))
+
+
+def identity(text, names):
+    value = norm(text)
+    # A short, ambiguous alias alone is not enough to attribute a work.
+    return any(re.search(r'(?<!\w)' + re.escape(norm(n)) + r'(?!\w)', value)
+               if n.isascii() else norm(n) in value for n in names if len(norm(n)) >= 3)
+
+
+class Markup(HTMLParser):
+    def __init__(self, html):
+        super().__init__(convert_charrefs=True)
+        self.stack = []
+        self.rows = []
+        self.links = []
+        self.feed(html)
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag not in {'img','meta','link','input','br','hr','source','wbr','area','embed','param','col','base'}:
+            self.stack.append([tag, attrs, []])
+    def handle_endtag(self, tag):
+        idx = next((i for i in range(len(self.stack)-1,-1,-1) if self.stack[i][0] == tag), None)
+        if idx is None: return
+        while len(self.stack)>idx:
+            t,a,parts = self.stack.pop()
+            txt = ' '.join(' '.join(parts).split())
+            if t in {'h1','h2','h3','li','p','tr','blockquote','title'} and txt:
+                self.rows.append((t,txt))
+            if t=='a' and txt and a.get('href'):
+                self.links.append((a['href'],txt,any(x[0]=='h2' for x in self.stack)))
+            if self.stack and t not in {'script','style','nav','footer'}:
+                self.stack[-1][2].append(txt)
+    def handle_data(self, data):
+        if self.stack and not any(x[0] in {'script','style','nav','footer','noscript'} for x in self.stack):
+            self.stack[-1][2].append(data)
+
+
+def metadata(title):
+    number = re.search(r'(?i)\b(?:vol(?:ume)?\.?|no\.?|issue)\s*[-:#]?\s*(\d{1,5})',title)
+    date = re.search(r'\b(20\d\d[-./]\d{1,2}[-./]\d{1,2})\b',title)
+    publisher = re.search(r'(?i)\b(DJAWA|ArtGravia|Cream\s*Soda|MAXIM|CRAZY\s*GIANT)\b',title)
+    return {'publisher':publisher[0] if publisher else None,
+            'issue_number':number[1] if number else None,
+            'date':date[1] if date else None}
+
+
+def work_key(title,names):
+    value = norm(title)
+    for name in sorted(names,key=len,reverse=True):
+        value = re.sub(r'(?<!\w)'+re.escape(norm(name))+r'(?!\w)',' ',value)
+    value = re.sub(r'\b(?:public|samples?|preview|photos?|photobook|gallery)\b',' ',value)
+    return ' '.join(value.split())
+
+
+def extract(html, model_names, portfolio=False, confirmed_only=False):
+    page = Markup(html)
+    tags={'h1','h2','title'} if confirmed_only else {'h1','h2','h3','li','tr','blockquote','p'}
+    rows = [text for tag,text in page.rows if tag in tags]
+    if portfolio:
+        rows += [title for url,title,_ in page.links if '/portfolio/' in url]
+    out = []
+    for title in rows:
+        if not 6 <= len(title) <= 180 or not identity(title,model_names): continue
+        # Only explicit work-like evidence, not generic profiles or news prose.
+        if not (metadata(title)['issue_number'] or re.search(r'(?i)photobook|写真|화보|グラビア|DJAWA|ArtGravia|Cream\s*Soda|MAXIM|CRAZY\s*GIANT',title)):
+            continue
+        if len(work_key(title,model_names)) >= 5:
+            out.append(title)
+    return list(dict.fromkeys(out))
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self,*args,**kwargs): return None
+
+
+class Reader:
+    def __init__(self):
+        self.opener=build_opener(NoRedirect())
+        self.robots={}
+        self.blocked=set()
+        self.status=Counter()
+        self.search_http=0
+    def raw(self,url,html=True):
+        host=urlsplit(url).hostname
+        if host in self.blocked: return None
+        if host=='www.bing.com' and urlsplit(url).path=='/search': self.search_http+=1
+        try:
+            with self.opener.open(Request(url,headers={'User-Agent':AGENT,'Accept':'text/html' if html else 'text/plain'}),timeout=10) as r:
+                if html and 'html' not in r.headers.get('Content-Type','').lower():
+                    self.status['not_html']+=1; return None
+                data=r.read(LIMIT+1)
+                if len(data)>LIMIT: self.status['oversized']+=1; return None
+                text=data.decode(r.headers.get_content_charset() or 'utf-8',errors='replace')
+                if html and (re.search(r'<title>\s*(?:just a moment|access denied|security check|verify you are human|captcha)',text,re.I) or re.search(r'<(?:form|iframe)\b[^>]*(?:challenge-form|captcha)',text,re.I) or any(re.search(r'성인\s*인증|본인인증|로그인이 필요|로그인 후 이용|age verification|sign in to continue',t,re.I) for _,t in Markup(text).rows)):
+                    self.blocked.add(host); self.status['access_boundary']+=1; return None
+                self.status['ok']+=1
+                return text
+        except HTTPError as e:
+            self.status[f'http_{e.code}']+=1
+            if e.code in (401,403,429): self.blocked.add(host)
+        except (URLError,TimeoutError,OSError): self.status['network_error']+=1
+        return None
+    def get(self,url,allowed):
+        p=urlsplit(url)
+        if p.scheme!='https' or p.hostname not in allowed or p.username or p.password or p.port not in (None,443): return None
+        if re.search(r'\.(?:jpe?g|png|webp|gif|zip|rar|7z|mp4|pdf)(?:$|/)',p.path,re.I): return None
+        if p.hostname in self.blocked: return None
+        if p.hostname not in self.robots:
+            robots=self.raw(f'https://{p.hostname}/robots.txt',False)
+            # Fail closed if the site's rules cannot be read.
+            if robots is None: self.blocked.add(p.hostname); return None
+            parser=RobotFileParser(); parser.parse(robots.splitlines()); self.robots[p.hostname]=parser
+        if not self.robots[p.hostname].can_fetch(AGENT,url): self.status['robots_denied']+=1; return None
+        time.sleep(1)
+        return self.raw(url)
+    def search(self,query):
+        html=self.get('https://www.bing.com/search?'+urlencode({'q':query}),{'www.bing.com'})
+        if not html: return []
+        results=[]
+        for href,title,in_heading in Markup(html).links:
+            if not in_heading: continue
+            p=urlsplit(href)
+            if p.hostname in {'www.bing.com','bing.com'}:
+                enc=parse_qs(p.query).get('u',[''])[0]
+                if enc.startswith('a1'):
+                    try: href=base64.urlsafe_b64decode(enc[2:]+'='*(-len(enc[2:])%4)).decode()
+                    except (ValueError,UnicodeError): continue
+            if urlsplit(href).scheme=='https': results.append((href,title))
+        return list(dict.fromkeys(results))[:10]
+
+
+def run(names, known, sources, reader, previous=None, budget=48):
+    candidates=dict((previous or {}).get('candidates',{})); initial=set(candidates)
+    known_keys={m:{work_key(t,names[m]) for t in titles} for m,titles in known.items()}
+    trusted={m:{urlsplit(s['url']).hostname for s in sources if s['model']==m and s['tier'] in TRUSTED} for m in names}
+    stages=[]; queries_seen=set(); visited=set(); seen_hosts=set(); confirmed_before={k for k,v in candidates.items() if v.get('confirmed_sources')}
+    def record(m,title,url,tier,confirmed=False):
+        key=work_key(title,names[m]); cid=m+':'+key
+        if len(key)<5 or key in known_keys.get(m,set()): return
+        row=candidates.setdefault(cid,{'model':m,'title':title,**metadata(title),'sources':[],'confirmed_sources':[]})
+        evidence={'url':url,'tier':tier}
+        if evidence not in row['sources']: row['sources'].append(evidence)
+        if confirmed and url not in row['confirmed_sources']: row['confirmed_sources'].append(url)
+    for depth in range(1,4):
+        before=set(candidates); before_hosts=set(seen_hosts); requests=0
+        before_confirmed={k for k,v in candidates.items() if v['confirmed_sources']}
+        before_http=getattr(reader,'search_http',None)
+        if depth==1:
+            for src in sources:
+                m=src['model']; url=src['url']; host=urlsplit(url).hostname
+                html=reader.get(url,{host}); visited.add(url)
+                if not html: continue
+                seen_hosts.add(host)
+                for title in extract(html,names[m],src.get('mode')=='portfolio'):
+                    record(m,title,url,src['tier'])
+            queues={m:model_queries(ns) for m,ns in names.items()}
+        else:
+            queues={m:[] for m in names}
+            for row in candidates.values():
+                m=row['model']; title=row['title']
+                # Different forms on successive rounds; unknown titles are never
+                # required to match an existing album ID.
+                q=f'"{names[m][0]}" "{title}"' if depth==2 else f'"{title}" '+(row['publisher'] or names[m][-1])
+                queues[m].append(q)
+        while requests<budget and any(queues.values()):
+            for m,queue in queues.items():
+                if not queue or requests>=budget: continue
+                q=queue.pop(0); qkey=(m,q)
+                if qkey in queries_seen: continue
+                queries_seen.add(qkey); requests+=1
+                for url,title in reader.search(q):
+                    host=urlsplit(url).hostname
+                    if host not in trusted[m]: continue
+                    if url in visited: continue
+                    visited.add(url)
+                    html=reader.get(url,trusted[m])
+                    if not html: continue
+                    seen_hosts.add(host)
+                    for observed in extract(html,names[m],confirmed_only=True):
+                        record(m,observed,url,'verified_public_page',confirmed=True)
+        stages.append({'stage':depth,'new_candidates':len(set(candidates)-before),'search_attempts':requests,'search_requests':requests if before_http is None else reader.search_http-before_http,'new_domains':len(seen_hosts-before_hosts),'new_confirmed':len({k for k,v in candidates.items() if v['confirmed_sources']}-before_confirmed),'new_photos':0})
+    confirmed={k for k,v in candidates.items() if v['confirmed_sources']}
+    return {'schema_version':1,'candidates':candidates,'stages':stages,'summary':{'new_candidates':len(set(candidates)-initial),'new_confirmed':len(confirmed-confirmed_before),'new_candidates_confirmed':len((set(candidates)-initial)&confirmed),'new_photos':0,'known_candidates':len(candidates),'status':dict(reader.status)}}
+
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--previous',type=Path);p.add_argument('--budget',type=int,default=48);a=p.parse_args()
+    db=json.loads((ROOT/'source-names.json').read_text());names={m:[x['name'] for x in rows] for m,rows in db['model_names'].items()}
+    known={m:[] for m in names}
+    for m in names:
+        for file in ('stored-albums.json','public-work-pages.json','owner-index.json'):
+            path=ROOT.parent/f'{m}-gallery'/file
+            if path.exists(): known[m]+=[r['title'] for r in json.loads(path.read_text()).get('albums',[]) if r.get('title')]
+    for key,rows in db['works'].items(): known[key.split(':')[0]] += [x['name'] for x in rows]
+    sources=json.loads((ROOT/'global_source_registry.json').read_text())['sources']
+    # Existing independently recorded public publisher and press origins.
+    sources += [dict(model=m,tier=t,url=u,mode='reference') for m,t,u in (
+        ('mimmi','press','https://www.gosiweek.com/article/1065603550456241'),
+        ('mimmi','official','https://www.artgravia.com/'),
+        ('mimmi','official','https://www.cream-soda.co.kr/mimmi'),
+        ('yui','official','https://www.artgravia.com/'),
+    )]
+    prev=json.loads(a.previous.read_text()) if a.previous and a.previous.exists() else None
+    result=run(names,known,sources,Reader(),prev,a.budget)
+    a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+    assert json.loads(a.out.read_text())==result
+    print('DISCOVERY_RESULT',json.dumps({'stages':result['stages'],'summary':result['summary']},ensure_ascii=False),flush=True)
+
+if __name__=='__main__': main()
