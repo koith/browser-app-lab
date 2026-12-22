@@ -53,7 +53,9 @@
       "6e20864d3dedbd6150961869b07b65e3e5d6b1a1161f9c36f3a79c9ee1cfafb0",
       "6f8b2c87b091f18f09dbfe173087b63ea0df627bbc6413e04a402d331ec1325f",
       "70585dadaafd7ad29aff09fb6171cdb906f5e7d4fb8636dda490568b10f72970",
+      "707aebf77cb3f68bbc905620f1f111af3a3a1fbad10f83e121607cb5ce2bbe68",
       "7084e2f5ed3e851376f377c1c77fe72fa431bb117997d7a410f66f34f48bda80",
+      "72b368839a255159fb4f9e4c8a9cea79181cf64fd49bc7c8cfffe06af263c8cf",
       "72c879e36676ca32b64df95622e0adb711d71fb257ffd3705fccf12203afa6ac",
       "736306781f17556c9acea77b341f04de1ce91e4442931c73657769de0cb65347",
       "75e6a47835bda55a6dc28b2e61e9dce9557aaa8a14f14d69e31060468718640e",
@@ -87,6 +89,7 @@
       "b374b9800c724b228e1dfc0f40f2dea51e27542ddb212febd2d16cd3001ad6b6",
       "b39e553f54fca0a142f9832ce2b0aa36910470a82b87c0a010911430acc046ff",
       "b64f72aa699a68e1f1f08cc2416a5ac98a4fc6ee812b051eeb8153aff1aded0b",
+      "b7258312d4295fcb7ac092d8db83ffce88fef2a32a33d5511c4421aa36dcf268",
       "b7431a14d006160e6aaea94b2293f6209a1eb52d0853a0f103cc8e765ddd08dd",
       "b868234769976f800eb641a8cb187629a1e5c52da45a2b43fc32fd74df0e2b93",
       "b8892b5056d9d7cdc769dbb8f60343641dd91d3871a1962499aa3a3abacc6d96",
@@ -242,7 +245,10 @@
       "https://djawaphoto.com/wp-content/uploads/2026/09/sample_07-2.jpg",
       "https://djawaphoto.com/wp-content/uploads/2026/09/sample_cv3.jpg",
       "https://djawaphoto.com/wp-content/uploads/2026/09/sample_06-4.jpg",
-      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_02.jpg"
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_02.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_all.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_05.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2023/10/sample_03.jpg"
     ],
     "yui": []
   },
@@ -251,27 +257,6 @@
   ],
   "pending": {
     "mimmi": [
-      {
-        "model": "mimmi",
-        "album_id": "djawa-janus-scary-lantern-night",
-        "sha256": "707aebf77cb3f68bbc905620f1f111af3a3a1fbad10f83e121607cb5ce2bbe68",
-        "source": "https://djawaphoto.com/portfolio/janus-scary-lantern-night/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/10/sample_all.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-janus-scary-lantern-night",
-        "sha256": "72b368839a255159fb4f9e4c8a9cea79181cf64fd49bc7c8cfffe06af263c8cf",
-        "source": "https://djawaphoto.com/portfolio/janus-scary-lantern-night/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/10/sample_05.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-janus-scary-lantern-night",
-        "sha256": "b7258312d4295fcb7ac092d8db83ffce88fef2a32a33d5511c4421aa36dcf268",
-        "source": "https://djawaphoto.com/portfolio/janus-scary-lantern-night/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/10/sample_03.jpg"
-      },
       {
         "model": "mimmi",
         "album_id": "djawa-janus-scary-lantern-night",
