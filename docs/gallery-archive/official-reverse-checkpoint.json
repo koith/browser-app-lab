@@ -23,6 +23,7 @@
       "168302a92ce881fa6b49917de83bc92fb9cd8733766003e38514b863d88b2613",
       "17be2a695d8c70180a9ae02f36b7c5589d9d07215312aba8a40dd736f8c6cae2",
       "19747d0b4d37c703b2b93ea429ffd36832e2c9ce2b9bd61b84fe1f84c70b1238",
+      "1e840feed739a09c405bcd7d43bad67a0ddf9a7e9563d6cddecf130f6246db00",
       "219e76d12d06560b0e8c85ee20211f1d8307eae8643f7955043a663c55b080ca",
       "22d4ab1c4cbb3ecb6f88ce97fb98ecbdc106bbe95347d0d0bd7ace50a01bcd4e",
       "253e704e28235e861440f8323919340db236dabbbd6348ccc1af26a4e7d6a97f",
@@ -43,6 +44,7 @@
       "44eaf42efabc88e7ff8ba38dcaef34f2f40c7fa01d2a62f6af94a73cc1446c6d",
       "4540d75b495955bb44b428b84f900e5728c5653026a00fd2a43228b77bb2e265",
       "48f11bdc9c31fe5fbd2e3835a80bc9acf8c998056ed79b2804c943d93b0a270c",
+      "4bae689dfa5f7ce92e048e84d4d05472ef9de14f0e458597f7958c94a79932a1",
       "4cfec5432a1c2d095aa63acd2086e18908dd10a59c88e4d5f46515b3f16cc11a",
       "4ff0ffb1348ed3717bc498e66d592b9067e9ed6d1ee2ca1036da6eb5f40d25c4",
       "53a39824a3506bf8697705e40f91f7c488ef6fb17b1e23e0cd7dd3307cc71761",
@@ -52,6 +54,7 @@
       "5e79bb0d3d5d716d32f0cfba1f8d87230ce42eef417548d240cf19b5e31d4614",
       "6293f015395808655976a96d9d0721c410baefd7d5c7e3a8f195d37801a95ab3",
       "63f31f8ae7b274748032a0acb716a2df943aea5171518b8ae23c60f6320aba4f",
+      "6803d21c6c1ab749c9782fffc1432ba9bedb7c4846bece1a681655b945358637",
       "6bedafeb1d43a9b2eeed2beea1e9850899ee738db9bb961a35afb6a814df656c",
       "6d3d2e9e3101ad62a232f8de3e4dd155c52d838505037d3073f165c0756b0c04",
       "6d65a3b39d3055aaa0967d00513ddc0a451f887b18356a99ff7607246f3cf8b1",
@@ -272,7 +275,10 @@
       "https://djawaphoto.com/wp-content/uploads/2024/09/sample_04-8.jpg",
       "https://djawaphoto.com/wp-content/uploads/2024/09/sample_03-8.jpg",
       "https://djawaphoto.com/wp-content/uploads/2024/09/sample_11-1.jpg",
-      "https://djawaphoto.com/wp-content/uploads/2024/09/sample_06-7.jpg"
+      "https://djawaphoto.com/wp-content/uploads/2024/09/sample_06-7.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/09/sample_10-1.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/09/sample_02-8.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/09/sample_05-7.jpg"
     ],
     "yui": []
   },
@@ -281,27 +287,6 @@
   ],
   "pending": {
     "mimmi": [
-      {
-        "model": "mimmi",
-        "album_id": "djawa-le-malin-listless-lapin",
-        "sha256": "1e840feed739a09c405bcd7d43bad67a0ddf9a7e9563d6cddecf130f6246db00",
-        "source": "https://djawaphoto.com/portfolio/le-malin-listless-lapin/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/09/sample_10-1.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-le-malin-listless-lapin",
-        "sha256": "4bae689dfa5f7ce92e048e84d4d05472ef9de14f0e458597f7958c94a79932a1",
-        "source": "https://djawaphoto.com/portfolio/le-malin-listless-lapin/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/09/sample_02-8.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-le-malin-listless-lapin",
-        "sha256": "6803d21c6c1ab749c9782fffc1432ba9bedb7c4846bece1a681655b945358637",
-        "source": "https://djawaphoto.com/portfolio/le-malin-listless-lapin/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/09/sample_05-7.jpg"
-      },
       {
         "model": "mimmi",
         "album_id": "djawa-le-malin-listless-lapin",
