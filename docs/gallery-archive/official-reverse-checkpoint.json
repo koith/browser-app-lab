@@ -11,9 +11,11 @@
       "063633e9e709b9546404cf85feb1ef3c08cc4c8ed0dfcb99944f862af987b9b6",
       "07b287a348c6511c12eeac0ccf660b5b773553162189a518cbc57f93481912be",
       "084770f01fdd620315289201a6ec6f9a3b7c25fa6ef206619d6bc6bec4b41a95",
+      "08955a91bd103104549b48636b6aefcf4b1321cb427bca5d5d4907a3b0e11c54",
       "09bdbbc5a1e20cf0db7b1d42f478fed76a4805ed25bb1962acc3e842b67f89a7",
       "0b39dd9057126785d147df90d7ab56ca9c8c6f2cb7f2c701054f72c9a0e0f5df",
       "0bb44e599c43909aea9fb88d17b3cb7f890a80f43e8760be78b93e5b7407f464",
+      "0e59d2b60a1855b0c0919837d4a9bba3a33cce883fb430885fc84421192e1194",
       "0f4abcebf09d4c486f2fc15f750594247a1a79000a4738764a6f230c925f527c",
       "0fadc0878e18ad22cd513b4b28e94accf73391fb853bdb75176b54de66c3dcd2",
       "117341d1ca7436d944cfaacb5ac8fe2619f1979d3a0a7c1ee87d5382ec35bf27",
@@ -179,6 +181,7 @@
       "f86a3b386093e09b04cd85bd7fee58062f665ddb0a2ee2b4dc629d6f8f0bb089",
       "f8c65513c88d5128d3ec0536dfcd03b25b7e41f986d2264f22b76705daafb6fa",
       "f8e0847898dcf1beab6b1d8981dca8a8a5469e00ef7de9dd458007f1998efbec",
+      "f8e88006a2c0a8eb0e5af24dff13ac97dddfd86f5c482d52009a1496044f2546",
       "ff95754c16d088e31006d43e807e6b92141e34f2a21edd4e24039e58bd14c40f",
       "ffa1c3541a55e06b5106971aeafe6d3a4064df00f43daec82dd4cdf398f6f91d",
       "ffe413aff9037e81707b6e1bbb2da75b94b74be90abb326546afe5af32fc814c"
@@ -368,7 +371,10 @@
       "https://djawaphoto.com/wp-content/uploads/2024/08/sample_05.jpg",
       "https://djawaphoto.com/wp-content/uploads/2024/08/sample_cv1.jpg",
       "https://djawaphoto.com/wp-content/uploads/2024/08/sample_01.jpg",
-      "https://djawaphoto.com/wp-content/uploads/2024/08/sample_blur.jpg"
+      "https://djawaphoto.com/wp-content/uploads/2024/08/sample_blur.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/08/sample_02.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/08/sample_04-1.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/08/sample_cv.jpg"
     ],
     "yui": []
   },
@@ -377,27 +383,6 @@
   ],
   "pending": {
     "mimmi": [
-      {
-        "model": "mimmi",
-        "album_id": "djawa-my-summer-vacation-vol-3",
-        "sha256": "f8e88006a2c0a8eb0e5af24dff13ac97dddfd86f5c482d52009a1496044f2546",
-        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-3/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_02.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-my-summer-vacation-vol-4",
-        "sha256": "08955a91bd103104549b48636b6aefcf4b1321cb427bca5d5d4907a3b0e11c54",
-        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-4/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_04-1.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-my-summer-vacation-vol-4",
-        "sha256": "0e59d2b60a1855b0c0919837d4a9bba3a33cce883fb430885fc84421192e1194",
-        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-4/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/08/sample_cv.jpg"
-      },
       {
         "model": "mimmi",
         "album_id": "djawa-my-summer-vacation-vol-4",
