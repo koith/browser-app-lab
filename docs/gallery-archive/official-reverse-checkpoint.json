@@ -71,7 +71,9 @@
       "6293f015395808655976a96d9d0721c410baefd7d5c7e3a8f195d37801a95ab3",
       "63f31f8ae7b274748032a0acb716a2df943aea5171518b8ae23c60f6320aba4f",
       "663fbc5d3fdab62c750d81a9dee6553ffc3847b79a883bdfc2c7d56305db80b9",
+      "67a49351b60fc43620fdbd221a5641f7a4b2d2dc113b4fab4c00aa669ce44a9d",
       "6803d21c6c1ab749c9782fffc1432ba9bedb7c4846bece1a681655b945358637",
+      "6aa59e200054436afafe9af4723336648be714af1307d268c0dac95c1888b752",
       "6bedafeb1d43a9b2eeed2beea1e9850899ee738db9bb961a35afb6a814df656c",
       "6d3d2e9e3101ad62a232f8de3e4dd155c52d838505037d3073f165c0756b0c04",
       "6d555c7b012b5b883c89446aa0f78de47a0578229bf7d7ff2bb05374c8a507e8",
@@ -80,6 +82,7 @@
       "6d9473504749500d5b540168a9b4280801dfc78295dac54be595cd271541e33a",
       "6e0c3a6747703371bd95d7443a70dd2377f26b487ee7fbd9a59a513f62210cce",
       "6e20864d3dedbd6150961869b07b65e3e5d6b1a1161f9c36f3a79c9ee1cfafb0",
+      "6e8e9a5be6450316cc874a57e6ac53082e2663c5ae409ac518f7a48c4fdf6310",
       "6f8b2c87b091f18f09dbfe173087b63ea0df627bbc6413e04a402d331ec1325f",
       "70585dadaafd7ad29aff09fb6171cdb906f5e7d4fb8636dda490568b10f72970",
       "707aebf77cb3f68bbc905620f1f111af3a3a1fbad10f83e121607cb5ce2bbe68",
@@ -380,7 +383,10 @@
       "https://djawaphoto.com/wp-content/uploads/2024/08/sample_cv.jpg",
       "https://djawaphoto.com/wp-content/uploads/2024/08/sample_01-1.jpg",
       "https://djawaphoto.com/wp-content/uploads/2024/08/sample_02-1.jpg",
-      "https://djawaphoto.com/wp-content/uploads/2024/08/sample_03-1.jpg"
+      "https://djawaphoto.com/wp-content/uploads/2024/08/sample_03-1.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2025/07/sample_01-3.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2025/07/sample_cv1.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2025/07/sample_b02.jpg"
     ],
     "yui": []
   },
@@ -389,27 +395,6 @@
   ],
   "pending": {
     "mimmi": [
-      {
-        "model": "mimmi",
-        "album_id": "djawa-my-summer-vacation-vol-5",
-        "sha256": "67a49351b60fc43620fdbd221a5641f7a4b2d2dc113b4fab4c00aa669ce44a9d",
-        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-5/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/07/sample_01-3.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-my-summer-vacation-vol-5",
-        "sha256": "6aa59e200054436afafe9af4723336648be714af1307d268c0dac95c1888b752",
-        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-5/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/07/sample_cv1.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-my-summer-vacation-vol-5",
-        "sha256": "6e8e9a5be6450316cc874a57e6ac53082e2663c5ae409ac518f7a48c4fdf6310",
-        "source": "https://djawaphoto.com/portfolio/my-summer-vacation-vol-5/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2025/07/sample_b02.jpg"
-      },
       {
         "model": "mimmi",
         "album_id": "djawa-my-summer-vacation-vol-5",
