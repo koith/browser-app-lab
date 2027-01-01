@@ -5,6 +5,7 @@
       "01493331d721bbf019b41279303b336488d0d2c1ee56594846242e96df30cb6b",
       "02ec9c7533026aa8841a0fccbec28b2b39ef17788154f6d8132e9432172f354d",
       "03343f742a1b8264ce60a241a5407febe3ee17ca9673720c84ecce7fe6f60d6a",
+      "04fc50cbed1313edb808f1ff399d78e59669bf99efb4806736e6c4b175a09cd0",
       "0522c9fc58b60f22a5b4e328eaec72823691c416e767b086d961f3f92a55cf7a",
       "05e67dd0f8deb77128d1db21ad0b8ded5fd84084f3b619f04a7733487fc0e730",
       "05e9243308d86200c57dbc33432733e26e70eef211eb3d5043ed3e599788169a",
@@ -22,6 +23,7 @@
       "0fadc0878e18ad22cd513b4b28e94accf73391fb853bdb75176b54de66c3dcd2",
       "117341d1ca7436d944cfaacb5ac8fe2619f1979d3a0a7c1ee87d5382ec35bf27",
       "12591e360d673f5c57fbc95855629ca33f65d9c0e4ba313958cb970e133101a0",
+      "12ce04cc42b4b5939fd1265f76ca903a9e5e6dcdb579b38f3f2513b394bd2135",
       "13269d43c2ae3891fec593a115610d1f21780cde48e0c35d0399aab6a68b558a",
       "141624a15e29ef83c0e7bb015ed614947ffcf0ceb690bbcdde36cd4f3d44db03",
       "15be8810cc52b860bdbec0b31a7e0e62c5678fadcdcc41205b151d15dc3f0321",
@@ -212,6 +214,7 @@
       "e9c69a9f53c632c10b83ffddd312d9d08e42e79a823ab3be4a466681e1645d97",
       "e9ddaa0fd25f20538dc5a968785752c2fbaac3f039e899f3aee9242655ec55b8",
       "ea862755f47b441b825ea5d3b673b63aa18ba6761699588762a34cfffaf16fd1",
+      "ecce384877097200d3b253f70d1d1261c30aed92541589781d52d68e59f40513",
       "ee5d4f541dad6af714c5464d821dd28f19fb83c6710b7e0765e84cb0f29cd1b7",
       "ef195151423d9563790b21e960d8b489c2720ebae647523b4eb11fdcea6a75f8",
       "efef2df29f1dc132cf50909b0e0fd2d8751b957d068215e85671da0495029549",
@@ -464,7 +467,10 @@
       "https://djawaphoto.com/wp-content/uploads/2023/07/sample_03-1.jpg",
       "https://djawaphoto.com/wp-content/uploads/2023/07/sample_cv-2.jpg",
       "https://djawaphoto.com/wp-content/uploads/2023/07/sample_05-2.jpg",
-      "https://djawaphoto.com/wp-content/uploads/2023/06/sample_cv1-1.jpg"
+      "https://djawaphoto.com/wp-content/uploads/2023/06/sample_cv1-1.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2023/06/sample_cv2-1.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/12/sample_07-3.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/12/sample_06-4.jpg"
     ],
     "yui": []
   },
@@ -473,27 +479,6 @@
   ],
   "pending": {
     "mimmi": [
-      {
-        "model": "mimmi",
-        "album_id": "djawa-pop-kitty-party",
-        "sha256": "ecce384877097200d3b253f70d1d1261c30aed92541589781d52d68e59f40513",
-        "source": "https://djawaphoto.com/portfolio/pop-kitty-party/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2023/06/sample_cv2-1.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-rei-beyond-the-heart",
-        "sha256": "04fc50cbed1313edb808f1ff399d78e59669bf99efb4806736e6c4b175a09cd0",
-        "source": "https://djawaphoto.com/portfolio/rei-beyond-the-heart/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_07-3.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-rei-beyond-the-heart",
-        "sha256": "12ce04cc42b4b5939fd1265f76ca903a9e5e6dcdb579b38f3f2513b394bd2135",
-        "source": "https://djawaphoto.com/portfolio/rei-beyond-the-heart/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_06-4.jpg"
-      },
       {
         "model": "mimmi",
         "album_id": "djawa-rei-beyond-the-heart",
