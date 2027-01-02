@@ -181,12 +181,15 @@
       "b7431a14d006160e6aaea94b2293f6209a1eb52d0853a0f103cc8e765ddd08dd",
       "b868234769976f800eb641a8cb187629a1e5c52da45a2b43fc32fd74df0e2b93",
       "b8892b5056d9d7cdc769dbb8f60343641dd91d3871a1962499aa3a3abacc6d96",
+      "bc29ad07298a67d03acdba7b2712c2d8fe0b6ab2274ac68ff639a1611a71b5d8",
       "bc4d25460af76b6ff164e7ac01ee7db461f1f5af9db7074fb5971fcf320dc835",
+      "bc8ff6bb4baf19f990ce2179cf717217aacf1d9e6f69adb9815b5331da6e9747",
       "bcae0de17c9bdca756c6eaf58944c3c7a17b0b78324341a511f7b0b2205bb53b",
       "bd197fcf8fb516da2e309f0dc5584a48c0b5cd0987abee7da010abf53e8396d2",
       "bd31f08acde009ebfdd6b27a272e4020a1fb18409c9d9840cf061df00d4b5cee",
       "beb8fcd988e1c0a655c96931d487ddf713c0984a319848d882f821da3bf27943",
       "c1aee19fccc0998bbd712d48d93b149d733cfb74b482c7123d4b94b8dc7daa8b",
+      "c23ff76a763ac4e140e609187720ae1847c61ac9edbf667f42234f9d87720c61",
       "c3bacf5ae2fe3f26654b03f4c41110f3013a6587232e59efdf0d9e7f27f2720e",
       "c618ebd07000745554b9870be2accf5144948610dd38811f692aa1f48e74c778",
       "c77df28d805f03dce1dab6983c9a805cd433c327f6845187458be970ff2ffa51",
@@ -482,7 +485,10 @@
       "https://djawaphoto.com/wp-content/uploads/2024/12/sample_12-2.jpg",
       "https://djawaphoto.com/wp-content/uploads/2024/12/sample_05-4.jpg",
       "https://djawaphoto.com/wp-content/uploads/2024/12/sample_11-2.jpg",
-      "https://djawaphoto.com/wp-content/uploads/2024/12/sample_08-3.jpg"
+      "https://djawaphoto.com/wp-content/uploads/2024/12/sample_08-3.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/12/sample_01-4.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/12/sample_13-1.jpg",
+      "https://djawaphoto.com/wp-content/uploads/2024/12/sample_15-1.jpg"
     ],
     "yui": []
   },
@@ -491,27 +497,6 @@
   ],
   "pending": {
     "mimmi": [
-      {
-        "model": "mimmi",
-        "album_id": "djawa-rei-beyond-the-heart",
-        "sha256": "bc29ad07298a67d03acdba7b2712c2d8fe0b6ab2274ac68ff639a1611a71b5d8",
-        "source": "https://djawaphoto.com/portfolio/rei-beyond-the-heart/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_01-4.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-rei-beyond-the-heart",
-        "sha256": "bc8ff6bb4baf19f990ce2179cf717217aacf1d9e6f69adb9815b5331da6e9747",
-        "source": "https://djawaphoto.com/portfolio/rei-beyond-the-heart/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_13-1.jpg"
-      },
-      {
-        "model": "mimmi",
-        "album_id": "djawa-rei-beyond-the-heart",
-        "sha256": "c23ff76a763ac4e140e609187720ae1847c61ac9edbf667f42234f9d87720c61",
-        "source": "https://djawaphoto.com/portfolio/rei-beyond-the-heart/",
-        "public_image_url": "https://djawaphoto.com/wp-content/uploads/2024/12/sample_15-1.jpg"
-      },
       {
         "model": "mimmi",
         "album_id": "djawa-rei-beyond-the-heart",
